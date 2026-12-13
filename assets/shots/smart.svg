@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 426">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0a7f70"/><stop offset="1" stop-color="#0bb4fc"/></linearGradient></defs>
+<rect width="900" height="426" fill="url(#g)"/>
+<g fill="#ffffff" opacity=".15">
+<rect x="60" y="66" width="170" height="130" rx="14"/><rect x="250" y="66" width="170" height="130" rx="14"/>
+<rect x="440" y="66" width="170" height="130" rx="14"/><rect x="630" y="66" width="210" height="130" rx="14"/>
+<rect x="60" y="216" width="780" height="150" rx="14"/></g>
+<g fill="#ffffff" font-family="Cairo,Tahoma,sans-serif" text-anchor="middle">
+<text x="450" y="140" font-size="44" font-weight="700">المبيعات والمشتريات والمخزون</text>
+<text x="450" y="192" font-size="30">+ النظام الذكي</text>
+<text x="450" y="330" font-size="24" opacity=".85">إعداد وبرمجة هاني بكر</text></g></svg>
