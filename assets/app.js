@@ -61,14 +61,4 @@
   }
 })();
 
-/* ---- intro splash: hide after ~1.9s, once per session ---- */
-(function () {
-  var root = document.documentElement;
-  if (!root.classList.contains('intro-on')) return;
-  var done = function () {
-    root.classList.remove('intro-on');
-    try { sessionStorage.setItem('hb-intro', '1'); } catch (e) {}
-  };
-  setTimeout(done, 1900);
-  document.addEventListener('click', done, { once: true });
-})();
+

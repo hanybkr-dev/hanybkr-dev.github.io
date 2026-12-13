@@ -268,29 +268,6 @@ ul{margin:0;padding:0;list-style:none}
   .rv{opacity:1;transform:none}
 }
 
-/* ---------- intro splash (3·2·1·0) ---------- */
-#splash{display:none;position:fixed;inset:0;z-index:999;background:color-mix(in srgb,var(--bg) 90%,transparent);
-  align-items:center;justify-content:center;flex-direction:column;gap:18px;
-  animation:splashOut .4s ease 2.1s forwards}
-html.intro-on #splash{display:flex}
-@keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
-.ball{position:relative;width:132px;height:132px;border-radius:50%;background:var(--grad);
-  box-shadow:0 0 60px rgba(53,220,196,.35);animation:ballspin 1.5s linear infinite;
-  display:grid;place-items:center}
-.ball::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg);opacity:.86}
-#splash .count{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;font-weight:700;color:var(--text)}
-#splash .count span{grid-area:1/1;opacity:0;animation:step 1.6s steps(1,end) forwards}
-#splash .count span:nth-child(1){animation-delay:.05s}
-#splash .count span:nth-child(2){animation-delay:.45s}
-#splash .count span:nth-child(3){animation-delay:.85s}
-#splash .count span:nth-child(4){animation-delay:1.25s}
-.splash-name{color:var(--muted);font-size:15px;letter-spacing:.5px}
-@keyframes ballspin{to{transform:rotate(360deg)}}
-@keyframes step{0%{opacity:1}100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){
-  .mq-track{animation:none!important;position:static;transform:none;display:block;text-align:center;padding:16px 20px;white-space:normal}
-  .marquee{height:auto}html.intro-on #splash{display:none}}
-
 /* tighter card actions so price and buttons share one line */
 .pcard .acts .btn,.ccard .acts .btn{font-size:13.5px;padding:8px 13px}
 .pcard .row,.ccard .row{gap:8px}
