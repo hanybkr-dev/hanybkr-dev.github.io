@@ -8,7 +8,7 @@
     if (b) {
       b.setAttribute('aria-label', t === 'light' ? 'Dark mode' : 'Light mode');
       b.innerHTML = t === 'light'
-        ? '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>'
+        ? '<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M21 13.2A9.2 9.2 0 1110.8 3a7.2 7.2 0 0010.2 10.2z"/></svg>'
         : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>';
     }
   }
