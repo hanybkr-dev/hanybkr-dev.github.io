@@ -273,16 +273,21 @@ html.intro-on #splash{display:flex}
   box-shadow:0 0 60px rgba(53,220,196,.35);animation:ballspin 1.5s linear infinite;
   display:grid;place-items:center}
 .ball::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg);opacity:.86}
-.count{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;font-weight:700;color:var(--text)}
-.count span{grid-area:1/1;opacity:0;animation:step 1.6s steps(1,end) forwards}
-.count span:nth-child(1){animation-delay:.05s}
-.count span:nth-child(2){animation-delay:.45s}
-.count span:nth-child(3){animation-delay:.85s}
-.count span:nth-child(4){animation-delay:1.25s}
+#splash .count{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;font-weight:700;color:var(--text)}
+#splash .count span{grid-area:1/1;opacity:0;animation:step 1.6s steps(1,end) forwards}
+#splash .count span:nth-child(1){animation-delay:.05s}
+#splash .count span:nth-child(2){animation-delay:.45s}
+#splash .count span:nth-child(3){animation-delay:.85s}
+#splash .count span:nth-child(4){animation-delay:1.25s}
 .splash-name{color:var(--muted);font-size:15px;letter-spacing:.5px}
 @keyframes ballspin{to{transform:rotate(360deg)}}
 @keyframes step{0%{opacity:1}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){html.intro-on #splash{display:none}}
+
+/* tighter card actions so price and buttons share one line */
+.pcard .acts .btn,.ccard .acts .btn{font-size:13.5px;padding:8px 13px}
+.pcard .row,.ccard .row{gap:8px}
+.pcard .acts,.ccard .acts{gap:6px}
 </style>
 </head>
 <body>
