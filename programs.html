@@ -148,11 +148,11 @@ ul{margin:0;padding:0;list-style:none}
 .hero-photo{position:relative;justify-self:center;width:min(330px,80vw)}
 .hero-photo img{position:relative;z-index:1;border-radius:26px;width:100%;
   box-shadow:var(--shadow);border:1px solid var(--line2);
-  transform-origin:50% 55%;animation:photoPulse 7s ease-in-out infinite}
+  transform-origin:50% 55%;animation:photoPulse 8s ease-in-out infinite}
 .photo-ring{position:absolute;inset:-16px;border-radius:32px;background:var(--grad);opacity:.35;
   filter:blur(26px);animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(.97);opacity:.28}50%{transform:scale(1.04);opacity:.45}}
-@keyframes photoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes photoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 
 /* ---------- sections ---------- */
 .sec{padding:54px 0}
@@ -176,9 +176,15 @@ ul{margin:0;padding:0;list-style:none}
 .pcards{grid-template-columns:repeat(3,1fr)}
 .ccards{grid-template-columns:repeat(3,1fr)}
 .svc-grid{grid-template-columns:repeat(4,1fr)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 18px rgba(17,24,39,.06);
-  transition:transform .25s,border-color .25s,box-shadow .25s}
-.card:hover{transform:translateY(-6px);border-color:var(--primary);box-shadow:var(--shadow)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 18px rgba(17,24,39,.06);will-change:transform;
+  transition:transform .4s ease,border-color .3s,box-shadow .3s}
+.card .body,.card .thumb{transition:transform .4s ease}
+@media (hover:hover){
+  .card:hover{transform:translateY(-6px) rotate(180deg);border-color:var(--primary);box-shadow:var(--shadow)}
+  .card:hover .body,.card:hover .thumb{transform:rotate(-180deg)}
+}
+.card:active{transform:rotate(180deg);border-color:var(--primary)}
+.card:active .body,.card:active .thumb{transform:rotate(-180deg)}
 .pcard .thumb{position:relative;display:block;aspect-ratio:1000/473;background:var(--surface2);overflow:hidden}
 .pcard .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .pcard:hover .thumb img{transform:scale(1.05)}
