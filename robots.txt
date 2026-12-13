@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hanybkr-dev.github.io/sitemap.xml
