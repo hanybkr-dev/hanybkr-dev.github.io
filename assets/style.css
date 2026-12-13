@@ -162,6 +162,9 @@ ul{margin:0;padding:0;list-style:none}
 }
 .card:active{transform:rotate(180deg);border-color:var(--primary)}
 .card:active .body,.card:active .thumb{transform:rotate(-180deg)}
+@media (hover:hover){ .card:hover .body{animation:cardText .9s ease .28s both} }
+.card:active .body{animation:cardText .9s ease .28s both}
+@keyframes cardText{0%{opacity:0}38%{opacity:1}100%{opacity:1}}
 .pcard .thumb{position:relative;display:block;aspect-ratio:1000/473;background:var(--surface2);overflow:hidden}
 .pcard .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .pcard:hover .thumb img{transform:scale(1.05)}
