@@ -269,9 +269,11 @@ ul{margin:0;padding:0;list-style:none}
 }
 
 /* ---------- intro splash (3·2·1·0) ---------- */
-#splash{display:none;position:fixed;inset:0;z-index:999;background:var(--bg);
-  align-items:center;justify-content:center;flex-direction:column;gap:18px}
+#splash{display:none;position:fixed;inset:0;z-index:999;background:color-mix(in srgb,var(--bg) 90%,transparent);
+  align-items:center;justify-content:center;flex-direction:column;gap:18px;
+  animation:splashOut .4s ease 2.1s forwards}
 html.intro-on #splash{display:flex}
+@keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
 .ball{position:relative;width:132px;height:132px;border-radius:50%;background:var(--grad);
   box-shadow:0 0 60px rgba(53,220,196,.35);animation:ballspin 1.5s linear infinite;
   display:grid;place-items:center}
