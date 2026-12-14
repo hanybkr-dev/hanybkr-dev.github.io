@@ -365,7 +365,7 @@ function coreAnswer(raw, lang, host) {
     var t = T[lang()];
     $('.hb-title').textContent = t.title;
     $('.hb-sub').textContent = t.sub;
-    $('.hb-lbl').textContent = t.open;
+    var lbl = btn.querySelector('.hb-lbl'); if (lbl) lbl.textContent = t.open;
     input.placeholder = t.ph;
     $('.hb-walbl').textContent = t.wa;
     $('.hb-x').setAttribute('aria-label', t.close);
