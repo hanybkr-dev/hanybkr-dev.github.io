@@ -65,3 +65,6 @@
 })();
 
 
+
+/* --- site chat widget (chat.js) --- */
+(function(){if(window.__hanyChatBooted)return;window.__hanyChatBooted=1;var s=document.createElement('script');s.src='/chat.js';s.defer=1;document.head.appendChild(s);})();
