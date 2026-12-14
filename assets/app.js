@@ -4,6 +4,9 @@
   /* ---- theme ---- */
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
+    var ico = d.getElementById('favIco'), png = d.getElementById('favPng');
+    if (ico) ico.href = ico.href.replace(/favicon(-light)?\.ico/, t === 'light' ? 'favicon-light.ico' : 'favicon.ico');
+    if (png) png.href = png.href.replace(/favicon(-light)?-32\.png/, t === 'light' ? 'favicon-light-32.png' : 'favicon-32.png');
     var b = d.getElementById('themeBtn');
     if (b) {
       b.setAttribute('aria-label', t === 'light' ? 'Dark mode' : 'Light mode');
