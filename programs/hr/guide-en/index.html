@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/hr/guide-en/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR — User Guide — Guide | Eng. Hany Bakr</title>
+<meta name="description" content="Complete illustrated guide to the HR program: employees and departments, attendance from the fingerprint report, leave, loans and penalties, payroll, payslip, reports, settings, backup and activation.">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">H</div>
+    <div>
+      <h1>HR — User Guide</h1>
+      <p class="sub">Employees, attendance and payroll — step by step from the settings to the payslip</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="Eng. Hany Bakr"><span>Guide by Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071</span></div>
+      <div><a class="pdfbtn" href="hr-guide-en.pdf" download="hr-guide-en.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Download the PDF guide</span></a></div>
+    </div>
+    <div class="meta">Guide version<b>1.0</b>December 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">Dashboard</a></li>
+      <li><a href="#s3">Employees and departments</a></li>
+      <li><a href="#s4">Attendance</a></li>
+      <li><a href="#s5">Leave and balances</a></li>
+      <li><a href="#s6">Loans and penalties</a></li>
+      <li><a href="#s7">Payroll</a></li>
+      <li><a href="#s8">Payslip</a></li>
+      <li><a href="#s9">Reports</a></li>
+      <li><a href="#s10">Settings</a></li>
+      <li><a href="#s11">Backup and restore</a></li>
+      <li><a href="#s12">Trial and activation</a></li>
+      <li><a href="#s13">FAQ</a></li>
+      <li><a href="#s14">Support</a></li>
+    </ol>
+    <a class="toc-cta" href="https://abni-bi-edak.pages.dev/programs/hr/app/" target="_blank" rel="noopener">Open the program</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span> Overview</h2>
+      <p class="lead">The HR program carries an employee from hiring to payslip: attendance, leave, loans and penalties, and a payroll that works itself out.</p>
+      <p>The idea is simple: you enter the month once — attendance from the fingerprint machine, the leave, the loan, the penalty — and the program works out lateness, absence, overtime, insurance and every net salary. No formulas by hand and no spreadsheets going missing.</p>
+      <div class="tip"><span class="i">ℹ️</span><div><b>About this guide:</b> the program's interface is in Arabic. This guide is in English and follows the screens in the same order, so you can match each step to what you see. The screenshots are the real program.</div></div>
+      <h3>The screens</h3>
+      <ul class="dots">
+        <li><b>Dashboard:</b> headcount, total net payroll, attendance rate, absence, lateness, loans and penalties — for one month.</li>
+        <li><b>Employees and departments:</b> each employee's record and fixed salary.</li>
+        <li><b>Attendance:</b> paste the fingerprint report and the program does the rest.</li>
+        <li><b>Leave and balances:</b> each employee's balance updates itself.</li>
+        <li><b>Loans and penalties:</b> a loan is deducted by its monthly instalment until it is settled.</li>
+        <li><b>Payroll:</b> the month's sheet with every deduction and entitlement.</li>
+        <li><b>Payslip:</b> one per employee, ready for A4.</li>
+        <li><b>Reports:</b> payroll and attendance summary per department.</li>
+        <li><b>Settings:</b> working hours, grace minutes, the factors and the company name.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>The order that works:</b> Settings first, then employees, then attendance, leave and loans, then payroll. Each screen takes from the one before it.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span> Dashboard</h2>
+      <p class="lead">The month in one screen, with nothing to open and nothing to calculate.</p>
+      <figure><img src="images/01-dash.jpg" alt="Dashboard"><figcaption>Dashboard — the month's figures, worked out automatically</figcaption></figure>
+      <ul class="dots">
+        <li><b>Employees and on the payroll:</b> the difference is who left or was stopped.</li>
+        <li><b>Total net payroll and average salary:</b> for a quick budget view.</li>
+        <li><b>Attendance rate:</b> against the working days in the month.</li>
+        <li><b>Absence days and average lateness:</b> in minutes per employee.</li>
+        <li><b>Remaining loans and penalties:</b> what will still be deducted in future months.</li>
+        <li><b>Two charts:</b> net payroll per department, and headcount per department.</li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>The month is changed in Settings.</b> "Current month" in Settings is what every screen reads; open the wrong month and every figure is wrong.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span> Employees and departments</h2>
+      <p class="lead">Each employee's record: code, name, department, job, hire date, basic salary, allowances and insurance.</p>
+      <figure><img src="images/02-employees.jpg" alt="Employees"><figcaption>Employees and departments — the fixed salary per employee</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ New employee</b>.</li>
+        <li>Type the <b>code</b> (for example EMP-021) — that is the key linking every screen.</li>
+        <li>Name, department, job and hire date.</li>
+        <li><b>Basic</b> and <b>allowances</b> — the program adds them into the fixed salary.</li>
+        <li>Mark <b>insured / not insured</b> — insurance is deducted from the insured only.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>Do not change an employee's code after recording attendance.</b> The code is what links attendance, leave and loans to the salary; change it and the old records detach from the employee.</div></div>
+      <p>Each row has <b>Edit</b> and <b>Delete</b>. Delete removes the employee from the lists for good, and there is no "suspended" state — so if someone leaves and you want their history, download a backup before deleting.</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span> Attendance</h2>
+      <p class="lead">The strongest part of the program: paste the fingerprint report as it is, and the program works out working hours, lateness and overtime for every row.</p>
+      <figure><img src="images/03-attendance.jpg" alt="Attendance"><figcaption>Attendance — pasting the fingerprint report</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>Paste from the fingerprint machine</b>.</li>
+        <li>Copy the four columns from the machine's report — <b>date / code / in / out</b> — and paste them.</li>
+        <li>The program distributes them to employees by code and works out, for each row: working hours, lateness in minutes, overtime hours, and the state (present / late).</li>
+        <li>Or press <b>+ Attendance record</b> and type the row yourself when an employee forgot to clock.</li>
+      </ol>
+      <p>Above the table: rows this month, total lateness minutes, average working hours, and the working days in the month.</p>
+      <div class="tip"><span class="i">💡</span><div><b>Rows with a missing check-out</b> show fewer hours than reality. Review them before you build payroll, because the absence deduction comes from attendance.</div></div>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">5</span> Leave and balances</h2>
+      <p class="lead">Each employee's leave balance updates itself: entitlement, used, remaining, and sick days.</p>
+      <figure><img src="images/04-leaves.jpg" alt="Leave"><figcaption>Leave and balances — each employee's balance</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ New leave</b>: employee, leave type, and from and to dates.</li>
+        <li><b>Paid</b> leave is deducted from the absence days in payroll — so it is not counted as a deduction.</li>
+        <li>The remaining column drops by itself with each leave recorded.</li>
+      </ol>
+      <p>The default yearly entitlement is 21 days; change it in Settings ("yearly leave balance") if your company gives a different number.</p>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">6</span> Loans and penalties</h2>
+      <p class="lead">A loan is deducted by its monthly instalment until it is settled, and a penalty is deducted in its own month — both reach payroll by themselves.</p>
+      <figure><img src="images/05-loans.jpg" alt="Loans"><figcaption>Loans and penalties — instalment, paid and remaining</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ Loan or penalty</b> and choose the type.</li>
+        <li><b>Loan:</b> the amount, the date, the monthly instalment, and a note (medical loan, school fees…).</li>
+        <li><b>Penalty:</b> the amount, the date and the reason (repeated lateness, negligence, safety violation…).</li>
+        <li>The table shows, for each record: amount, instalment, paid and remaining.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>A penalty with a written reason protects you</b> in any conversation with the employee. Always record the reason, not just the amount.</div></div>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">7</span> Payroll</h2>
+      <p class="lead">Every column in the payroll is worked out from attendance, leave, loans and penalties. You only type a figure to override it.</p>
+      <figure><img src="images/06-payroll.jpg" alt="Payroll"><figcaption>Payroll — entitlements, deductions and net</figcaption></figure>
+      <table class="ref">
+        <tr><th>Column</th><th>How it is worked out</th></tr>
+        <tr><td>Basic / allowances</td><td>From the employee's record</td></tr>
+        <tr><td>Overtime</td><td>Overtime hours × hourly rate × the overtime factor (1.5 by default)</td></tr>
+        <tr><td>Lateness deduction</td><td>Lateness minutes × the lateness factor</td></tr>
+        <tr><td>Absence deduction</td><td>Absence days × the daily rate (basic ÷ base days)</td></tr>
+        <tr><td>Penalties</td><td>Penalties recorded in the month</td></tr>
+        <tr><td>Loan deduction</td><td>The instalment due this month</td></tr>
+        <tr><td>Insurance</td><td>The employee's insurance percentage of basic (11% by default), insured only</td></tr>
+        <tr><td>Net</td><td>Entitlements − deductions</td></tr>
+      </table>
+      <p>Two buttons above the table: <b>Export CSV</b> (opens in Excel) and <b>Print</b> for the whole payroll.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>Review Settings before the first payroll:</b> start and end of work, grace minutes, base days in the month, and the overtime factor. A wrong number there repeats for every employee.</div></div>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">8</span> Payslip</h2>
+      <p class="lead">One payslip per employee, ready for A4 — choose the employee and print.</p>
+      <figure><img src="images/07-payslip.jpg" alt="Payslip"><figcaption>Payslip — ready to print on A4</figcaption></figure>
+      <ol class="steps">
+        <li>Choose the employee from the list (code and name).</li>
+        <li>The payslip appears with the company name and the month: attendance and absence days, lateness, overtime, entitlements and deductions, and the net.</li>
+        <li>Press <b>Print the payslip</b>.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">9</span> Reports</h2>
+      <p class="lead">Two monthly reports, ready to print: payroll per department, and attendance per department.</p>
+      <figure><img src="images/08-reports.jpg" alt="Reports"><figcaption>Reports — payroll and attendance per department</figcaption></figure>
+      <ul class="dots">
+        <li><b>Payroll summary by department:</b> employees, basic, allowances, overtime, deductions, net payroll, and the share of the total.</li>
+        <li><b>Attendance summary by department:</b> working days, present days, absence days, and the commitment rate.</li>
+        <li><b>Print the report:</b> both reports come out on a clean page for the manager or the accountant.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>The "total" row</b> at the end of the payroll table is what you reconcile with accounts — it must equal the total net payroll on the dashboard.</div></div>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">10</span> Settings</h2>
+      <p class="lead">Every figure in the program comes from here. Set it once before the first month.</p>
+      <figure><img src="images/09-settings.jpg" alt="Settings"><figcaption>Settings — working times and factors</figcaption></figure>
+      <table class="ref">
+        <tr><th>Setting</th><th>What it affects</th></tr>
+        <tr><td>Company name</td><td>Prints on the payslip and the reports</td></tr>
+        <tr><td>Current month</td><td>The month every screen reads from</td></tr>
+        <tr><td>Start / end of work</td><td>The basis for lateness and overtime</td></tr>
+        <tr><td>Daily working hours</td><td>The basis for contracted hours</td></tr>
+        <tr><td>Grace minutes</td><td>Lateness below this is not counted</td></tr>
+        <tr><td>Base days in the month</td><td>Daily rate = basic ÷ this number</td></tr>
+        <tr><td>Overtime factor</td><td>1.5 = time and a half</td></tr>
+        <tr><td>Lateness deduction factor</td><td>The value of a lateness minute</td></tr>
+        <tr><td>Employee insurance %</td><td>0.11 = 11% of basic</td></tr>
+        <tr><td>Yearly leave balance</td><td>Each employee's yearly entitlement</td></tr>
+        <tr><td>Weekly rest day</td><td>5 = Friday (0 Sunday … 6 Saturday)</td></tr>
+      </table>
+      <p>When you are done, press <b>Save settings</b>.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>The data is stored in the browser.</b> If browser data is cleared or you change device, it is gone. Download a backup after every payroll.</div></div>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">11</span> Backup and restore</h2>
+      <p class="lead">Three buttons under Settings for the data — take them seriously, because the whole job runs in the browser.</p>
+      <ol class="steps">
+        <li><b>Export a backup (JSON):</b> downloads a file with every employee, attendance record, leave, loan and payroll. Keep it on Drive or a USB stick.</li>
+        <li><b>Restore a backup:</b> choose the file and the data comes back as it was.</li>
+        <li><b>Restore the sample data:</b> brings back the sample company — this erases your work, so only press it on a trial copy.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>A practical habit:</b> export a file named after the month (HR-2026-11.json) after every payroll. If something breaks, you are one minute from the last good month.</div></div>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">12</span> Trial and activation</h2>
+      <p class="lead">The version you receive is a full 7-day trial on your own company data.</p>
+      <ul class="dots">
+        <li><b>Trial:</b> 7 days from the first run, with everything enabled — no section is locked.</li>
+        <li><b>After 7 days:</b> the program locks until you enter the activation code you receive from Eng. Hany Bakr.</li>
+        <li><b>Your data:</b> stays exactly as it is on the browser; activation does not erase anything.</li>
+        <li><b>Buying:</b> 500 EGP for the licence, paid by Vodafone Cash or InstaPay to +20 100 821 9417.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">13</span> FAQ</h2>
+      <div class="faq">
+        <div class="q">Where is my data stored?</div>
+        <div class="a">In the browser you open the program with, and it is yours. No server takes your data, so export a backup regularly.</div>
+        <div class="q">Can I open it on another phone or computer?</div>
+        <div class="a">The data is tied to the browser. To move the work, export a JSON backup on the old device and restore it on the new one.</div>
+        <div class="q">How many employees does it support?</div>
+        <div class="a">No limit in the program. The trial comes with 20 sample employees you can edit or delete.</div>
+        <div class="q">Does it accept any fingerprint machine report?</div>
+        <div class="a">It accepts the four columns: date, code, in, out. Any machine that exports that shape works; if yours exports different columns, send a sample and the paste is adjusted.</div>
+        <div class="q">How is lateness calculated?</div>
+        <div class="a">From the start of work plus the grace minutes. Less than that is not counted; more becomes deduction minutes in payroll.</div>
+        <div class="q">Can I print all the payslips at once?</div>
+        <div class="a">The payslip prints per employee, and the whole payroll prints from the payroll screen.</div>
+        <div class="q">How do I close a month?</div>
+        <div class="a">After you print the payroll and pay it, change "current month" in Settings and start with the new fingerprint report. Keep a backup of the month you closed.</div>
+        <div class="q">Is this an Excel file or a program?</div>
+        <div class="a">The version you open in the browser is a full program, and the files export from it (CSV for payroll, JSON for backup) so you can open them in Excel if you want.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">14</span> Support</h2>
+      <p class="lead">Any question about setup, activation or a feature you need, message us on WhatsApp.</p>
+      <p><b>WhatsApp and phone:</b> +20 100 821 9417 · +20 122 290 3071<br><b>Eng. Hany Bakr</b> — business apps and systems.</p>
+      <p class="lead">This guide covers the HR program version 1.0. The screens and figures in the pictures come from the sample company in the program.</p>
+    </section>
+
+    <footer class="doc">HR — <b>Eng. Hany Bakr</b> · +20 100 821 9417 · +20 122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

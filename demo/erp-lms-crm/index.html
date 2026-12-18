@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#251f21">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png?v=2612140559" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icon-192.png?v=2612140559">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نظام الإدارة">
+<title>نظام واحد يدير المبيعات والأكاديمية والمالية — ديمو</title>
+<meta name="description" content="عرض تجريبي لنظام ERP + LMS + CRM مدمج على بيانات تجريبية: مبيعات، تسويق، موارد بشرية، مالية، إدارة، أكاديمي، طلاب، جودة، وشاشة للمدير العام.">
+<style>
+:root{
+  --page:#fff; --ink:#251f21; --ink2:#585254; --ink4:#c0bebf;
+  --hairline:#eae9ea; --teal:#73a89a; --red:#ed313e; --sand:#f4efec;
+  --font:"Segoe UI",Tahoma,"Noto Kufi Arabic","Dubai",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 40px}
+@media(min-width:768px){.wrap{padding:40px 36px 56px}}
+h1{font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+@media(min-width:768px){h1{font-size:36px}}
+.fact{color:#3f7266;font-size:13px;margin:0 0 14px}
+.intro{color:var(--ink2);font-size:14.5px;line-height:1.85;margin:0 0 8px;max-width:64ch}
+h2{font-size:20px;margin:0;font-weight:700}
+h3{font-size:15px;margin:0 0 6px;font-weight:600}
+.label{font-size:12px;color:var(--ink2);margin:0}
+.group{padding:20px 0;border-top:1px solid var(--hairline)}
+.group:first-of-type{border-top:0}
+p{margin:8px 0}
+.muted{color:var(--ink2);font-size:12.5px}
+.chip{display:inline-block;font-size:11.5px;line-height:1.6;padding:2px 8px;border-radius:999px;background:#f2f0ef;color:var(--ink2);white-space:nowrap}
+.chip.ok{background:#e9f1ee;color:#3c6b5f}
+.chip.warn{background:#fbf0e6;color:#8a5a2b}
+.chip.bad{background:#fdeced;color:#a3242e}
+/* contact block (activation + expired) */
+.contact{margin-top:18px;padding-top:16px;border-top:1px solid var(--hairline);text-align:center}
+.contact-t{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 8px}
+.contact-b{display:grid;gap:8px}
+@media(min-width:560px){.contact-b{grid-template-columns:1fr 1fr}}
+.contact-b a.wa{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;border-radius:12px;background:#25d366;color:#0b3d18;font-weight:700;font-size:16.5px;text-decoration:none;letter-spacing:.01em}
+.contact-b a.wa:active{background:#1fbe5b}
+.contact-h{font-size:11.5px;color:var(--ink2);margin-top:8px}
+/* lock */
+.lock{max-width:430px;margin:20px auto 4px;text-align:center}
+.lock-icon{width:54px;height:54px;border-radius:16px;background:#eef4f2;color:#3f7266;display:grid;place-items:center;margin:0 auto 10px}
+.lock h2{font-size:22px;margin:6px 0 8px}
+.lock p{color:var(--ink2);font-size:14px}
+.lock label{display:block;text-align:start;font-size:12px;color:var(--ink2);margin:14px 0 6px}
+.lock input{width:100%;height:50px;border:1px solid var(--hairline);border-radius:10px;padding:0 14px;font:inherit;font-size:16px;letter-spacing:.14em;text-align:center;direction:ltr;color:var(--ink);background:#fff}
+.lock input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.lock .err{color:var(--red);font-size:13px;margin:8px 0 0;min-height:18px}
+.lock .note{background:#fbf0e6;color:#8a5a2b;font-size:12.5px;border-radius:10px;padding:8px 10px;margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:14px}
+.btn:hover{opacity:.92}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--hairline)}
+.hint{font-size:12px;color:var(--ink2);margin-top:12px;line-height:1.7}
+.btn.small{min-height:34px;padding:0 12px;font-size:12.5px;margin:0;font-weight:600}
+/* shell */
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 0 12px;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.brand b{display:block;font-size:15px;line-height:1.4}
+.brand .sub{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
+.mark{color:#fff}
+.trial{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:8px 0;border-bottom:1px solid var(--hairline)}
+.tab{border:0;background:transparent;font:inherit;font-size:13px;color:var(--ink2);padding:9px 12px;border-radius:999px;min-height:40px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:#eef4f2;color:var(--ink);font-weight:700}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{border:1px solid var(--hairline);border-radius:14px;padding:11px 12px}
+.kpi .l{font-size:12px;color:var(--ink2);line-height:1.4}
+.kpi .v{font-size:19px;font-weight:700;margin-top:4px}
+.kpi .n{font-size:11.5px;color:var(--ink2);margin-top:3px}
+.kpi .n.ok{color:#3f7266}.kpi .n.warn{color:#8a5a2b}.kpi .n.bad{color:var(--red)}
+/* table */
+.tw{margin:12px 0 2px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:11.5px;font-weight:600;color:var(--ink2);text-align:start;padding:8px 10px;border-bottom:1px solid var(--hairline);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--hairline);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.bar{display:inline-flex;align-items:center;gap:6px;min-width:110px}
+.track{flex:1 1 auto;height:6px;border-radius:999px;background:#eef0ef;overflow:hidden}
+.fill{display:block;height:100%;border-radius:999px;background:var(--teal)}
+.pct{font-size:11.5px;color:var(--ink2)}
+@media(max-width:640px){
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border:1px solid var(--hairline);border-radius:12px;margin-bottom:10px;padding:4px 2px}
+  td{border:0;padding:5px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:14px;text-align:end}
+  td::before{content:attr(data-label);font-size:11.5px;color:var(--ink2);flex:0 0 auto;text-align:start}
+  td:first-child{padding-top:9px;font-size:14px}
+  td:first-child::before{content:none}
+  .hide-sm{display:none}
+  .bar{min-width:130px}
+}
+/* charts */
+.chart{max-width:640px;margin:14px 0}
+.chart .cap{font-size:12px;color:var(--ink2);margin-bottom:10px}
+.cols{display:flex;align-items:flex-end;gap:10px;height:180px;padding:8px 0;border-bottom:1px solid var(--hairline)}
+.col{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.col .v{font-size:11.5px;color:var(--ink2)}
+.col .b{width:100%;max-width:44px;border-radius:6px 6px 0 0;background:#dcd8d6}
+.col:last-child .b{background:var(--teal)}
+.xlab{display:flex;gap:10px;margin-top:6px}
+.xlab span{flex:1 1 0;text-align:center;font-size:11.5px;color:var(--ink2)}
+.hbars{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.hbar{display:flex;align-items:center;gap:10px}
+.hbar .hl{flex:0 0 96px;font-size:12.5px}
+.hbar .ht{flex:1 1 auto;height:14px;border-radius:999px;background:#f4f1f0;overflow:hidden}
+.hbar .hf{display:block;height:100%;border-radius:999px;background:#cfe0da}
+.hbar .hv{flex:0 0 auto;font-size:11.5px;color:var(--ink2)}
+.stack{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:12px 0 10px}
+.stack div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:6px}
+/* chain */
+.chain{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}
+.chain .step{flex:0 0 150px;border:1px solid var(--hairline);border-radius:12px;padding:9px 10px}
+.chain .dept{font-size:11.5px;color:var(--ink2);margin-bottom:3px}
+.chain .item{font-size:12.5px;line-height:1.55}
+.chain .arrow{align-self:center;color:var(--ink4)}
+.rows .row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--hairline)}
+.rows .row:last-child{border-bottom:0}
+.rows .row b{font-weight:600}
+.rows .row .d{font-size:12.5px;color:var(--ink2)}
+.rows .row .v{color:#3f7266;font-weight:600;font-size:12.5px;white-space:nowrap}
+.callout{background:#f7f5f4;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13px}
+.callout b{display:block;margin-bottom:4px}
+.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--hairline);font-size:12.5px;color:var(--ink2);line-height:1.9}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.filter button{border:1px solid var(--hairline);background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;color:var(--ink2);cursor:pointer;min-height:36px}
+.filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>نظام واحد يدير المبيعات والأكاديمية والمالية</h1>
+  <p class="fact">ديسمبر 2026 · بيانات تجريبية</p>
+  <p class="intro">نظام ERP + LMS + CRM مدمج على بيانات تجريبية: مبيعات، تسويق، موارد بشرية، مالية، إدارة، أكاديمي، طلاب، جودة، وشاشة للمدير العام.</p>
+
+  <div id="app"></div>
+
+  <div class="foot">عرض تجريبي ببيانات مولّدة — لا يمثل أي عميل حقيقي. كل كود تنشيط له تاريخ انتهاء، وبعده يتوقف النظام تلقائيًا.</div>
+</div>
+<script src="assets/codes.js?v=2612140559"></script>
+<script>window.LIC={program:"erp-lms-crm",name:"نظام الإدارة المتكامل",noChip:true};</script>
+<script src="/assets/licence/licence.js?v=9"></script>
+<script src="/assets/sw-refresh.js?v=1"></script>
+<script src="assets/data.js?v=2612140559"></script>
+<script src="assets/app.js?v=2612140559"></script>
+<script id="demoQuiet">
+/* demo mode: no backup prompts, no restore offers, no download toasts, no trial reset */
+(function(){
+  var demo = window.SITE_SAMPLE;
+  if(!demo){
+    try{ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i); if(k.indexOf('demo2')>=0){var d=JSON.parse(localStorage.getItem(k)||'null'); if(d){demo=true;break}}} }catch(e){}
+  }
+  if(!demo) return;
+  var names=['backup','doBackup','doAutoBackup','dailyBackup','maybeAutoBackup','showBackupTip','backupBar','backupNotice','backupDownload','backupJSON','backupFile','backupName','openRestore','importBackup','restoreMirror','autoExport','openBackup','downloadBackup','backupNow','backupTips','openBackupSheet','showBackupSheet','resetTrial','trialReset','resetDemo','resetAll','factoryReset','resetData'];
+  names.forEach(function(n){ try{ if(typeof window[n]==='function'){ window[n]=function(){ return ''; }; } }catch(e){} });
+  var st=document.createElement('style');
+  st.textContent='.backbar,#backupBar,[id*="backup" i],[id*="restore" i],.bkbar,.backupbar,[class*="backbar" i]{display:none!important}';
+  (document.head||document.documentElement).appendChild(st);
+  var RX=/نسخة احتياطية|استرجاع|استعادة|احتياطي|بياناتك على الجهاز/;
+  var RXR=/إعادة ضبط التجربة|اعادة ضبط التجربة|إعادة ضبط|اعادة ضبط|تصفير التجربة|ابدأ من جديد/;
+  function kill(){
+    try{
+      var els=document.querySelectorAll('.modal.open,.sheet.open,[class*="open"]');
+      for(var i=0;i<els.length;i++){
+        var el=els[i];
+        if(RX.test((el.textContent||'').slice(0,300))){ el.classList.remove('open'); el.style.display='none'; }
+      }
+      var cand=document.querySelectorAll('button,a,[role="button"]');
+      for(var j=0;j<cand.length;j++){
+        var c=cand[j];
+        var t=(c.textContent||'').trim();
+        if(t.length&&t.length<40&&RXR.test(t)){ c.style.display='none'; c.setAttribute('aria-hidden','true'); }
+      }
+    }catch(e){}
+  }
+  [0,150,400,700,1200,2000,3000,4500].forEach(function(ms){ setTimeout(kill,ms); });
+  document.addEventListener('DOMContentLoaded',kill);
+  window.addEventListener('load',kill);
+  try{
+    new MutationObserver(function(){ kill(); }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

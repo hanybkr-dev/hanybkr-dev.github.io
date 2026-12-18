@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/hospital/guide-en/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital — User Guide — Guide | Eng. Hany Bakr</title>
+<meta name="description" content="Complete illustrated guide to the Hospital program: departments and beds, admission, appointments, medical orders, nursing and vital signs, operating rooms, doctors, pharmacy, invoices with insurance, and reports.">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">H</div>
+    <div>
+      <h1>Hospital — User Guide</h1>
+      <p class="sub">Departments, beds and admissions — step by step from the front desk to the invoice</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="Eng. Hany Bakr"><span>Guide by Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071</span></div>
+      <div><a class="pdfbtn" href="hospital-guide-en.pdf" download="hospital-guide-en.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Download the PDF guide</span></a></div>
+    </div>
+    <div class="meta">Guide version<b>1.0</b>December 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">Dashboard</a></li>
+      <li><a href="#s3">Departments and beds</a></li>
+      <li><a href="#s4">Admitting a patient</a></li>
+      <li><a href="#s5">Patients and the patient file</a></li>
+      <li><a href="#s6">Appointments and outpatient clinics</a></li>
+      <li><a href="#s7">Medical orders</a></li>
+      <li><a href="#s8">Nursing and vital signs</a></li>
+      <li><a href="#s9">Operating rooms</a></li>
+      <li><a href="#s10">Doctors</a></li>
+      <li><a href="#s11">Pharmacy and store</a></li>
+      <li><a href="#s12">Invoices and insurance</a></li>
+      <li><a href="#s13">Reports</a></li>
+      <li><a href="#s14">FAQ</a></li>
+      <li><a href="#s15">Support</a></li>
+    </ol>
+    <a class="toc-cta" href="https://abni-bi-edak.pages.dev/programs/hospital/app/" target="_blank" rel="noopener">Open the program</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span> Overview</h2>
+      <p class="lead">The Hospital program covers a hospital day from end to end: departments and beds, patient admission, outpatient appointments, medical orders, nursing notes and vital signs, operating rooms, a pharmacy and store, and invoices that split the patient's share from the insurer's.</p>
+      <div class="tip"><span class="i">ℹ️</span><div><b>About this guide:</b> the program's interface is in Arabic. This guide is in English and follows the screens in the same order, so you can match each step to what you see. The screenshots are the real program.</div></div>
+      <h3>The screens</h3>
+      <ul class="dots">
+        <li><b>Dashboard:</b> occupancy, inpatients, today's appointments and operations, today's revenue.</li>
+        <li><b>Departments and beds:</b> the state of every bed — occupied, free, being cleaned.</li>
+        <li><b>Patients:</b> patient files and whether each one is admitted or discharged.</li>
+        <li><b>Appointments:</b> outpatient clinics — attended, booked, no-show.</li>
+        <li><b>Medical orders:</b> labs, imaging, medication, procedures.</li>
+        <li><b>Nursing:</b> shifts and vital signs.</li>
+        <li><b>Operating rooms:</b> scheduled and running operations with their cost.</li>
+        <li><b>Doctors:</b> specialities, clinic times and consultation fees.</li>
+        <li><b>Pharmacy and store:</b> items, quantities, reorder level and expiry.</li>
+        <li><b>Invoices and insurance:</b> the patient's share and the insurer's share.</li>
+        <li><b>Reports:</b> the monthly financial report.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Where to start:</b> departments and beds → doctors → insurance, then record admissions and appointments day by day. The sample data shows a working hospital with 9 inpatients, 4 appointments and 5 operations.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span> Dashboard</h2>
+      <p class="lead">The program opens on the hospital's state today, in one screen.</p>
+      <figure><img src="images/01-dashboard.jpg" alt="Dashboard"><figcaption>Dashboard — occupancy, appointments and revenue</figcaption></figure>
+      <table class="ref">
+        <tr><th>Figure</th><th>What it means</th></tr>
+        <tr><td>Occupancy</td><td>Occupied beds out of total beds</td></tr>
+        <tr><td>Inpatients</td><td>Patients inside the hospital right now</td></tr>
+        <tr><td>Today's appointments</td><td>Outpatient clinic appointments</td></tr>
+        <tr><td>Today's operations</td><td>Operations in the operating rooms</td></tr>
+        <tr><td>Today's revenue</td><td>Money actually collected today</td></tr>
+      </table>
+      <p><b>Admit patient</b> at the top opens the admission screen, and today's appointments table shows the time, the patient, the doctor, the state and a <b>File</b> button.</p>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span> Departments and beds</h2>
+      <p class="lead">The hospital map: every department and its beds, and the state of each bed as it changes.</p>
+      <figure><img src="images/02-beds.jpg" alt="Beds"><figcaption>Departments and beds — the state of every bed</figcaption></figure>
+      <table class="ref">
+        <tr><th>Bed state</th><th>What it means</th></tr>
+        <tr><td>Occupied</td><td>A patient is admitted — tap to see their name and diagnosis and open the file</td></tr>
+        <tr><td>Free</td><td>Ready for a patient</td></tr>
+        <tr><td>Being cleaned</td><td>Needs disinfecting before a new patient goes in</td></tr>
+      </table>
+      <p>At the top: total beds, number of departments, occupied, free and cleaning counts, and the occupancy rate. Tap any bed to change its state or open the patient in it.</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span> Admitting a patient</h2>
+      <p class="lead">Admission is what ties a patient to a department, a bed and a doctor — and it is where the stay and the invoice begin.</p>
+      <ol class="steps">
+        <li>Press <b>Admit patient</b> from the dashboard or the beds screen.</li>
+        <li>Choose the patient (or register a new one with age and phone).</li>
+        <li>Choose the <b>department</b> and a <b>free bed</b>.</li>
+        <li>Choose the treating <b>doctor</b> and the <b>insurance company</b> (or cash).</li>
+        <li>Save — the bed becomes occupied and the patient appears under inpatients.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>Choosing the insurance at admission matters:</b> the invoice uses it to split the insurer's share from the patient's share. Changing it later means correcting the invoice by hand.</div></div>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">5</span> Patients and the patient file</h2>
+      <p class="lead">Every patient has a file: code, age, department and bed, doctor, insurance, and state.</p>
+      <figure><img src="images/03-patients.jpg" alt="Patients"><figcaption>Patients — files and the state of each patient</figcaption></figure>
+      <p>From the table, <b>File</b> opens the patient's history: admission, medical orders, notes and invoices. The state column tells you who is admitted right now and who has been discharged.</p>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">6</span> Appointments and outpatient clinics</h2>
+      <p class="lead">Outpatient appointments with their state: attended, booked, no-show.</p>
+      <figure><img src="images/04-appointments.jpg" alt="Appointments"><figcaption>Outpatient appointments</figcaption></figure>
+      <p>An appointment carries the patient, the doctor, the date and time, and the consultation fee from the doctor's record. Marking attendance is what turns it into revenue.</p>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">7</span> Medical orders</h2>
+      <p class="lead">What the doctor orders for an admitted patient: labs, imaging, medication and procedures.</p>
+      <figure><img src="images/05-orders.jpg" alt="Medical orders"><figcaption>Medical orders</figcaption></figure>
+      <ul class="dots">
+        <li><b>Labs and imaging:</b> ordered and tracked until the result arrives.</li>
+        <li><b>Medication:</b> what is dispensed from the pharmacy, which takes it out of stock.</li>
+        <li><b>Procedures:</b> anything performed at the bedside or in a room.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">8</span> Nursing and vital signs</h2>
+      <p class="lead">Shifts and the vital signs recorded per patient.</p>
+      <figure><img src="images/06-nursing.jpg" alt="Nursing"><figcaption>Nursing shifts and vital signs</figcaption></figure>
+      <p>Vital signs are recorded against the patient and the shift, so the doctor sees the trend rather than one reading.</p>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">9</span> Operating rooms</h2>
+      <p class="lead">Scheduled and running operations, with the surgeon and the cost.</p>
+      <figure><img src="images/07-or.jpg" alt="Operating rooms"><figcaption>Operating rooms — scheduled and running operations</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">10</span> Doctors</h2>
+      <p class="lead">Speciality, clinic days and times, and the consultation fee.</p>
+      <figure><img src="images/08-doctors.jpg" alt="Doctors"><figcaption>Doctors — specialities, clinic times and fees</figcaption></figure>
+      <p>The consultation fee set here is what an appointment charges, so keep it current when a doctor raises their price.</p>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">11</span> Pharmacy and store</h2>
+      <p class="lead">Items, quantities, reorder level and expiry — the hospital's own pharmacy.</p>
+      <figure><img src="images/09-pharmacy.jpg" alt="Pharmacy"><figcaption>Pharmacy and store</figcaption></figure>
+      <p>Dispensing against a medical order takes the quantity out of stock, so the store reflects what is really on the shelf.</p>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">12</span> Invoices and insurance</h2>
+      <p class="lead">Every invoice splits into the patient's share and the insurer's share.</p>
+      <figure><img src="images/10-invoices.jpg" alt="Invoices"><figcaption>Invoices and insurance</figcaption></figure>
+      <ul class="dots">
+        <li><b>Patient share:</b> what the family pays.</li>
+        <li><b>Insurer share:</b> what the company is billed, based on the insurance chosen at admission.</li>
+        <li><b>Cash patients:</b> the whole invoice is the patient's.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">13</span> Reports</h2>
+      <p class="lead">The monthly financial report: revenue, collections and what is outstanding.</p>
+      <figure><img src="images/11-reports.jpg" alt="Reports"><figcaption>The monthly financial report</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">14</span> FAQ</h2>
+      <div class="faq">
+        <div class="q">Where do I start?</div>
+        <div class="a">Departments and beds, then doctors, then insurance companies — after that admissions and appointments day by day.</div>
+        <div class="q">How do I move a patient between beds?</div>
+        <div class="a">Free the current bed (or set it to cleaning) and admit the patient to the new bed in the right department, so the stay and the invoice stay correct.</div>
+        <div class="q">Does the invoice handle insurance?</div>
+        <div class="a">Yes. The insurance chosen at admission decides the split between the patient's share and the insurer's share.</div>
+        <div class="q">Does dispensing medication reduce the pharmacy stock?</div>
+        <div class="a">Yes — medication dispensed against a medical order comes out of the store.</div>
+        <div class="q">Can several users work at once?</div>
+        <div class="a">Reception, nursing and the pharmacy each have their own screens. For several users on several devices, talk to us before buying so the setup is prepared.</div>
+        <div class="q">Is there a backup?</div>
+        <div class="a">Ask about the backup routine when you buy — a hospital's patient records must be copied regularly to a place outside the device.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">15</span> Support</h2>
+      <p class="lead">Any question about setup, activation or a feature you need, message us on WhatsApp.</p>
+      <p><b>WhatsApp and phone:</b> +20 100 821 9417 · +20 122 290 3071<br><b>Eng. Hany Bakr</b> — business apps and systems.</p>
+      <p class="lead">This guide covers the Hospital program version 1.0. The screens and figures in the pictures come from the sample hospital in the program.</p>
+    </section>
+
+    <footer class="doc">Hospital — <b>Eng. Hany Bakr</b> · +20 100 821 9417 · +20 122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

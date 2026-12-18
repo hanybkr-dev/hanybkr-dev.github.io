@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/erp/guide-en/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP — User Guide — Guide | Eng. Hany Bakr</title>
+<meta name="description" content="Complete illustrated guide to the ERP system: dashboard, sales, purchases and suppliers, stock and IMEI, customers and traders, cash boxes, expenses, returns and services, reports, users and the activity log.">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">E</div>
+    <div>
+      <h1>ERP — User Guide</h1>
+      <p class="sub">Sales, purchases, stock and cash boxes — step by step through the whole system</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="Eng. Hany Bakr"><span>Guide by Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071</span></div>
+      <div><a class="pdfbtn" href="erp-guide-en.pdf" download="erp-guide-en.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Download the PDF guide</span></a></div>
+    </div>
+    <div class="meta">Guide version<b>1.0</b>December 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">Dashboard</a></li>
+      <li><a href="#s3">Sales</a></li>
+      <li><a href="#s4">Purchases and suppliers</a></li>
+      <li><a href="#s5">Stock and items</a></li>
+      <li><a href="#s6">Customers and traders</a></li>
+      <li><a href="#s7">Cash boxes and accounts</a></li>
+      <li><a href="#s8">Expenses and revenue</a></li>
+      <li><a href="#s9">Returns, shipping and services</a></li>
+      <li><a href="#s10">Reports</a></li>
+      <li><a href="#s11">Invoice template, employees and users</a></li>
+      <li><a href="#s12">Activity log</a></li>
+      <li><a href="#s13">Trial and installation</a></li>
+      <li><a href="#s14">FAQ</a></li>
+      <li><a href="#s15">Support</a></li>
+    </ol>
+    <a class="toc-cta" href="https://erp-demo.fullstack908070.workers.dev" target="_blank" rel="noopener">Open the demo</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span> Overview</h2>
+      <p class="lead">An integrated management system for a trading and distribution company: sales, purchasing, stock, cash boxes, expenses and reports — all in one system, and every figure drawn from the one before it.</p>
+      <p>The idea is that the whole business lives in one place. When you sell, the invoice takes the goods out of stock and puts the money in a cash box. When you buy, the invoice raises stock and records what the company owes the supplier. Then the dashboard and the reports tell you profit, stock and balances without opening a spreadsheet.</p>
+      <div class="tip"><span class="i">ℹ️</span><div><b>About this guide:</b> the program's interface is in Arabic. This guide is in English and follows the screens in the same order, so you can match each step to what you see. The screenshots are the real program.</div></div>
+      <h3>The sections</h3>
+      <ul class="dots">
+        <li><b>Dashboard:</b> the month in one screen.</li>
+        <li><b>Sales and returns:</b> sales invoices and the profit on each.</li>
+        <li><b>Purchases and suppliers:</b> purchase invoices and real cost.</li>
+        <li><b>Stock and items:</b> live quantities and IMEI tracking.</li>
+        <li><b>Customers and traders:</b> statements and balances.</li>
+        <li><b>Cash boxes and accounts:</b> balances and cash movement.</li>
+        <li><b>Expenses and revenue:</b> categories, linked to a cash box.</li>
+        <li><b>Shipping and services:</b> freight and after-sales work.</li>
+        <li><b>Reports, invoice template, employees, users and the activity log.</b></li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Start every day on the dashboard.</b> It gives you the low-stock alerts and the latest invoices before you begin.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span> Dashboard</h2>
+      <p class="lead">The month's movement at a glance: sales, purchases, net profit, stock value, collections, expenses and cash balances.</p>
+      <figure><img src="images/01-dash.jpg" alt="Dashboard"><figcaption>Dashboard — the month's movement and the alerts</figcaption></figure>
+      <ul class="dots">
+        <li><b>This month's sales and purchases,</b> compared with last month.</li>
+        <li><b>Net profit and margin:</b> profit as a share of sales.</li>
+        <li><b>Stock value:</b> units and item count — a figure to review weekly.</li>
+        <li><b>Today's sales and this month's collections:</b> cash coming in from credit invoices.</li>
+        <li><b>Cash box balances and customer balances</b> one under the other.</li>
+        <li><b>Sales and purchases for the last six months:</b> see the season quickly.</li>
+        <li><b>Sales by category:</b> phones, accessories, smart watches, tablets.</li>
+        <li><b>Low-stock alerts:</b> item, available, minimum, and a "restock" button.</li>
+        <li><b>Latest sales invoices, top 5 models, and the latest activity.</b></li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>The percentages beside the figures</b> in the demo do not add up (for example a negative profit change beside a positive profit). Trust the absolute numbers and check the percentage before you make a decision from the dashboard.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span> Sales</h2>
+      <p class="lead">Sales invoices in full: customer, retail or wholesale, cash or credit, the invoice total, and the profit margin on it.</p>
+      <figure><img src="images/02-sales.jpg" alt="Sales"><figcaption>Sales — invoices and profitability</figcaption></figure>
+      <ul class="dots">
+        <li><b>Automatic numbering:</b> INV-2456 and so on, one per invoice.</li>
+        <li><b>Customer type:</b> retail or wholesale — that is what sets the selling price.</li>
+        <li><b>Payment:</b> cash or credit, and a credit invoice shows what the customer still owes.</li>
+        <li><b>Profit margin per invoice</b> beside the total — you see what each invoice made.</li>
+        <li><b>Paging:</b> twelve invoices per page, so old invoices stay reachable.</li>
+      </ul>
+      <p><b>New sales invoice</b> starts one, and <b>All invoices</b> takes you back to the full list.</p>
+      <div class="tip"><span class="i">💡</span><div><b>Check the margin before you save,</b> not at the end of the month. A wholesale invoice at 2% margin can be a loss once expenses are counted.</div></div>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span> Purchases and suppliers</h2>
+      <p class="lead">Purchase invoices in pounds and dollars, each with its total, what was paid, what remains and its state.</p>
+      <figure><img src="images/03-purchases.jpg" alt="Purchases"><figcaption>Purchases and suppliers — real cost</figcaption></figure>
+      <ul class="dots">
+        <li><b>Invoice currency:</b> EGP or USD at its exchange rate — useful if you import.</li>
+        <li><b>Paid and remaining:</b> a fully paid invoice shows "settled".</li>
+        <li><b>Item count</b> per invoice.</li>
+        <li><b>Suppliers:</b> local and foreign, each invoice linked to its supplier.</li>
+      </ul>
+      <p>The real cost of an item comes from the purchase invoices, so the profit margin in sales is based on a real cost, not a fixed guess.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">5</span> Stock and items</h2>
+      <p class="lead">Every item with its live quantity, its minimum, its price and its stock value — plus IMEI tracking for phones.</p>
+      <figure><img src="images/04-inventory.jpg" alt="Stock"><figcaption>Stock and items — quantities and alerts</figcaption></figure>
+      <table class="ref">
+        <tr><th>Column</th><th>What it means</th></tr>
+        <tr><td>Code / name</td><td>The item code, name and model</td></tr>
+        <tr><td>Brand and description</td><td>Samsung, black · 128 GB…</td></tr>
+        <tr><td>Available</td><td>The quantity in the store right now</td></tr>
+        <tr><td>Minimum</td><td>Below this a low-stock alert appears</td></tr>
+        <tr><td>Selling price and stock value</td><td>Unit price × quantity</td></tr>
+        <tr><td>State</td><td>Available / running low / out of stock</td></tr>
+        <tr><td>IMEI</td><td>For phones: tracking each device by serial</td></tr>
+      </table>
+      <div class="tip"><span class="i">💡</span><div><b>Set the minimum for every item from day one.</b> The alerts on the dashboard work off that number, and an item with a minimum of zero will never warn you.</div></div>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">6</span> Customers and traders</h2>
+      <p class="lead">Each customer or trader with their statement: total business, paid, and what they still owe.</p>
+      <figure><img src="images/05-customers.jpg" alt="Customers"><figcaption>Customers and traders — balances</figcaption></figure>
+      <ul class="dots">
+        <li><b>Type:</b> retail or trader — that is what separates prices and reports.</li>
+        <li><b>Address and phone:</b> for collection and contact.</li>
+        <li><b>Total business / paid / remaining:</b> "settled" when nothing is left.</li>
+        <li><b>Last activity:</b> the date of the last invoice or payment.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Print the statement</b> and send it to your big traders at the end of the month — the shortest way to reduce what you are owed.</div></div>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">7</span> Cash boxes and accounts</h2>
+      <p class="lead">Each cash box with its balance and movement: cash sales, collections, purchases and expenses — the balance updating with every movement.</p>
+      <figure><img src="images/06-treasury.jpg" alt="Cash boxes"><figcaption>Cash boxes — balances and cash movement</figcaption></figure>
+      <ul class="dots">
+        <li><b>Total cash boxes in pounds</b> and the <b>dollar box</b>, separately.</li>
+        <li><b>Movement:</b> date, description, document number, in, out, and the balance after the movement.</li>
+        <li><b>Movement types:</b> cash sale, collection from a customer, purchase, expense.</li>
+        <li><b>More than one box:</b> a main box and branch boxes, each movement on its own box.</li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>The box balance must match the drawer in reality.</b> If there is a difference, look for the missing movement in the same day, not at the end of the month.</div></div>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">8</span> Expenses and revenue</h2>
+      <p class="lead">Every expense with its category (general or goods) and the cash box that paid it, with other revenue on the same screen.</p>
+      <figure><img src="images/07-expenses.jpg" alt="Expenses"><figcaption>Expenses and revenue — category and cash box</figcaption></figure>
+      <ul class="dots">
+        <li><b>Category:</b> general expenses (rent, electricity, salaries, marketing) and goods expenses (bags, thermal paper).</li>
+        <li><b>Cash box:</b> each expense is deducted from a specific box.</li>
+        <li><b>Who recorded it:</b> the employee's name — for accountability.</li>
+        <li><b>Other revenue:</b> any income that is not from sales invoices.</li>
+      </ul>
+      <p>The split between general and goods expenses, and total other revenue, appear under the table — and they are what decide the net profit on the dashboard.</p>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">9</span> Returns, shipping and services</h2>
+      <p class="lead">Two sections that complete the sales cycle: a customer return, and work that is not an invoice — freight or a service.</p>
+      <figure><img src="images/13-returns.jpg" alt="Returns"><figcaption>Returns</figcaption></figure>
+      <ul class="dots">
+        <li><b>Returns:</b> put the item back into stock and take the sale out of the month.</li>
+        <li><b>Shipping and services:</b> freight and after-sales work with their cost and revenue, separate from sales invoices.</li>
+      </ul>
+      <figure><img src="images/14-shipping.jpg" alt="Shipping and services"><figcaption>Shipping and services</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">10</span> Reports</h2>
+      <p class="lead">The month's reports: sales, item profitability, stock, balances and expenses.</p>
+      <figure><img src="images/08-reports.jpg" alt="Reports"><figcaption>Reports — item profitability</figcaption></figure>
+      <ul class="dots">
+        <li><b>Item profitability:</b> quantity sold, revenue, profit and margin per model.</li>
+        <li><b>Item comparison:</b> what actually earns and what is taking up shelf space.</li>
+        <li><b>Stock, balances and expense reports</b> from the same screen.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Base the next buying decision</b> on the profitability report, not on units sold. An item selling fast at 5% margin is not better than one selling half the quantity at 20%.</div></div>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">11</span> Invoice template, employees and users</h2>
+      <p class="lead">Three administration screens: the printed invoice layout, employee records, and user permissions.</p>
+      <figure><img src="images/09-invoice.jpg" alt="Invoice template"><figcaption>Invoice template — the printed invoice</figcaption></figure>
+      <ul class="dots">
+        <li><b>Invoice template:</b> company name and logo and the invoice details that print (customer, items, total, tax).</li>
+        <li><b>Employees:</b> the team's records.</li>
+        <li><b>Users and permissions:</b> who can open what — important with more than one person on the system.</li>
+      </ul>
+      <figure><img src="images/11-users.jpg" alt="Users"><figcaption>Users and permissions</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">12</span> Activity log</h2>
+      <p class="lead">Every action on the system is recorded: who did it, when, and what was done.</p>
+      <figure><img src="images/12-log.jpg" alt="Activity log"><figcaption>Activity log — who did what and when</figcaption></figure>
+      <p>The log shows invoice creation, receipts and payments, and edits — useful when a figure looks strange and you need to know who touched it.</p>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">13</span> Trial and installation</h2>
+      <p class="lead">The version you open is a demonstration build — 7 days.</p>
+      <ul class="dots">
+        <li><b>Trial:</b> 7 days with every section working.</li>
+        <li><b>Install the program:</b> a button at the top of the screen sets it up on your device like an app.</li>
+        <li><b>Data:</b> the current data belongs to a sample company so you can see the system working with realistic numbers — it is cleared when you start with your own.</li>
+        <li><b>Buying and activation:</b> agreed on WhatsApp with Eng. Hany Bakr, paid by Vodafone Cash or InstaPay to +20 100 821 9417.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Before you buy, run one full cycle</b> on your own data: a new item, a purchase invoice, a sales invoice, an expense, then look at the dashboard. If the numbers come out right, the system fits your business.</div></div>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">14</span> FAQ</h2>
+      <div class="faq">
+        <div class="q">Is this a full system or a set of screens?</div>
+        <div class="a">A full system: an invoice takes stock down, a collection goes into the cash box, an expense comes out of it, and the dashboard adds it all up.</div>
+        <div class="q">Does it support more than one branch and cash box?</div>
+        <div class="a">Yes — a main box and branch boxes, each movement on its own box. The number of branches and syncing is confirmed on WhatsApp.</div>
+        <div class="q">Does it handle buying in dollars?</div>
+        <div class="a">Yes, a purchase invoice in its own currency (EGP/USD) at its exchange rate, with a separate dollar box.</div>
+        <div class="q">Does it track IMEI for phones?</div>
+        <div class="a">Yes, items marked IMEI track each device by serial.</div>
+        <div class="q">Can I stop an employee from opening a screen?</div>
+        <div class="a">Yes, in Users and permissions you decide what each user sees and edits.</div>
+        <div class="q">Does the customer get a decent invoice?</div>
+        <div class="a">Yes — the invoice template sets the company name, the logo and what prints on the customer's copy.</div>
+        <div class="q">Where is my data stored?</div>
+        <div class="a">On your device in the browser, and it stays yours. Ask about the backup routine before entering real data.</div>
+        <div class="q">Can I start with my own data?</div>
+        <div class="a">Yes, the current data is a demonstration — it is cleared and you start with your own items, customers and suppliers.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">15</span> Support</h2>
+      <p class="lead">Any question about setup, activation or a feature you need, message us on WhatsApp.</p>
+      <p><b>WhatsApp and phone:</b> +20 100 821 9417 · +20 122 290 3071<br><b>Eng. Hany Bakr</b> — business apps and systems.</p>
+      <p class="lead">This guide covers the ERP system version 1.0. The screens and figures in the pictures come from the demonstration company.</p>
+    </section>
+
+    <footer class="doc">ERP — <b>Eng. Hany Bakr</b> · +20 100 821 9417 · +20 122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

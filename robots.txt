@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://hanybkr-dev.github.io/sitemap.xml
+
+Sitemap: https://abni-bi-edak.pages.dev/sitemap.xml
+Disallow: /marketing/

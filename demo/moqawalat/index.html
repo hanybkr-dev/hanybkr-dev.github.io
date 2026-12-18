@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>برنامج المقاولات — مشاريع ومستخلصات وخامات وعمالة</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--g1:#0f766e;--g2:#115e59;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--ok:#15803d;--bad:#b91c1c;--gold:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:78px}
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:14px 14px 12px;position:sticky;top:0;z-index:30}
+header .top{display:flex;align-items:center;gap:10px}
+header .logo{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px}
+header b{font-size:17px;display:block}
+header span{font-size:12.5px;opacity:.85}
+header .gear{margin-inline-start:auto;background:rgba(255,255,255,.16);border:0;color:#fff;width:40px;height:40px;border-radius:12px;font-size:18px}
+main{padding:12px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 6px 18px -12px rgba(15,23,42,.35);margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:15.5px}
+.card .sub{font-size:12.5px;color:var(--mut);line-height:1.6}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi{background:#fff;border-radius:14px;padding:12px;box-shadow:0 6px 18px -14px rgba(15,23,42,.4)}
+.kpi .l{font-size:12px;color:var(--mut);font-weight:700}
+.kpi .v{font-size:19px;font-weight:900;margin-top:3px}
+.kpi .v small{font-size:11.5px;font-weight:700;color:var(--mut)}
+.btn{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:800;font-size:14px;background:var(--g1);color:#fff;cursor:pointer}
+.btn.gray{background:#e2e8f0;color:#0f172a}
+.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.btn.wa{background:#25d366;color:#04310f}
+.btn.block{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.list .item{display:flex;gap:8px;align-items:flex-start;background:#fff;border-radius:14px;padding:11px 12px;margin-bottom:8px;box-shadow:0 4px 14px -12px rgba(15,23,42,.5)}
+.list .main{flex:1;min-width:0}
+.list .nm{font-weight:800;font-size:14.5px}
+.list .meta{font-size:12px;color:var(--mut);margin-top:2px;line-height:1.6}
+.chip{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e6f4f1;color:#0f766e;margin-inline-end:5px}
+.chip.warn{background:#fef3c7;color:#92400e}
+.chip.bad{background:#fee2e2;color:#991b1b}
+.chip.ok{background:#dcfce7;color:#166534}
+.tabs{display:flex;gap:6px;overflow:auto;padding:8px 12px;background:#fff;position:sticky;top:70px;z-index:20;border-bottom:1px solid var(--line)}
+.tabs button{border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:8px 13px;font:inherit;font-weight:800;font-size:13px;white-space:nowrap;color:#334155}
+.tabs button.on{background:var(--g1);color:#fff;border-color:var(--g1)}
+nav.bottom{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom button{flex:1;border:0;background:none;padding:9px 2px 10px;font:inherit;font-size:11px;font-weight:800;color:#64748b;display:grid;gap:2px;justify-items:center}
+nav.bottom button.on{color:var(--g1)}
+nav.bottom .ic{font-size:17px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center;z-index:60}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 22px;position:relative}
+.sheet h3{margin:0 40px 10px 0;font-size:17px}
+.sheet .x{position:absolute;inset-inline-start:14px;top:14px;border:0;background:#f1f5f9;width:32px;height:32px;border-radius:10px;font-size:15px}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:#334155;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border-radius:12px;border:1.5px solid var(--line);font:inherit;font-size:14.5px;background:#f8fafc}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--g1);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+table.tb{width:100%;border-collapse:collapse;font-size:12.5px}
+table.tb th,table.tb td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:right}
+table.tb th{color:var(--mut);font-size:11.5px}
+.tablewrap{overflow:auto;background:#fff;border-radius:14px}
+.empty{text-align:center;color:var(--mut);font-size:13px;padding:18px}
+.toast{position:fixed;inset-inline:10px;bottom:90px;background:#0f3d34;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;z-index:70;display:none}
+#demoBar{position:sticky;top:0;z-index:99999;width:100%;background:linear-gradient(90deg,#b45309,#f59e0b);color:#1a1205;font:800 12.5px/1.4 Cairo,Tahoma,Arial,sans-serif;display:flex;gap:8px;align-items:center;justify-content:center;padding:7px 10px;flex-wrap:wrap}
+#demoBar .ph{direction:ltr;font-family:monospace}
+#demoBar button{border:0;border-radius:999px;background:#1a1205;color:#fde68a;padding:5px 10px;font:inherit;cursor:pointer}
+.wm{text-align:center;font-size:11.5px;color:#94a3b8;padding:14px 0 4px}
+@media print{body>*{display:none!important}#pr{display:block!important}}
+#pr{display:none}
+</style>
+<script id="trialHead">
+(function(){
+  var F='moq_trial_first', DAY=86400000, LIMIT=7*DAY;
+  try{
+    var first=parseInt(localStorage.getItem(F)||'0',10);
+    if(!first){ first=Date.now(); localStorage.setItem(F,String(first)); }
+    var left=Math.ceil((first+LIMIT-Date.now())/DAY);
+    document.documentElement.setAttribute('data-trial-days-left', String(left>0?left:0));
+    if(Date.now()-first>LIMIT){ document.documentElement.setAttribute('data-trial-locked','1'); }
+  }catch(e){}
+})();
+</script>
+<script src="/assets/licence/codes-moqawalat.js?v=2"></script>
+<script>window.LIC={program:"moqawalat",name:"برنامج المقاولات"};</script>
+<script src="/assets/licence/licence.js?v=9"></script>
+<script src="/assets/sw-refresh.js?v=1"></script>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+<div id="demoBar"><span class="tag" id="trialTag">نسخة تجربة — 7 أيام</span><button type="button" id="actBtn">ادخل كود التفعيل</button><span>للشراء: <span class="ph">01008219417</span></span><button type="button" id="rst">إعادة ضبط التجربة</button></div>
+<header>
+  <div class="top">
+    <div class="logo" id="logoBox"></div>
+    <div><b id="coName">شركة المقاولات</b><span>مشاريع · مستخلصات · خامات · عمالة</span></div>
+    <button class="gear" id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M3.2 7.5l2.6 1.5M18.2 15l2.6 1.5M3.2 16.5l2.6-1.5M18.2 9l2.6-1.5"/></svg></button>
+  </div>
+</header>
+<div class="tabs" id="tabs"></div>
+<main id="app"></main>
+<nav class="bottom" id="nav"></nav>
+<div id="modalHost"></div>
+<div class="toast" id="toast"></div>
+<div id="pr"></div>
+<script src="/assets/pwa-install.js?v=6" defer></script>
+<script src="/assets/apps-api-client.js?v=3"></script>
+<script src="/assets/apps-bridge.js?v=11"></script>
+<script>
+/* ================= البيانات ================= */
+var KEY='moq_v2';
+var DB=null;
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function uid(p){return (p||'x')+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function num(n){return Math.round((+n||0)*100)/100}
+function fmt(n){return num(n).toLocaleString('en-US',{maximumFractionDigits:2})}
+function money(n){return fmt(n)+' ج.م'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+function dstr(d){if(!d)return '—';var p=String(d).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d}
+
+function seed(){
+  var P1=uid('p'),P2=uid('p'),P3=uid('p'),S1=uid('s'),S2=uid('s'),S3=uid('s');
+  return {
+    setup:{company:'شركة النيل للمقاولات',phone:'01008219417',addr:'العبور — الحي الأول',tax:'',logo:''},
+    projects:[
+      {id:P1,code:'PRJ-001',name:'عمارة سكنية — العبور الحي الثامن',client:'الحاج محمود عبد الله',clientPhone:'01001234567',contract:2400000,start:'2026-03-01',end:'2027-02-28',status:'شغال',notes:'عمارة 5 أدوار — هيكل وتشطيبات'},
+      {id:P2,code:'PRJ-002',name:'فيلا الشيخ زايد — تسليم مفتاح',client:'م. هشام فؤاد',clientPhone:'01112223344',contract:1850000,start:'2026-06-15',end:'2027-06-14',status:'شغال',notes:'فيلا 3 أدوار + بدروم'},
+      {id:P3,code:'PRJ-003',name:'محل تجاري — مول العبور',client:'شركة النور للتجارة',clientPhone:'01234567890',contract:620000,start:'2026-09-01',end:'2026-12-31',status:'متوقف',notes:'تأجيل بسبب تراخيص'}
+    ],
+    boq:[
+      {id:uid('b'),pid:P1,code:'1-1',desc:'حفر وردم أساسات',unit:'م3',qty:420,price:180},
+      {id:uid('b'),pid:P1,code:'1-2',desc:'خرسانة عادية للقواعد',unit:'م3',qty:95,price:1450},
+      {id:uid('b'),pid:P1,code:'1-3',desc:'خرسانة مسلحة (أعمدة وكمرات)',unit:'م3',qty:260,price:2100},
+      {id:uid('b'),pid:P1,code:'1-4',desc:'مباني طوب طفلي',unit:'م2',qty:1450,price:145},
+      {id:uid('b'),pid:P1,code:'1-5',desc:'محارة أسمنتية',unit:'م2',qty:1980,price:75},
+      {id:uid('b'),pid:P2,code:'1-1',desc:'أعمال الحفر والبدروم',unit:'م3',qty:680,price:190},
+      {id:uid('b'),pid:P2,code:'1-2',desc:'خرسانة مسلحة للهيكل',unit:'م3',qty:310,price:2250},
+      {id:uid('b'),pid:P2,code:'1-3',desc:'تشطيبات داخلية كاملة',unit:'م2',qty:520,price:620},
+      {id:uid('b'),pid:P3,code:'1-1',desc:'أعمال كهرباء',unit:'نقطة',qty:120,price:340}
+    ],
+    extracts:[
+      {id:uid('e'),pid:P1,no:1,date:'2026-05-05',desc:'مستخلص أعمال الحفر والقواعد',amount:520000,retention:5,status:'معتمد'},
+      {id:uid('e'),pid:P1,no:2,date:'2026-08-20',desc:'مستخلص الهيكل الخرساني',amount:760000,retention:5,status:'معتمد'},
+      {id:uid('e'),pid:P1,no:3,date:'2026-12-01',desc:'مستخلص المباني والبداية في المحارة',amount:380000,retention:5,status:'تحت المراجعة'},
+      {id:uid('e'),pid:P2,no:1,date:'2026-09-10',desc:'مستخلص البدروم',amount:410000,retention:10,status:'معتمد'}
+    ],
+    suppliers:[
+      {id:S1,name:'مؤسسة الأمل للحديد',phone:'01098765432'},
+      {id:S2,name:'شركة الدلتا للأسمنت',phone:'01122334455'},
+      {id:S3,name:'مورد طوب العبور',phone:'01233445566'}
+    ],
+    materials:[
+      {id:uid('m'),pid:P1,sid:S1,date:'2026-04-02',desc:'حديد تسليح 12 مم',qty:18,unit:'طن',price:41500,paid:747000},
+      {id:uid('m'),pid:P1,sid:S2,date:'2026-04-10',desc:'أسمنت بورتلاندي',qty:240,unit:'شيكارة',price:135,paid:32400},
+      {id:uid('m'),pid:P1,sid:S3,date:'2026-07-18',desc:'طوب طفلي',qty:14000,unit:'طوبة',price:3.2,paid:40000},
+      {id:uid('m'),pid:P2,sid:S1,date:'2026-07-01',desc:'حديد تسليح 16 مم',qty:22,unit:'طن',price:42000,paid:900000},
+      {id:uid('m'),pid:P2,sid:S2,date:'2026-07-12',desc:'أسمنت',qty:300,unit:'شيكارة',price:137,paid:41100}
+    ],
+    labor:[
+      {id:uid('l'),pid:P1,name:'ورشة النجمة (نجارة مسلحة)',role:'نجارة',days:120,rate:450,paid:52000},
+      {id:uid('l'),pid:P1,name:'ورشة الحدادين',role:'حدادة',days:95,rate:520,paid:46000},
+      {id:uid('l'),pid:P1,name:'عمالة عادية — يومية',role:'عمالة',days:340,rate:280,paid:92000},
+      {id:uid('l'),pid:P2,name:'ورشة الشرق (مباني)',role:'مباني',days:150,rate:430,paid:58000}
+    ],
+    treasury:[
+      {id:uid('t'),pid:P1,date:'2026-05-10',type:'in',amount:494000,desc:'تحصيل مستخلص 1 بعد خصم الاحتباس'},
+      {id:uid('t'),pid:P1,date:'2026-04-02',type:'out',amount:747000,desc:'دفعة حديد'},
+      {id:uid('t'),pid:P2,date:'2026-09-20',type:'in',amount:369000,desc:'تحصيل مستخلص 1 بعد الاحتباس'}
+    ],
+    counter:{}
+  };
+}
+function load(){try{var raw=localStorage.getItem(KEY);if(raw){DB=JSON.parse(raw)}else{DB=seed();save()}}catch(e){DB=seed()}}
+function save(){
+  var raw;
+  try{ raw=JSON.stringify(DB); }catch(e){ toast('مش قادر أجهّز البيانات للحفظ','err'); return false }
+  try{
+    localStorage.setItem(KEY,raw);
+    var back=localStorage.getItem(KEY);
+    if(back!==raw){ toast('الحفظ مش مضمون على الجهاز ده — نزّل نسخة احتياطية','err'); return false }
+    return true;
+  }catch(e){
+    toast('الجهاز مش بيسمح بالحفظ (مساحة أو وضع تصفح خاص) — البيانات مش محفوظة','err');
+    return false;
+  }
+}
+load();
+
+/* ================= حسابات ================= */
+function proj(id){return (DB.projects||[]).filter(function(p){return p.id===id})[0]}
+function boqOf(pid){return (DB.boq||[]).filter(function(x){return x.pid===pid})}
+function extractsOf(pid){return (DB.extracts||[]).filter(function(x){return x.pid===pid})}
+function matsOf(pid){return (DB.materials||[]).filter(function(x){return x.pid===pid})}
+function laborOf(pid){return (DB.labor||[]).filter(function(x){return x.pid===pid})}
+function treasOf(pid){return (DB.treasury||[]).filter(function(x){return x.pid===pid})}
+function sum(a,f){return a.reduce(function(s,x){return s+(+f(x)||0)},0)}
+function boqTotal(pid){return sum(boqOf(pid),function(b){return (+b.qty||0)*(+b.price||0)})}
+function cosOf(pid){return (DB.changeOrders||[]).filter(function(x){return x.pid===pid})}
+function cosTotal(pid){return sum(cosOf(pid).filter(function(x){return x.status==='معتمد'}),function(x){return x.type==='deduct'?-(+x.amount||0):(+x.amount||0)})}
+function contractOf(p){var base=(+p.contract||0)||boqTotal(p.id);return num(base+cosTotal(p.id))}
+function execQty(b){return sum(b.stages||[],function(s){return +s.qty||0})}
+function boqValue(b){return num((+b.qty||0)*(+b.price||0))}
+function execValue(b){return num(execQty(b)*(+b.price||0))}
+function boqExecValue(pid){return num(sum(boqOf(pid),execValue))}
+function boqExecPct(pid){var c=contractOf(proj(pid)||{});return c?Math.round(boqExecValue(pid)/c*100):0}
+function milesOf(pid){return (DB.milestones||[]).filter(function(x){return x.pid===pid})}
+function mileAmount(m){var a=+m.amount||0;if(a)return a;var c=contractOf(proj(m.pid)||{});return num(c*(+m.pct||0)/100)}
+function extractNet(e){return num((+e.amount||0)*(1-(+e.retention||0)/100))}
+function extractsTotal(pid){return sum(extractsOf(pid),function(e){return +e.amount||0})}
+function extractsPaid(pid){return sum(extractsOf(pid),function(e){return extractNet(e)})}
+function matsCost(pid){return sum(matsOf(pid),function(m){return (+m.qty||0)*(+m.price||0)})}
+function matsPaid(pid){return sum(matsOf(pid),function(m){return +m.paid||0})}
+function laborCost(pid){return sum(laborOf(pid),function(l){return (+l.days||0)*(+l.rate||0)})}
+function laborPaid(pid){return sum(laborOf(pid),function(l){return +l.paid||0})}
+function treasIn(pid){return sum(treasOf(pid).filter(function(t){return t.type==='in'}),function(t){return +t.amount||0})}
+function treasOut(pid){return sum(treasOf(pid).filter(function(t){return t.type==='out'}),function(t){return +t.amount||0})}
+function costOf(pid){return num(matsCost(pid)+laborCost(pid))}
+function profitOf(pid){return num(extractsTotal(pid)-costOf(pid))}
+function execPct(pid){var c=contractOf(proj(pid)||{});return c?Math.round(extractsTotal(pid)/c*100):0}
+
+/* ================= واجهة ================= */
+var IC={
+ home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+ proj:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2"/>',
+ doc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+ chart:'<path d="M3 20h18"/><path d="M7 20v-7M12 20V6M17 20v-10"/>',
+ build:'<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/>'
+};
+function ic(k,sz){return '<svg viewBox="0 0 24 24" width="'+(sz||18)+'" height="'+(sz||18)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(IC[k]||'')+'</svg>'}
+var view='home', pid=null;
+var TABS=[['home','الرئيسية'],['projects','المشاريع'],['boq','بنود الأعمال'],['exec','التنفيذ بالمراحل'],['extracts','المستخلصات'],['materials','الخامات'],['labor','العمالة'],['treasury','الخزنة'],['reports','التقارير']];
+function render(){
+  document.getElementById('logoBox').innerHTML=ic('build',24);
+  document.getElementById('coName').textContent=(DB.setup&&DB.setup.company)||'شركة المقاولات';
+  document.getElementById('tabs').innerHTML=TABS.map(function(t){
+    return '<button class="'+(view===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>';
+  }).join('');
+  document.getElementById('app').innerHTML=bodyHtml();
+  document.getElementById('nav').innerHTML=[['home','home','الرئيسية'],['projects','proj','المشاريع'],['extracts','doc','المستخلصات'],['reports','chart','التقارير']].map(function(n){
+    return '<button class="'+(view===n[0]?'on':'')+'" onclick="go(\''+n[0]+'\')"><span class="ic">'+ic(n[1],20)+'</span>'+n[2]+'</button>';
+  }).join('');
+}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function openSheet(title,html,onOpen){
+  document.getElementById('modalHost').innerHTML='<div class="modal" onclick="if(event.target===this)closeSheet()"><div class="sheet"><button class="x" onclick="closeSheet()">✕</button><h3>'+esc(title)+'</h3><div id="sheetBody">'+html+'</div></div></div>';
+  if(onOpen)onOpen();
+}
+function closeSheet(){document.getElementById('modalHost').innerHTML=''}
+function toast(m,k){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';t.style.background=k==='err'?'#b91c1c':'#0f3d34';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},2600)}
+
+function bodyHtml(){
+  if(view==='projects')return viewProjects();
+  if(view==='boq')return viewBoq();
+  if(view==='exec')return viewExec();
+  if(view==='extracts')return viewExtracts();
+  if(view==='materials')return viewMaterials();
+  if(view==='labor')return viewLabor();
+  if(view==='treasury')return viewTreasury();
+  if(view==='reports')return viewReports();
+  return viewHome();
+}
+function projPicker(){
+  var ps=DB.projects||[];
+  return '<div class="field"><label>المشروع</label><select id="pPick" onchange="pid=this.value;render()">'+ps.map(function(p){
+    return '<option value="'+p.id+'"'+(pid===p.id?' selected':'')+'>'+esc(p.code+' — '+p.name)+'</option>';
+  }).join('')+'</select></div>';
+}
+function needProj(){ if(!pid&&DB.projects.length)pid=DB.projects[0].id; return pid }
+
+function viewHome(){
+  needProj();
+  var totalContract=sum(DB.projects,function(p){return contractOf(p)});
+  var totalExtracts=sum(DB.projects,function(p){return extractsTotal(p.id)});
+  var totalCost=sum(DB.projects,function(p){return costOf(p.id)});
+  var totalProfit=num(totalExtracts-totalCost);
+  var openProjects=(DB.projects||[]).filter(function(p){return p.status==='شغال'}).length;
+  var html='<div class="kpis">'+
+    '<div class="kpi"><div class="l">قيمة التعاقدات</div><div class="v">'+fmt(totalContract)+' <small>ج.م</small></div></div>'+
+    '<div class="kpi"><div class="l">المستخلصات</div><div class="v">'+fmt(totalExtracts)+' <small>ج.م</small></div></div>'+
+    '<div class="kpi"><div class="l">التكلفة (خامات + عمالة)</div><div class="v">'+fmt(totalCost)+' <small>ج.م</small></div></div>'+
+    '<div class="kpi"><div class="l">الربح من المستخلصات</div><div class="v" style="color:'+(totalProfit>=0?'var(--ok)':'var(--bad)')+'">'+fmt(totalProfit)+' <small>ج.م</small></div></div>'+
+    '</div>';
+  html+='<div class="card"><h3>المشاريع ('+openProjects+' شغال من '+DB.projects.length+')</h3><div class="sub">اضغط على مشروع تشوف بنوده ومستخلصاته وخاماته وعمالته.</div></div>';
+  html+='<div class="list">'+DB.projects.map(function(p){
+    var pct=execPct(p.id), pr=profitOf(p.id);
+    return '<div class="item" onclick="pid=\''+p.id+'\';go(\'boq\')"><div class="main">'+
+      '<div class="nm">'+esc(p.name)+'</div>'+
+      '<div class="meta">'+esc(p.client)+' · تعاقد '+money(contractOf(p))+'</div>'+
+      '<div class="meta"><span class="chip '+(p.status==='شغال'?'ok':'warn')+'">'+esc(p.status)+'</span>'+
+      '<span class="chip">تنفيذ '+pct+'%</span>'+
+      '<span class="chip '+(pr>=0?'ok':'bad')+'">ربح '+money(pr)+'</span></div></div>'+
+      '<button class="btn sm gray">تفاصيل</button></div>';
+  }).join('')+'</div>';
+  return html;
+}
+
+function viewProjects(){
+  var html='<div class="card"><h3>المشاريع</h3><div class="sub">قيمة التعاقد ونسبة التنفيذ والربح لكل مشروع.</div>'+
+    '<button class="btn block" style="margin-top:10px" onclick="openProject()">+ مشروع جديد</button></div>';
+  html+='<div class="list">'+(DB.projects.length?DB.projects.map(function(p){
+    return '<div class="item"><div class="main"><div class="nm">'+esc(p.code)+' — '+esc(p.name)+'</div>'+
+      '<div class="meta">'+esc(p.client)+(p.clientPhone?' · '+esc(p.clientPhone):'')+'</div>'+
+      '<div class="meta">تعاقد '+money(contractOf(p))+' · مستخلصات '+money(extractsTotal(p.id))+' · تكلفة '+money(costOf(p.id))+'</div>'+
+      '<div class="meta"><span class="chip '+(p.status==='شغال'?'ok':'warn')+'">'+esc(p.status)+'</span><span class="chip">'+dstr(p.start)+' ← '+dstr(p.end)+'</span></div></div>'+
+      '<div style="display:grid;gap:5px"><button class="btn sm gray" onclick="openProject(\''+p.id+'\')">تعديل</button>'+
+      '<button class="btn sm" onclick="pid=\''+p.id+'\';go(\'boq\')">افتح</button></div></div>';
+  }).join(''):'<div class="empty">مفيش مشاريع — اضغط «+ مشروع جديد»</div>')+'</div>';
+  return html;
+}
+function openProject(id){
+  var p=id?proj(id):{code:'PRJ-'+String((DB.projects.length+1)).padStart(3,'0'),name:'',client:'',clientPhone:'',contract:'',start:today(),end:'',status:'شغال',notes:''};
+  openSheet(id?'تعديل مشروع':'مشروع جديد',
+    '<div class="field"><label>اسم المشروع</label><input id="f_name" value="'+esc(p.name)+'"></div>'+
+    '<div class="row2"><div class="field"><label>الكود</label><input id="f_code" value="'+esc(p.code)+'"></div>'+
+    '<div class="field"><label>قيمة التعاقد</label><input id="f_contract" inputmode="decimal" value="'+esc(p.contract)+'"></div></div>'+
+    '<div class="field"><label>العميل</label><input id="f_client" value="'+esc(p.client)+'"></div>'+
+    '<div class="field"><label>تليفون العميل</label><input id="f_phone" inputmode="tel" value="'+esc(p.clientPhone)+'"></div>'+
+    '<div class="row2"><div class="field"><label>البداية</label><input type="date" id="f_start" value="'+esc(p.start)+'"></div>'+
+    '<div class="field"><label>النهاية</label><input type="date" id="f_end" value="'+esc(p.end)+'"></div></div>'+
+    '<div class="field"><label>الحالة</label><select id="f_status">'+['شغال','متوقف','خلص'].map(function(s){return '<option'+(p.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'+
+    '<div class="field"><label>ملاحظات</label><textarea id="f_notes" rows="2">'+esc(p.notes)+'</textarea></div>'+
+    '<div class="row"><button class="btn" onclick="saveProject(\''+(id||'')+'\')">حفظ</button><button class="btn gray" onclick="closeSheet()">إلغاء</button></div>');
+}
+function saveProject(id){
+  var g=function(k){var e=document.getElementById(k);return e?e.value:''};
+  var o={name:g('f_name').trim(),code:g('f_code').trim()||('PRJ-'+String(DB.projects.length+1).padStart(3,'0')),contract:+g('f_contract')||0,client:g('f_client').trim(),clientPhone:g('f_phone').trim(),start:g('f_start'),end:g('f_end'),status:g('f_status'),notes:g('f_notes').trim()};
+  if(!o.name)return toast('اكتب اسم المشروع','err');
+  if(id){var p=proj(id);Object.keys(o).forEach(function(k){p[k]=o[k]})}
+  else{o.id=uid('p');DB.projects.push(o);pid=o.id}
+  save();closeSheet();render();toast('اتحفظ','ok');
+}
+
+function viewBoq(){
+  needProj();var p=proj(pid);if(!p)return '<div class="empty">ضيف مشروع الأول</div>';
+  var rows=boqOf(pid);
+  var html='<div class="card">'+projPicker()+'<div class="sub">قيمة البنود: <b>'+money(boqTotal(pid))+'</b> · قيمة التعاقد: <b>'+money(contractOf(p))+'</b></div>'+
+    '<button class="btn block" style="margin-top:10px" onclick="openBoq()">+ بند جديد</button></div>';
+  html+='<div class="tablewrap"><table class="tb"><tr><th>الكود</th><th>البند</th><th>الوحدة</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th></th></tr>'+
+    (rows.length?rows.map(function(b){
+      return '<tr><td>'+esc(b.code)+'</td><td>'+esc(b.desc)+'</td><td>'+esc(b.unit)+'</td><td>'+fmt(b.qty)+'</td><td>'+fmt(b.price)+'</td><td><b>'+fmt((+b.qty||0)*(+b.price||0))+'</b></td>'+
+        '<td><button class="btn sm gray" onclick="openBoq(\''+b.id+'\')">✏️</button></td></tr>';
+    }).join(''):'<tr><td colspan="7" class="empty">مفيش بنود</td></tr>')+
+    '<tr><td colspan="5"><b>الإجمالي</b></td><td colspan="2"><b>'+fmt(boqTotal(pid))+'</b></td></tr></table></div>';
+  var cos=cosOf(pid);
+  html+='<div class="card" style="margin-top:10px"><h3>أوامر التغيير</h3>'+
+    '<div class="sub">الإضافات والخصومات المعتمدة بتتضاف على قيمة التعاقد: <b>'+money(cosTotal(pid))+'</b> · إجمالي التعاقد بعد التغييرات <b>'+money(contractOf(p))+'</b></div>'+
+    '<button class="btn block" style="margin-top:8px" onclick="openCO()">+ أمر تغيير</button></div>';
+  html+='<div class="list">'+(cos.length?cos.map(function(c){
+    return '<div class="item"><div class="main"><div class="nm">'+(c.type==='deduct'?'خصم':'إضافة')+' — '+esc(c.desc)+'</div>'+
+      '<div class="meta">'+dstr(c.date)+' · '+(c.no?'#'+esc(c.no)+' · ':'')+'<span class="chip '+(c.status==='معتمد'?(c.type==='deduct'?'bad':'ok'):'warn')+'">'+esc(c.status)+'</span></div></div>'+
+      '<b style="color:'+(c.type==='deduct'?'var(--bad)':'var(--ok)')+'">'+(c.type==='deduct'?'-':'+')+money(c.amount)+'</b>'+
+      '<button class="btn sm gray" onclick="delCO(\''+c.id+'\')">🗑</button></div>';
+  }).join(''):'<div class="empty">مفيش أوامر تغيير</div>')+'</div>';
+  return html;
+}
+function openBoq(id){
+  var b=id?(DB.boq.filter(function(x){return x.id===id})[0]):{code:'',desc:'',unit:'م3',qty:'',price:''};
+  openSheet(id?'تعديل بند':'بند جديد',
+    '<div class="field"><label>وصف البند</label><input id="b_desc" value="'+esc(b.desc)+'"></div>'+
+    '<div class="row2"><div class="field"><label>الكود</label><input id="b_code" value="'+esc(b.code)+'"></div>'+
+    '<div class="field"><label>الوحدة</label><input id="b_unit" value="'+esc(b.unit)+'"></div></div>'+
+    '<div class="row2"><div class="field"><label>الكمية</label><input id="b_qty" inputmode="decimal" value="'+esc(b.qty)+'"></div>'+
+    '<div class="field"><label>سعر الوحدة</label><input id="b_price" inputmode="decimal" value="'+esc(b.price)+'"></div></div>'+
+    '<div class="row"><button class="btn" onclick="saveBoq(\''+(id||'')+'\')">حفظ</button><button class="btn gray" onclick="closeSheet()">إلغاء</button></div>');
+}
+function saveBoq(id){
+  var g=function(k){var e=document.getElementById(k);return e?e.value:''};
+  var o={pid:pid,code:g('b_code').trim(),desc:g('b_desc').trim(),unit:g('b_unit').trim(),qty:+g('b_qty')||0,price:+g('b_price')||0};
+  if(!o.desc)return toast('اكتب وصف البند','err');
+  if(id){var b=DB.boq.filter(function(x){return x.id===id})[0];Object.keys(o).forEach(function(k){b[k]=o[k]})}
+  else{o.id=uid('b');DB.boq.push(o)}
+  save();closeSheet();render();toast('اتحفظ','ok');
+}
+
+function openCO(){
+  openSheet('أمر تغيير جديد',
+    '<div class="row2"><div class="field"><label>النوع</label><select id="co_type"><option value="add">إضافة (زيادة أعمال)</option><option value="deduct">خصم (شغل اتشال)</option></select></div>'+
+    '<div class="field"><label>رقم الأمر</label><input id="co_no" inputmode="numeric" placeholder="1"></div></div>'+
+    '<div class="field"><label>الوصف</label><input id="co_desc" placeholder="مثال: إضافة سور خارجي"></div>'+
+    '<div class="row2"><div class="field"><label>القيمة</label><input id="co_amount" inputmode="decimal"></div>'+
+    '<div class="field"><label>التاريخ</label><input type="date" id="co_date" value="'+today()+'"></div></div>'+
+    '<div class="field"><label>الحالة</label><select id="co_status"><option>معتمد</option><option>معلق</option></select></div>'+
+    '<div class="row"><button class="btn" onclick="saveCO()">حفظ</button><button class="btn gray" onclick="closeSheet()">إلغاء</button></div>');
+}
+function saveCO(){
+  var g=function(k){var e=document.getElementById(k);return e?e.value:''};
+  var a=+g('co_amount')||0;if(!a)return toast('اكتب القيمة','err');
+  DB.changeOrders=DB.changeOrders||[];
+  DB.changeOrders.push({id:uid('co'),pid:pid,type:g('co_type'),no:g('co_no').trim(),desc:g('co_desc').trim()||'أمر تغيير',amount:a,date:g('co_date'),status:g('co_status')});
+  var ok=save();closeSheet();render();toast(ok?'اتحفظ':'متحفظش',ok?'ok':'err');
+}
+function delCO(id){
+  if(!confirm('تحذف أمر التغيير ده؟'))return;
+  DB.changeOrders=(DB.changeOrders||[]).filter(function(x){return x.id!==id});
+  save();render();toast('اتحذف','ok');
+}
+
+function viewExtracts(){
+  needProj();
+  var rows=extractsOf(pid);
+  var html='<div class="card">'+projPicker()+
+    '<div class="sub">إجمالي المستخلصات: <b>'+money(extractsTotal(pid))+'</b> · صافي بعد الاحتباس: <b>'+money(extractsPaid(pid))+'</b> · نسبة التنفيذ: <b>'+execPct(pid)+'%</b></div>'+
+    '<button class="btn block" style="margin-top:10px" onclick="openExtract()">+ مستخلص جديد</button></div>';
+  var ms=milesOf(pid), mTot=sum(ms,function(m){return mileAmount(m)}), mGot=sum(ms.filter(function(m){return m.status==='محصل'}),function(m){return mileAmount(m)});
+  html+='<div class="card" style="margin-top:10px"><h3>مراحل الدفع</h3>'+
+    '<div class="sub">إجمالي المراحل: <b>'+money(mTot)+'</b> · المحصل: <b>'+money(mGot)+'</b> · الباقي: <b>'+money(mTot-mGot)+'</b></div>'+
+    '<button class="btn block" style="margin-top:8px" onclick="openMilestone()">+ مرحلة دفع</button></div>';
+  html+='<div class="list">'+(ms.length?ms.map(function(m){
+    return '<div class="item"><div class="main"><div class="nm">'+esc(m.name)+'</div>'+
+      '<div class="meta">'+(m.pct?'نسبة '+fmt(m.pct)+'% · ':'')+money(mileAmount(m))+(m.due?' · استحقاق '+dstr(m.due):'')+'</div>'+
+      '<div class="meta"><span class="chip '+(m.status==='محصل'?'ok':'warn')+'">'+esc(m.status)+'</span></div></div>'+
+      (m.status==='محصل'?'':'<button class="btn sm" onclick="collectMilestone(\''+m.id+'\')">تحصيل</button>')+
+      '<button class="btn sm gray" onclick="delMilestone(\''+m.id+'\')">🗑</button></div>';
+  }).join(''):'<div class="empty">مفيش مراحل دفع</div>')+'</div>';
+  html+='<div class="list">'+(rows.length?rows.map(function(e){
+    return '<div class="item"><div class="main"><div class="nm">مستخلص '+e.no+' — '+esc(e.desc)+'</div>'+
+      '<div class="meta">'+dstr(e.date)+' · إجمالي '+money(e.amount)+' · احتباس '+fmt(e.retention)+'% · صافي '+money(extractNet(e))+'</div>'+
+      '<div class="meta"><span class="chip '+(e.status==='معتمد'?'ok':'warn')+'">'+esc(e.status)+'</span></div></div>'+
+      '<div style="display:grid;gap:5px"><button class="btn sm gray" onclick="openExtract(\''+e.id+'\')">✏️</button>'+
+      '<button class="btn sm" onclick="printExtract(\''+e.id+'\')">🖨</button></div></div>';
+  }).join(''):'<div class="empty">مفيش مستخلصات</div>')+'</div>';
+  return html;
+}
+function openExtract(id){
+  var e=id?(DB.extracts.filter(function(x){return x.id===id})[0]):{no:extractsOf(pid).length+1,date:today(),desc:'',amount:'',retention:5,status:'تحت المراجعة'};
+  openSheet(id?'تعديل مستخلص':'مستخلص جديد',
+    '<div class="row2"><div class="field"><label>رقم المستخلص</label><input id="e_no" inputmode="numeric" value="'+esc(e.no)+'"></div>'+
+    '<div class="field"><label>التاريخ</label><input type="date" id="e_date" value="'+esc(e.date)+'"></div></div>'+
+    '<div class="field"><label>الوصف</label><input id="e_desc" value="'+esc(e.desc)+'"></div>'+
+    '<div class="row2"><div class="field"><label>الإجمالي</label><input id="e_amount" inputmode="decimal" value="'+esc(e.amount)+'"></div>'+
+    '<div class="field"><label>الاحتباس %</label><input id="e_ret" inputmode="decimal" value="'+esc(e.retention)+'"></div></div>'+
+    '<div class="field"><label>الحالة</label><select id="e_status">'+['تحت المراجعة','معتمد','مدفوع'].map(function(s){return '<option'+(e.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'+
+    '<div class="row"><button class="btn" onclick="saveExtract(\''+(id||'')+'\')">حفظ</button><button class="btn gray" onclick="closeSheet()">إلغاء</button></div>');
+}
+function saveExtract(id){
+  var g=function(k){var e=document.getElementById(k);return e?e.value:''};
+  var o={pid:pid,no:+g('e_no')||1,date:g('e_date'),desc:g('e_desc').trim(),amount:+g('e_amount')||0,retention:+g('e_ret')||0,status:g('e_status')};
+  if(!o.amount)return toast('اكتب قيمة المستخلص','err');
+  var cur=extractsTotal(pid)-(id?((DB.extracts.filter(function(x){return x.id===id})[0]||{}).amount||0):0);
+  var con=contractOf(proj(pid)||{});
+  var after=cur+o.amount;
+  if(con&&after>con){
+    var pct=Math.round(after/con*100);
+    if(!confirm('تحذير: إجمالي المستخلصات هيبقى '+fmt(after)+' ج.م — يعني '+pct+'% من قيمة التعاقد ('+fmt(con)+' ج.م).\n\nمتأكد إنك عايز تحفظ؟'))return;
+  }
+  if(id){var e=DB.extracts.filter(function(x){return x.id===id})[0];Object.keys(o).forEach(function(k){e[k]=o[k]})}
+  else{o.id=uid('e');DB.extracts.push(o)}
+  var ok=save();closeSheet();render();
+  toast(ok?'اتحفظ':'متحفظش — راجع الرسالة فوق',ok?'ok':'err');
+}
+function delExtract(id){
+  var e=DB.extracts.filter(function(x){return x.id===id})[0];if(!e)return;
+  if(!confirm('تحذف مستخلص رقم '+e.no+' بقيمة '+money(e.amount)+'؟ الإجماليات هتتحدث.'))return;
+  DB.extracts=DB.extracts.filter(function(x){return x.id!==id});
+  var ok=save();render();toast(ok?'اتحذف':'متحذفش — راجع الرسالة','ok');
+}
+function openMilestone(){
+  openSheet('مرحلة دفع جديدة',
+    '<div class="field"><label>اسم المرحلة</label><input id="ml_name" placeholder="مثال: دفعة مقدمة"></div>'+
+    '<div class="row2"><div class="field"><label>النسبة من التعاقد %</label><input id="ml_pct" inputmode="decimal" placeholder="10"></div>'+
+    '<div class="field"><label>أو مبلغ ثابت</label><input id="ml_amount" inputmode="decimal" placeholder="اتركه فاضي لو بالنسبة"></div></div>'+
+    '<div class="field"><label>تاريخ الاستحقاق</label><input type="date" id="ml_due" value="'+today()+'"></div>'+
+    '<div class="row"><button class="btn" onclick="saveMilestone()">حفظ</button><button class="btn gray" onclick="closeSheet()">إلغاء</button></div>');
+}
+function saveMilestone(){
+  var g=function(k){var e=document.getElementById(k);return e?e.value:''};
+  var n=g('ml_name').trim(), pct=+g('ml_pct')||0, amt=+g('ml_amount')||0;
+  if(!n)return toast('اكتب اسم المرحلة','err');
+  if(!pct&&!amt)return toast('اكتب نسبة أو مبلغ','err');
+  DB.milestones=DB.milestones||[];
+  DB.milestones.push({id:uid('ml'),pid:pid,name:n,pct:pct,amount:amt,due:g('ml_due'),status:'مستحق'});
+  var ok=save();closeSheet();render();toast(ok?'اتحفظ':'متحفظش',ok?'ok':'err');
+}
+function collectMilestone(id){
+  var m=(DB.milestones||[]).filter(function(x){return x.id===id})[0];if(!m)return;
+  var v=mileAmount(m);
+  if(!confirm('تحصيل '+money(v)+' من مرحلة «'+m.name+'»؟ هيتسجل في الخزنة كداخل.'))return;
+  m.status='محصل';m.collectedAt=today();
+  DB.treasury.push({id:uid('t'),pid:m.pid,date:today(),type:'in',amount:v,desc:'تحصيل مرحلة: '+m.name});
+  var ok=save();render();toast(ok?'اتحصل واتسجل في الخزنة':'متحفظش',ok?'ok':'err');
+}
+function delMilestone(id){
+  if(!confirm('تحذف المرحلة دي؟'))return;
+  DB.milestones=(DB.milestones||[]).filter(function(x){return x.id!==id});
+  save();render();toast('اتحذفت','ok');
+}
+function printExtract(id){
+  var e=DB.extracts.filter(function(x){return x.id===id})[0];if(!e)return;
+  var p=proj(e.pid)||{},s=DB.setup||{};
+  var html='<div style="max-width:760px;margin:0 auto;font-family:Cairo,Tahoma,Arial,sans-serif;color:#000">'+
+    '<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px">'+
+    '<div style="font-size:21px;font-weight:900">'+esc(s.company||'')+'</div>'+
+    (s.phone?'<div style="font-size:13px">'+esc(s.phone)+'</div>':'')+
+    (s.addr?'<div style="font-size:12.5px">'+esc(s.addr)+'</div>':'')+
+    '<div style="font-size:16px;font-weight:900;margin-top:6px">مستخلص رقم '+esc(e.no)+'</div></div>'+
+    '<table style="width:100%;font-size:13.5px;margin-bottom:12px"><tr><td><b>المشروع:</b> '+esc(p.name||'')+'</td><td><b>الكود:</b> '+esc(p.code||'')+'</td></tr>'+
+    '<tr><td><b>العميل:</b> '+esc(p.client||'')+'</td><td><b>التاريخ:</b> '+dstr(e.date)+'</td></tr></table>'+
+    '<div style="font-size:14px;margin-bottom:8px"><b>عن:</b> '+esc(e.desc||'')+'</div>'+
+    '<table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr style="background:#eee"><th style="border:1px solid #999;padding:6px;text-align:right">البيان</th><th style="border:1px solid #999;padding:6px">القيمة</th></tr>'+
+    '<tr><td style="border:1px solid #999;padding:6px">إجمالي الأعمال المنفذة</td><td style="border:1px solid #999;padding:6px;text-align:center">'+money(e.amount)+'</td></tr>'+
+    '<tr><td style="border:1px solid #999;padding:6px">احتباس '+fmt(e.retention)+'%</td><td style="border:1px solid #999;padding:6px;text-align:center">'+money((+e.amount||0)*(+e.retention||0)/100)+'</td></tr>'+
+    '<tr><td style="border:1px solid #999;padding:6px"><b>الصافي المستحق</b></td><td style="border:1px solid #999;padding:6px;text-align:center"><b>'+money(extractNet(e))+'</b></td></tr></table>'+
+    '<div style="margin-top:26px;display:flex;justify-content:space-between;font-size:13px"><div>توقيع المقاول: ....................</div><div>توقيع العميل: ....................</div></div></div>';
+  var host=document.getElementById('pr');host.innerHTML=html;
+  var st=document.getElementById('prCss');
+  if(!st){st=document.createElement('style');st.id='prCss';st.textContent='#pr{display:none}@media print{html body > *:not(#pr){display:none!important}#pr{display:block!important;position:static;padding:0}@page{size:A4;margin:12mm}}';document.head.appendChild(st)}
+  window.print();
+}
+
+function viewExec(){
+  needProj();var p=proj(pid);if(!p)return '<div class="empty">ضيف مشروع الأول</div>';
+  var rows=boqOf(pid);
+  var html='<div class="card">'+projPicker()+
+    '<div class="sub">المنفذ من بنود الأعمال: <b>'+money(boqExecValue(pid))+'</b> من <b>'+money(contractOf(p))+'</b> · نسبة التنفيذ الفعلي <b>'+boqExecPct(pid)+'%</b></div></div>';
+  html+='<div class="tablewrap"><table class="tb"><tr><th>البند</th><th>الوحدة</th><th>الكمية</th><th>المنفذ</th><th>النسبة</th><th>قيمة المنفذ</th><th></th></tr>'+
+    (rows.length?rows.map(function(b){
+      var ex=execQty(b), pct=(+b.qty||0)?Math.round(ex/(+b.qty||0)*100):0;
+      return '<tr><td>'+esc(b.desc)+'</td><td>'+esc(b.unit)+'</td><td>'+fmt(b.qty)+'</td><td><b>'+fmt(ex)+'</b></td>'+
+        '<td><span class="chip '+(pct>=100?'ok':(pct>0?'warn':''))+'">'+pct+'%</span></td><td>'+fmt(execValue(b))+'</td>'+
+        '<td><button class="btn sm gray" onclick="openStages(\''+b.id+'\')">مراحل</button></td></tr>';
+    }).join(''):'<tr><td colspan="7" class="empty">مفيش بنود — ضيفها من «بنود الأعمال»</td></tr>')+
+    '</table></div>'+
+    '<div class="card" style="margin-top:10px"><div class="sub">الحصر بالمراحل: كل بند بيتقسم لمراحل (قواعد، أعمدة، مباني…) وبتحط كمية كل مرحلة — البرنامج يجمع المنفذ ويحسب النسبة وقيمة الشغل المنفذ.</div></div>';
+  return html;
+}
+function openStages(bid){
+  var b=DB.boq.filter(function(x){return x.id===bid})[0];if(!b)return;
+  b.stages=b.stages||[];
+  var rows=b.stages.map(function(st,i){
+    return '<tr><td>'+esc(st.name)+'</td><td>'+fmt(st.qty)+'</td><td>'+fmt((+st.qty||0)*(+b.price||0))+'</td>'+
+      '<td><button class="btn sm gray" onclick="delStage(\''+bid+'\','+i+')">🗑</button></td></tr>';
+  }).join('');
+  openSheet('مراحل: '+b.desc,
+    '<div class="sub">الكمية التعاقدية: <b>'+fmt(b.qty)+' '+esc(b.unit)+'</b> · المنفذ: <b>'+fmt(execQty(b))+'</b> ('+((+b.qty||0)?Math.round(execQty(b)/(+b.qty||0)*100):0)+'%)</div>'+
+    '<div class="tablewrap" style="margin:10px 0"><table class="tb"><tr><th>المرحلة</th><th>الكمية</th><th>القيمة</th><th></th></tr>'+
+    (rows||'<tr><td colspan="4" class="empty">مفيش مراحل لسه</td></tr>')+'</table></div>'+
+    '<div class="row2"><div class="field"><label>اسم المرحلة</label><input id="st_name" placeholder="مثال: قواعد"></div>'+
+    '<div class="field"><label>الكمية المنفذة</label><input id="st_qty" inputmode="decimal"></div></div>'+
+    '<div class="row"><button class="btn" onclick="addStage(\''+bid+'\')">+ ضيف المرحلة</button><button class="btn gray" onclick="closeSheet()">إغلاق</button></div>');
+}
+function addStage(bid){
+  var b=DB.boq.filter(function(x){return x.id===bid})[0];if(!b)return;
+  var n=(document.getElementById('st_name')||{}).value||'', q=+((document.getElementById('st_qty')||{}).value||0);
+  if(!n.trim())return toast('اكتب اسم المرحلة','err');
+  if(!q)return toast('اكتب الكمية','err');
+  b.stages=b.stages||[];b.stages.push({name:n.trim(),qty:q});
+  var ok=save();openStages(bid);toast(ok?'اتحفظ':'متحفظش','ok');
+}
+function delStage(bid,i){
+  var b=DB.boq.filter(function(x){return x.id===bid})[0];if(!b)return;
+  b.stages.splice(i,1);save();openStages(bid);
+}
+
+function viewMaterials(){
+  needProj();
+  var rows=matsOf(pid);
+  var html='<div class="card">'+projPicker()+
+    '<div class="sub">تكلفة الخامات: <b>'+money(matsCost(pid))+'</b> · المدفوع: <b>'+money(matsPaid(pid))+'</b> · الباقي: <b>'+money(matsCost(pid)-matsPaid(pid))+'</b></div>'+
+    '<div class="row" style="margin-top:10px"><button class="btn" onclick="openMat()">+ خامة / مشتريات</button><button class="btn gray" onclick="openSupplier()">+ مورد</button></div></div>';
+  html+='<div class="list">'+(rows.length?rows.map(function(m){
+    var sup=(DB.suppliers.filter(function(s){return s.id===m.sid})[0]||{}).name||'—';
+    var tot=(+m.qty||0)*(+m.price||0), rest=num(tot-(+m.paid||0));
+    return '<div class="item"><div class="main"><div class="nm">'+esc(m.desc)+'</div>'+
+      '<div class="meta">'+esc(sup)+' · '+dstr(m.date)+' · '+fmt(m.qty)+' '+esc(m.unit)+' × '+fmt(m.price)+' = <b>'+money(tot)+'</b></div>'+
+      '<div class="meta"><span class="chip '+(rest>0?'warn':'ok')+'">'+(rest>0?('باقي '+money(rest)):'مسدد')+'</span></div></div>'+
+      '<button class="btn sm gray" onclick="openMat(\''+m.id+'\')">✏️</button></div>';
+  }).join(''):'<div class="empty">مفيش خامات مسجلة</div>')+'</div>';
+  return html;
+}
+function openMat(id){
+  var lastSid=(DB.materials||[]).slice().sort(function(a,b){return (a.date||'')<(b.date||'')?1:-1})[0];
+  var m=id?DB.materials.filter(function(x){return x.id===id})[0]:{sid:(lastSid&&lastSid.sid)||(DB.suppliers[0]||{}).id,date:today(),desc:'',qty:'',unit:'طن',price:'',paid:''};
+  openSheet(id?'تعديل خامة':'خامة / مشتريات',
+    '<div class="field"><label>البيان</label><input id="m_desc" value="'+esc(m.desc)+'"></div>'+
+    '<div class="field"><label>المورد</label><select id="m_sid">'+DB.suppliers.map(function(s){return '<option value="'+s.id+'"'+(m.sid===s.id?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select></div>'+
+    '<div class="row2"><div class="field"><label>الكمية</label><input id="m_qty" inputmode="decimal" value="'+esc(m.qty)+'"></div>'+
+    '<div class="field"><label>الوحدة</label><input id="m_unit" value="'+esc(m.unit)+'"></div></div>'+
+    '<div class="row2"><div class="field"><label>سعر الوحدة</label><input id="m_price" inputmode="decimal" value="'+esc(m.price)+'"></div>'+
+    '<div class="field"><label>المدفوع</label><input id="m_paid" inputmode="decimal" value="'+esc(m.paid)+'"></div></div>'+
+    '<div class="field"><label>التاريخ</label><input type="date" id="m_date" value="'+esc(m.date)+'"></div>'+
+    '<div class="row"><button class="btn" onclick="saveMat(\''+(id||'')+'\')">حفظ</button><button class="btn gray" onclick="closeSheet()">إلغاء</button></div>');
+}
+function saveMat(id){
+  var g=function(k){var e=document.getElementById(k);return e?e.value:''};
+  var o={pid:pid,sid:g('m_sid'),desc:g('m_desc').trim(),qty:+g('m_qty')||0,unit:g('m_unit').trim(),price:+g('m_price')||0,paid:+g('m_paid')||0,date:g('m_date')};
+  if(!o.desc)return toast('اكتب البيان','err');
+  if(id){var m=DB.materials.filter(function(x){return x.id===id})[0];Object.keys(o).forEach(function(k){m[k]=o[k]})}
+  else{o.id=uid('m');DB.materials.push(o)}
+  save();closeSheet();render();toast('اتحفظ','ok');
+}
+function openSupplier(){
+  openSheet('مورد جديد',
+    '<div class="field"><label>اسم المورد</label><input id="s_name"></div>'+
+    '<div class="field"><label>التليفون</label><input id="s_phone" inputmode="tel"></div>'+
+    '<div class="row"><button class="btn" onclick="saveSupplier()">حفظ</button><button class="btn gray" onclick="closeSheet()">إلغاء</button></div>');
+}
+function saveSupplier(){
+  var n=(document.getElementById('s_name')||{}).value||'';
+  if(!n.trim())return toast('اكتب اسم المورد','err');
+  DB.suppliers.push({id:uid('s'),name:n.trim(),phone:((document.getElementById('s_phone')||{}).value||'').trim()});
+  save();closeSheet();render();toast('اتحفظ','ok');
+}
+
+function viewLabor(){
+  needProj();
+  var rows=laborOf(pid);
+  var html='<div class="card">'+projPicker()+
+    '<div class="sub">تكلفة العمالة: <b>'+money(laborCost(pid))+'</b> · المدفوع: <b>'+money(laborPaid(pid))+'</b> · الباقي: <b>'+money(laborCost(pid)-laborPaid(pid))+'</b></div>'+
+    '<button class="btn block" style="margin-top:10px" onclick="openLabor()">+ ورشة / عمالة</button></div>';
+  html+='<div class="list">'+(rows.length?rows.map(function(l){
+    var tot=(+l.days||0)*(+l.rate||0), rest=num(tot-(+l.paid||0));
+    return '<div class="item"><div class="main"><div class="nm">'+esc(l.name)+'</div>'+
+      '<div class="meta">'+esc(l.role)+' · '+fmt(l.days)+' يوم × '+fmt(l.rate)+' = <b>'+money(tot)+'</b></div>'+
+      '<div class="meta"><span class="chip '+(rest>0?'warn':'ok')+'">'+(rest>0?('باقي '+money(rest)):'مسدد')+'</span></div></div>'+
+      '<button class="btn sm gray" onclick="openLabor(\''+l.id+'\')">✏️</button></div>';
+  }).join(''):'<div class="empty">مفيش عمالة مسجلة</div>')+'</div>';
+  return html;
+}
+function openLabor(id){
+  var l=id?DB.labor.filter(function(x){return x.id===id})[0]:{name:'',role:'عمالة',days:'',rate:'',paid:''};
+  openSheet(id?'تعديل عمالة':'ورشة / عمالة',
+    '<div class="field"><label>الاسم / الورشة</label><input id="l_name" value="'+esc(l.name)+'"></div>'+
+    '<div class="field"><label>التخصص</label><input id="l_role" value="'+esc(l.role)+'"></div>'+
+    '<div class="row2"><div class="field"><label>عدد الأيام</label><input id="l_days" inputmode="decimal" value="'+esc(l.days)+'"></div>'+
+    '<div class="field"><label>سعر اليوم</label><input id="l_rate" inputmode="decimal" value="'+esc(l.rate)+'"></div></div>'+
+    '<div class="field"><label>المدفوع</label><input id="l_paid" inputmode="decimal" value="'+esc(l.paid)+'"></div>'+
+    '<div class="row"><button class="btn" onclick="saveLabor(\''+(id||'')+'\')">حفظ</button><button class="btn gray" onclick="closeSheet()">إلغاء</button></div>');
+}
+function saveLabor(id){
+  var g=function(k){var e=document.getElementById(k);return e?e.value:''};
+  var o={pid:pid,name:g('l_name').trim(),role:g('l_role').trim(),days:+g('l_days')||0,rate:+g('l_rate')||0,paid:+g('l_paid')||0};
+  if(!o.name)return toast('اكتب الاسم','err');
+  if(id){var l=DB.labor.filter(function(x){return x.id===id})[0];Object.keys(o).forEach(function(k){l[k]=o[k]})}
+  else{o.id=uid('l');DB.labor.push(o)}
+  save();closeSheet();render();toast('اتحفظ','ok');
+}
+
+function viewTreasury(){
+  needProj();
+  var rows=treasOf(pid).slice().sort(function(a,b){return a.date<b.date?1:-1});
+  var html='<div class="card">'+projPicker()+
+    '<div class="sub">داخل: <b>'+money(treasIn(pid))+'</b> · خارج: <b>'+money(treasOut(pid))+'</b> · الصافي: <b>'+money(treasIn(pid)-treasOut(pid))+'</b></div>'+
+    '<button class="btn block" style="margin-top:10px" onclick="openTreas()">+ حركة خزنة</button></div>';
+  html+='<div class="list">'+(rows.length?rows.map(function(t){
+    return '<div class="item"><div class="main"><div class="nm">'+esc(t.desc)+'</div>'+
+      '<div class="meta">'+dstr(t.date)+' · <span class="chip '+(t.type==='in'?'ok':'bad')+'">'+(t.type==='in'?'داخل':'خارج')+'</span></div></div>'+
+      '<b style="color:'+(t.type==='in'?'var(--ok)':'var(--bad)')+'">'+money(t.amount)+'</b></div>';
+  }).join(''):'<div class="empty">مفيش حركات</div>')+'</div>';
+  return html;
+}
+function openTreas(){
+  openSheet('حركة خزنة',
+    '<div class="field"><label>النوع</label><select id="t_type"><option value="in">داخل (تحصيل)</option><option value="out">خارج (مصروف)</option></select></div>'+
+    '<div class="field"><label>البيان</label><input id="t_desc"></div>'+
+    '<div class="row2"><div class="field"><label>المبلغ</label><input id="t_amount" inputmode="decimal"></div>'+
+    '<div class="field"><label>التاريخ</label><input type="date" id="t_date" value="'+today()+'"></div></div>'+
+    '<div class="row"><button class="btn" onclick="saveTreas()">حفظ</button><button class="btn gray" onclick="closeSheet()">إلغاء</button></div>');
+}
+function saveTreas(){
+  var g=function(k){var e=document.getElementById(k);return e?e.value:''};
+  var a=+g('t_amount')||0;if(!a)return toast('اكتب المبلغ','err');
+  DB.treasury.push({id:uid('t'),pid:pid,date:g('t_date'),type:g('t_type'),amount:a,desc:g('t_desc').trim()||(g('t_type')==='in'?'تحصيل':'مصروف')});
+  save();closeSheet();render();toast('اتحفظ','ok');
+}
+
+function viewReports(){
+  needProj();
+  var p=proj(pid);if(!p)return '<div class="empty">ضيف مشروع الأول</div>';
+  var con=contractOf(p),ext=extractsTotal(pid),mc=matsCost(pid),lc=laborCost(pid),pr=profitOf(pid);
+  var html='<div class="card">'+projPicker()+'</div>';
+  html+='<div class="kpis">'+
+    '<div class="kpi"><div class="l">قيمة التعاقد</div><div class="v">'+fmt(con)+'</div></div>'+
+    '<div class="kpi"><div class="l">المنفذ (مستخلصات)</div><div class="v">'+fmt(ext)+'</div></div>'+
+    '<div class="kpi"><div class="l">المتبقي من التعاقد</div><div class="v">'+fmt(con-ext)+'</div></div>'+
+    '<div class="kpi"><div class="l">الربح</div><div class="v" style="color:'+(pr>=0?'var(--ok)':'var(--bad)')+'">'+fmt(pr)+'</div></div>'+
+    '</div>';
+  html+='<div class="card"><div class="row"><button class="btn" onclick="printProject()">🖨 اطبع تقرير المشروع</button>'+
+    '<button class="btn gray" onclick="go(\'extracts\')">المستخلصات</button></div></div>';
+  html+='<div class="card"><h3>تفصيل التكلفة</h3><div class="tablewrap"><table class="tb">'+
+    '<tr><th>البند</th><th>التكلفة</th><th>المدفوع</th><th>الباقي</th></tr>'+
+    '<tr><td>خامات وموردين</td><td>'+fmt(mc)+'</td><td>'+fmt(matsPaid(pid))+'</td><td>'+fmt(mc-matsPaid(pid))+'</td></tr>'+
+    '<tr><td>عمالة وورش</td><td>'+fmt(lc)+'</td><td>'+fmt(laborPaid(pid))+'</td><td>'+fmt(lc-laborPaid(pid))+'</td></tr>'+
+    '<tr><td><b>الإجمالي</b></td><td><b>'+fmt(mc+lc)+'</b></td><td><b>'+fmt(matsPaid(pid)+laborPaid(pid))+'</b></td><td><b>'+fmt((mc+lc)-(matsPaid(pid)+laborPaid(pid)))+'</b></td></tr>'+
+    '</table></div></div>';
+  html+='<div class="card"><h3>الخزنة</h3><div class="sub">داخل '+money(treasIn(pid))+' · خارج '+money(treasOut(pid))+' · الصافي <b>'+money(treasIn(pid)-treasOut(pid))+'</b></div></div>';
+  // الربحية الشهرية والتراكمية
+  var months={};
+  extractsOf(pid).forEach(function(e){var k=String(e.date||'').slice(0,7);if(!k)return;months[k]=months[k]||{rev:0,cost:0};months[k].rev+=(+e.amount||0)});
+  matsOf(pid).forEach(function(m){var k=String(m.date||'').slice(0,7);if(!k)return;months[k]=months[k]||{rev:0,cost:0};months[k].cost+=((+m.qty||0)*(+m.price||0))});
+  laborOf(pid).forEach(function(l){var k=String(l.date||'').slice(0,7)||String(p.start||'').slice(0,7);if(!k)return;months[k]=months[k]||{rev:0,cost:0};months[k].cost+=((+l.days||0)*(+l.rate||0))});
+  var keys=Object.keys(months).sort(), cum=0;
+  var mrows=keys.map(function(k){var m=months[k],pr=num(m.rev-m.cost);cum=num(cum+pr);
+    return '<tr><td>'+k+'</td><td>'+fmt(m.rev)+'</td><td>'+fmt(m.cost)+'</td><td style="color:'+(pr>=0?'var(--ok)':'var(--bad)')+'"><b>'+fmt(pr)+'</b></td><td>'+fmt(cum)+'</td></tr>'}).join('');
+  html+='<div class="card"><h3>الربحية الشهرية والتراكمية</h3>'+
+    '<div class="tablewrap"><table class="tb"><tr><th>الشهر</th><th>مستخلصات</th><th>تكلفة</th><th>ربح الشهر</th><th>تراكمي</th></tr>'+
+    (mrows||'<tr><td colspan="5" class="empty">مفيش حركات مسجلة</td></tr>')+'</table></div></div>';
+  html+='<div class="card"><h3>تصدير لإكسل</h3><div class="row">'+
+    '<button class="btn" onclick="exportXls(\'summary\')">ملخص المشروع</button>'+
+    '<button class="btn gray" onclick="exportXls(\'extracts\')">المستخلصات</button>'+
+    '<button class="btn gray" onclick="exportXls(\'materials\')">الخامات</button>'+
+    '<button class="btn gray" onclick="exportXls(\'labor\')">العمالة</button>'+
+    '<button class="btn gray" onclick="exportXls(\'boq\')">بنود الأعمال</button></div></div>';
+  html+='<div class="card"><h3>المستخلصات</h3><div class="tablewrap"><table class="tb"><tr><th>#</th><th>التاريخ</th><th>الإجمالي</th><th>الصافي</th><th>الحالة</th></tr>'+
+    extractsOf(pid).map(function(e){return '<tr><td>'+e.no+'</td><td>'+dstr(e.date)+'</td><td>'+fmt(e.amount)+'</td><td>'+fmt(extractNet(e))+'</td><td>'+esc(e.status)+'</td></tr>'}).join('')+
+    '</table></div></div>';
+  return html;
+}
+
+function printProject(){
+  var p=proj(pid);if(!p)return;
+  var s2=DB.setup||{},con=contractOf(p),ext=extractsTotal(pid),mc=matsCost(pid),lc=laborCost(pid),pr=profitOf(pid);
+  var row=function(a,b,c2,d){return '<tr><td>'+a+'</td><td>'+b+'</td><td>'+c2+'</td><td>'+d+'</td></tr>'};
+  var html='<div style="max-width:760px;margin:0 auto;font-family:Cairo,Tahoma,Arial,sans-serif;color:#000">'+
+    '<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px">'+
+    '<div style="font-size:21px;font-weight:900">'+esc(s2.company||'')+'</div>'+
+    (s2.phone?'<div style="font-size:13px">'+esc(s2.phone)+'</div>':'')+
+    '<div style="font-size:16px;font-weight:900;margin-top:6px">تقرير مشروع — '+esc(p.name)+'</div>'+
+    '<div style="font-size:12.5px">'+esc(p.code)+' · العميل: '+esc(p.client)+' · '+dstr(p.start)+' ← '+dstr(p.end)+'</div></div>'+
+    '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px">'+
+    '<tr style="background:#eee"><th style="border:1px solid #999;padding:6px;text-align:right">البيان</th><th style="border:1px solid #999;padding:6px">القيمة</th><th style="border:1px solid #999;padding:6px">المدفوع</th><th style="border:1px solid #999;padding:6px">الباقي</th></tr>'+
+    row('قيمة التعاقد',money(con),'—','—')+
+    row('المستخلصات',money(ext),money(extractsPaid(pid)),money(con-ext))+
+    row('خامات وموردين',money(mc),money(matsPaid(pid)),money(mc-matsPaid(pid)))+
+    row('عمالة وورش',money(lc),money(laborPaid(pid)),money(lc-laborPaid(pid)))+
+    row('<b>التكلفة الإجمالية</b>','<b>'+money(mc+lc)+'</b>',money(matsPaid(pid)+laborPaid(pid)),money((mc+lc)-(matsPaid(pid)+laborPaid(pid))))+
+    row('<b>الربح من المستخلصات</b>','<b>'+money(pr)+'</b>','—','—')+
+    '</table>'+
+    '<div style="font-size:13px;font-weight:800">نسبة التنفيذ: '+execPct(pid)+'% · الخزنة: داخل '+money(treasIn(pid))+' / خارج '+money(treasOut(pid))+'</div>'+
+    '<div style="margin-top:26px;display:flex;justify-content:space-between;font-size:13px"><div>توقيع المقاول: ....................</div><div>توقيع المسؤول: ....................</div></div></div>';
+  var host=document.getElementById('pr');host.innerHTML=html;
+  var st=document.getElementById('prCss');
+  if(!st){st=document.createElement('style');st.id='prCss';st.textContent='#pr{display:none}@media print{html body > *:not(#pr){display:none!important}#pr{display:block!important;position:static;padding:0}@page{size:A4;margin:12mm}}';document.head.appendChild(st)}
+  window.print();
+}
+
+function exportXls(kind){
+  var p=proj(pid)||{}, rows=[], name='export';
+  var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'};
+  if(kind==='summary'){
+    name='ملخص-'+p.code;
+    rows=[['البيان','القيمة'],['المشروع',p.name],['العميل',p.client],['قيمة التعاقد الأساسي',(+p.contract||0)],['أوامر التغيير',cosTotal(pid)],['إجمالي التعاقد',contractOf(p)],
+      ['المستخلصات',extractsTotal(pid)],['صافي المستخلصات',extractsPaid(pid)],['الخامات',matsCost(pid)],['العمالة',laborCost(pid)],['إجمالي التكلفة',costOf(pid)],
+      ['الربح',profitOf(pid)],['المنفذ (بنود)',boqExecValue(pid)],['نسبة التنفيذ %',boqExecPct(pid)],['الخزنة داخل',treasIn(pid)],['الخزنة خارج',treasOut(pid)]];
+  } else if(kind==='extracts'){
+    name='مستخلصات-'+p.code;
+    rows=[['رقم','التاريخ','الوصف','الإجمالي','الاحتباس %','الصافي','الحالة']];
+    extractsOf(pid).forEach(function(e){rows.push([e.no,e.date,e.desc,e.amount,e.retention,extractNet(e),e.status])});
+  } else if(kind==='materials'){
+    name='خامات-'+p.code;
+    rows=[['التاريخ','البيان','المورد','الكمية','الوحدة','سعر الوحدة','الإجمالي','المدفوع','الباقي']];
+    matsOf(pid).forEach(function(m){var sup=(DB.suppliers.filter(function(x){return x.id===m.sid})[0]||{}).name||'';var t=(+m.qty||0)*(+m.price||0);rows.push([m.date,m.desc,sup,m.qty,m.unit,m.price,t,m.paid,num(t-(+m.paid||0))])});
+  } else if(kind==='labor'){
+    name='عمالة-'+p.code;
+    rows=[['الاسم','التخصص','الأيام','سعر اليوم','الإجمالي','المدفوع','الباقي']];
+    laborOf(pid).forEach(function(l){var t=(+l.days||0)*(+l.rate||0);rows.push([l.name,l.role,l.days,l.rate,t,l.paid,num(t-(+l.paid||0))])});
+  } else {
+    name='بنود-'+p.code;
+    rows=[['الكود','البند','الوحدة','الكمية','السعر','الإجمالي','المنفذ','قيمة المنفذ']];
+    boqOf(pid).forEach(function(b){rows.push([b.code,b.desc,b.unit,b.qty,b.price,boqValue(b),execQty(b),execValue(b)])});
+  }
+  var csv='\uFEFF'+rows.map(function(r){return r.map(q).join(',')}).join('\r\n');
+  var a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download=name+'.csv';document.body.appendChild(a);a.click();a.remove();
+  toast('اتنزّل ملف إكسل (CSV)','ok');
+}
+
+/* ================= إعدادات وواتساب ================= */
+document.getElementById('gear').onclick=function(){
+  var s=DB.setup||{};
+  openSheet('إعدادات الشركة',
+    '<div class="field"><label>اسم الشركة</label><input id="c_name" value="'+esc(s.company)+'"></div>'+
+    '<div class="field"><label>التليفون</label><input id="c_phone" inputmode="tel" value="'+esc(s.phone)+'"></div>'+
+    '<div class="field"><label>العنوان</label><input id="c_addr" value="'+esc(s.addr)+'"></div>'+
+    '<div class="row"><button class="btn" onclick="saveSetup()">حفظ</button><button class="btn gray" onclick="closeSheet()">إلغاء</button></div>'+
+    syncBlock());
+};
+
+/* ================= النسخة على السيرفر (نسخة احتياطية واسترجاع) ================= */
+function syncStateText(){
+  var i={state:'off',version:0,pending:0};
+  try{ if(window.APPSBRIDGE&&APPSBRIDGE.syncInfo) i=APPSBRIDGE.syncInfo(); }catch(e){}
+  var m={online:'متزامن',syncing:'بيزامن دلوقتي…',offline:'أوفلاين — الشغل محفوظ وهيرتفع لما النت يرجع',locked:'التجربة خلصت',error:'فيه مشكلة في المزامنة',off:'المزامنة مش متاحة'};
+  var t=m[i.state]||i.state;
+  if(i.version) t+=' · آخر نسخة على السيرفر #'+i.version;
+  if(i.pending) t+=' · '+i.pending+' تغيير مستني النت';
+  return t;
+}
+function syncBlock(){
+  return '<div class="field" style="border-top:1px solid #e5e7eb;padding-top:12px;margin-top:6px">'+
+    '<label>النسخة على السيرفر</label>'+
+    '<div style="font-size:12.5px;color:#6b7280;line-height:1.7;margin:2px 0 8px">'+esc(syncStateText())+'</div>'+
+    '<div class="row"><button class="btn" type="button" onclick="pushServer()">ارفع نسخة للسيرفر</button>'+
+    '<button class="btn gray" type="button" onclick="pullServer()">استرجع من السيرفر</button></div>'+
+    '<div style="font-size:11.5px;color:#9ca3af;line-height:1.7;margin-top:6px">البيانات بتتحفظ على الجهاز أول بأول وبتترفع لوحدها. الاسترجاع بيستبدل اللي على الجهاز بآخر نسخة على السيرفر.</div></div>';
+}
+function pushServer(){
+  if(save()===false) return;
+  if(!(window.APPSBRIDGE&&APPSBRIDGE.pushNow)){ toast('المزامنة مش متاحة دلوقتي','err'); return }
+  try{ APPSBRIDGE.pushNow(); toast('بيترفع للسيرفر…','ok'); }catch(e){ toast('مش قادر أرفع دلوقتي','err'); }
+  setTimeout(function(){
+    var b=document.getElementById('sheetBody');
+    if(b) b.innerHTML=b.innerHTML.replace(/<div style="font-size:12.5px;color:#6b7280[^>]*>[^<]*<\/div>/, '<div style="font-size:12.5px;color:#6b7280;line-height:1.7;margin:2px 0 8px">'+esc(syncStateText())+'</div>');
+  },1600);
+}
+function pullServer(){
+  if(!confirm('هنستبدل بيانات الجهاز بآخر نسخة على السيرفر. نكمل؟'))return;
+  if(!(window.APPSBRIDGE&&APPSBRIDGE.pullNow)){ toast('المزامنة مش متاحة دلوقتي','err'); return }
+  toast('بجيب النسخة من السيرفر…','ok');
+  try{ APPSBRIDGE.pullNow(); }catch(e){}
+  setTimeout(function(){ location.reload(); },1500);
+}
+function saveSetup(){
+  DB.setup=DB.setup||{};
+  DB.setup.company=((document.getElementById('c_name')||{}).value||'').trim();
+  DB.setup.phone=((document.getElementById('c_phone')||{}).value||'').trim();
+  DB.setup.addr=((document.getElementById('c_addr')||{}).value||'').trim();
+  save();closeSheet();render();toast('اتحفظ','ok');
+}
+document.getElementById('rst').onclick=function(){
+  if(!confirm('نرجع البيانات التجريبية من الأول؟'))return;
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('moq')===0)localStorage.removeItem(k)})}catch(e){}
+  location.reload();
+};
+
+/* ================= سينك على السيرفر ================= */
+window.addEventListener('load',function(){
+  try{
+    APPSBRIDGE.init({program:'moqawalat',keys:['moq_v2'],base:'https://apps-api.fullstack908070.workers.dev'});
+  }catch(e){}
+});
+render();
+</script>
+
+<script id="trialTail">
+(function(){
+  var API='https://lic-api.pages.dev';
+  function fp(){
+    var k='moq_fp';
+    try{ var v=localStorage.getItem(k); if(v) return v;
+      v='d'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+      localStorage.setItem(k,v); return v; }catch(e){ return 'd0' }
+  }
+  function lic(){ try{ var raw=localStorage.getItem('moq_lic'); return raw?JSON.parse(raw):null }catch(e){ return null } }
+  function setLic(o){ try{ localStorage.setItem('moq_lic',JSON.stringify(o)) }catch(e){} }
+  function licensed(){
+    if(window.LICENCE){ var st=window.LICENCE.state(); return st.mode==='life'||st.mode==='plan'; }
+    var l=lic(); if(!l) return false;
+    if(l.perpetual) return true;
+    return (+l.expires||0) > Date.now();
+  }
+  function paint(){
+    var tag=document.getElementById('trialTag');
+    var left=document.documentElement.getAttribute('data-trial-days-left')||'7';
+    if(licensed()){ var bar=document.getElementById('demoBar'); if(bar) bar.style.display='none'; var lk=document.getElementById('moqLock'); if(lk) lk.remove(); return }
+    if(tag) tag.textContent='نسخة تجربة — فاضل '+left+' يوم';
+  }
+  function lockScreen(){
+    if(window.LICENCE) return;   /* القفل بقى من موديول الترخيص المشترك */
+    if(licensed()||document.getElementById('moqLock')) return;
+    var w=document.createElement('div'); w.id='moqLock';
+    w.style.cssText='position:fixed;inset:0;z-index:100000;background:#0b1220;color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;font-family:Cairo,Tahoma,Arial,sans-serif;gap:14px';
+    w.innerHTML='<h2 style="font-size:24px;margin:0;font-weight:900">خلصت التجربة</h2>'+
+      '<p style="margin:0;color:#cbd5e1;line-height:1.9;font-size:15.5px;max-width:320px">جرّبت برنامج المقاولات 7 أيام. عشان تكمّل على بياناتك، فعّل النسخة بكود التفعيل اللي وصلك من م. هاني بكر.</p>'+
+      '<div style="display:flex;gap:8px;width:100%;max-width:320px"><input id="moqCode" placeholder="كود التفعيل" style="flex:1;padding:13px;border-radius:12px;border:1.5px solid #334155;background:#0f172a;color:#fff;font:inherit;text-align:center;direction:ltr">'+
+      '<button id="moqAct" style="border:0;border-radius:12px;background:#22c55e;color:#04120a;font:inherit;font-weight:900;padding:13px 18px">تفعيل</button></div>'+
+      '<div id="moqMsg" style="font-size:13px;color:#fbbf24;min-height:18px"></div>'+
+      '<a href="https://wa.me/201008219417?text='+encodeURIComponent('عاوز أفعّل برنامج المقاولات')+'" target="_blank" rel="noopener" style="background:#25d366;color:#04310f;text-decoration:none;font-weight:900;padding:12px 20px;border-radius:14px">اطلب كود على واتساب</a>';
+    document.body.appendChild(w);
+    var btn=document.getElementById('moqAct');
+    btn.onclick=function(){
+      var code=(document.getElementById('moqCode').value||'').trim();
+      var msg=document.getElementById('moqMsg');
+      if(!code){ msg.textContent='اكتب الكود الأول'; return }
+      btn.disabled=true; msg.textContent='بيتحقق…';
+      fetch('/api/mq/activate',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({code:code,program:'contractor',device:fp(),ua:navigator.userAgent})})
+        .then(function(r){return r.json()})
+        .catch(function(){ return fetch(API+'/api/activate',{method:'POST',headers:{'content-type':'application/json'},
+          body:JSON.stringify({code:code,program:'contractor',device:fp(),ua:navigator.userAgent})}).then(function(r){return r.json()}) })
+        .then(function(j){
+          btn.disabled=false;
+          if(j&&j.ok){ setLic({code:code,token:j.token,expires:j.expires_at||0,perpetual:!!j.perpetual,at:Date.now()});
+            var lk=document.getElementById('moqLock'); if(lk) lk.remove(); paint();
+            alert('تم التفعيل — أهلاً بيك');
+          } else {
+            var e=(j&&j.error)||'';
+            msg.textContent = (e==='not_found'||e==='invalid') ? 'الكود مش صح — راجع الكود أو كلم 01008219417'
+              : e==='unknown_program' ? 'البرنامج لسه مش متسجل في المولّد — كلم 01008219417'
+              : e==='bad_code' ? 'شكل الكود غلط — راجع الحروف والأرقام'
+              : e==='bad_format' ? 'شكل الكود غلط — راجع الحروف والأرقام'
+              : 'مش قادر أفعّل دلوقتي — جرب تاني';
+          }
+        })
+        .catch(function(){ btn.disabled=false; msg.textContent='مفيش نت — جرب لما النت يرجع' });
+    };
+  }
+  document.getElementById('actBtn').onclick=function(){
+    if(document.getElementById('moqLock')) return;
+    // نفس شاشة القفل لكن من غير ما تقفل البرنامج
+    lockScreen();
+  };
+  paint();
+  if(document.documentElement.getAttribute('data-trial-locked')==='1') lockScreen();
+})();
+</script>
+<script id="swReg">
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+<script id="demoQuiet">
+/* demo mode: no backup prompts, no restore offers, no download toasts, no trial reset */
+(function(){
+  var demo = window.SITE_SAMPLE;
+  if(!demo){
+    try{ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i); if(k.indexOf('demo2')>=0){var d=JSON.parse(localStorage.getItem(k)||'null'); if(d){demo=true;break}}} }catch(e){}
+  }
+  if(!demo) return;
+  var names=['backup','doBackup','doAutoBackup','dailyBackup','maybeAutoBackup','showBackupTip','backupBar','backupNotice','backupDownload','backupJSON','backupFile','backupName','openRestore','importBackup','restoreMirror','autoExport','openBackup','downloadBackup','backupNow','backupTips','openBackupSheet','showBackupSheet','resetTrial','trialReset','resetDemo','resetAll','factoryReset','resetData'];
+  names.forEach(function(n){ try{ if(typeof window[n]==='function'){ window[n]=function(){ return ''; }; } }catch(e){} });
+  var st=document.createElement('style');
+  st.textContent='.backbar,#backupBar,[id*="backup" i],[id*="restore" i],.bkbar,.backupbar,[class*="backbar" i]{display:none!important}';
+  (document.head||document.documentElement).appendChild(st);
+  var RX=/نسخة احتياطية|استرجاع|استعادة|احتياطي|بياناتك على الجهاز/;
+  var RXR=/إعادة ضبط التجربة|اعادة ضبط التجربة|إعادة ضبط|اعادة ضبط|تصفير التجربة|ابدأ من جديد/;
+  function kill(){
+    try{
+      var els=document.querySelectorAll('.modal.open,.sheet.open,[class*="open"]');
+      for(var i=0;i<els.length;i++){
+        var el=els[i];
+        if(RX.test((el.textContent||'').slice(0,300))){ el.classList.remove('open'); el.style.display='none'; }
+      }
+      var cand=document.querySelectorAll('button,a,[role="button"]');
+      for(var j=0;j<cand.length;j++){
+        var c=cand[j];
+        var t=(c.textContent||'').trim();
+        if(t.length&&t.length<40&&RXR.test(t)){ c.style.display='none'; c.setAttribute('aria-hidden','true'); }
+      }
+    }catch(e){}
+  }
+  [0,150,400,700,1200,2000,3000,4500].forEach(function(ms){ setTimeout(kill,ms); });
+  document.addEventListener('DOMContentLoaded',kill);
+  window.addEventListener('load',kill);
+  try{
+    new MutationObserver(function(){ kill(); }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

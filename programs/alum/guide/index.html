@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/alum/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام ورشة الألومنيوم والمطابخ — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لورشة الألومنيوم والمطابخ: أوامر التشغيل، شيت المقايسة والخامات والهالك، المقايسة والواتساب، المخزون، العملاء، الحسابات، التقارير، والتفعيل.">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">أ</div>
+    <div>
+      <h1>دليل استخدام ورشة الألومنيوم والمطابخ</h1>
+      <p class="sub">أوامر تشغيل ومقاسات ومقايسات — دليل التشغيل خطوة بخطوة من تليفون العميل للتركيب</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="alum-guide.pdf" download="دليل-ورشة-الألومنيوم.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">إعداد الورشة</a></li>
+      <li><a href="#s3">الرئيسية</a></li>
+      <li><a href="#s4">أمر تشغيل جديد</a></li>
+      <li><a href="#s5">شيت المقايسة</a></li>
+      <li><a href="#s6">أوامر التشغيل ومراحلها</a></li>
+      <li><a href="#s7">العملاء</a></li>
+      <li><a href="#s8">المخزون</a></li>
+      <li><a href="#s9">الحسابات</a></li>
+      <li><a href="#s10">التقارير</a></li>
+      <li><a href="#s11">على الموبايل</a></li>
+      <li><a href="#s12">التجربة والتفعيل</a></li>
+      <li><a href="#s13">أسئلة شائعة</a></li>
+      <li><a href="#s14">الدعم والتواصل</a></li>
+    </ol>
+    <a class="toc-cta" href="https://alum-765.pages.dev" target="_blank" rel="noopener">افتح البرنامج</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">ورشة الألومنيوم والمطابخ بتمسك أمر التشغيل من أول تليفون العميل لحد يوم التركيب: المقاس، والخامات وأطوال القطاعات اللي الشغل محتاجها، والتكلفة والسعر، والمدفوع، والمرحلة اللي وصلها الأمر.</p>
+      <p>الفايدة الحقيقية في شيت المقايسة. بدل ما تسعّر شباك من دماغك، بتكتب عرض وارتفاع الفتحة والبرنامج يطلّعلك أمتار القطاع ومساحة الشيش والزجاج والإكسسوار (كالون، مفصلة، سيلكون، برشام) — بالهالك — ويحوّلهم لتكلفة وسعر مقايسة.</p>
+      <h3>الشاشات</h3>
+      <ul class="dots">
+        <li><b>الرئيسية:</b> أوامر شغال عليها، تسليمات الشهر، المبيعات، المستحق على العملاء، وأي حاجة محتاجة انتباهك.</li>
+        <li><b>أوامر التشغيل:</b> كل أمر بمرحلته ومساحته وإجماليه والباقي.</li>
+        <li><b>العملاء:</b> العميل وأوامره.</li>
+        <li><b>المخزون:</b> القطاعات والشيش والزجاج والإكسسوار بأسعارها وكمياتها.</li>
+        <li><b>الحسابات:</b> التحصيلات ومصاريف الورشة والمتبقي على العملاء.</li>
+        <li><b>التقارير:</b> المبيعات والتكلفة (خامات + مصنعية + هالك) والربح المتوقع والصافي.</li>
+        <li><b>الإعدادات:</b> اسم الورشة والتليفون وشروط المقايسة ونسبة الهالك ونسبة الربح وأجر المصنعية.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>ظبّط الورشة قبل أول أمر:</b> الاسم والتليفون والعنوان وشروط المقايسة، وأسعار الخامات في المخزون. المقايسة اللي بتطلع للعميل بتحمل الاسم والشروط دي، والسعر بيتبني على أسعار الخامات دي.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> إعداد الورشة</h2>
+      <p class="lead">الإعدادات قصيرة وكل حاجة بتعتمد عليها: الهوية اللي بتطلع في المقايسة، والتلات أرقام اللي الحساب بيمشي عليها.</p>
+      <figure><img src="images/01-settings.jpg" alt="الإعدادات"><figcaption>الإعدادات — بيانات الورشة وشروط المقايسة وأرقام الحساب</figcaption></figure>
+      <table class="ref">
+        <tr><th>الإعداد</th><th>بيأثر في إيه</th></tr>
+        <tr><td>اسم الورشة / المسؤول / التليفون / العنوان</td><td>بيطبع في المقايسة اللي بتديها أو تبعتها للعميل</td></tr>
+        <tr><td>شروط المقايسة</td><td>نص حر تحت المقايسة — صلاحية السعر والمقدم ونطاق التركيب</td></tr>
+        <tr><td>نسبة الهالك</td><td>خامات زيادة على كل أمر (٧٪ افتراضيًا)</td></tr>
+        <tr><td>نسبة الربح</td><td>هامش على تكلفة الخامات (٢٥٪ افتراضيًا)</td></tr>
+        <tr><td>أجر المصنعية</td><td>تكلفة التصنيع للمتر المربع (١٨٠ افتراضيًا)</td></tr>
+      </table>
+      <p>شاشة المخزون جاية محمّلة بالقطاعات والشيش والزجاج والكالون والمفصلات والسيلكون والبرشام والموتورات والدهان، بأسعار وكميات — غيّر الأسعار بأسعارك.</p>
+      <p>وتحت الإعدادات هتلاقي <b>النسخة الاحتياطية</b>: البيانات على الجهاز ده بس، فنزّل نسخة كل أسبوع واحفظها على واتساب أو درايف. والاسترجاع من الملف بيرجّع كل حاجة لو المتصفح اتمسح أو الجهاز اتغير.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>راجع أسعار المخزون قبل أول مقايسة.</b> إجمالي الأمر بيتبني من أسعار الخامات دي — لو سايبها صفر أو على أسعار حد تاني، المقايسة هتطلع غلط.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> الرئيسية</h2>
+      <p class="lead">الرئيسية هي الورشة في نظرة واحدة: إيه الشغال، إيه اللي بيتسلّم، وإيه اللي ليك عند الناس.</p>
+      <figure><img src="images/02-home.jpg" alt="الرئيسية"><figcaption>الرئيسية — الأرقام وأحدث الأوامر</figcaption></figure>
+      <ul class="dots">
+        <li><b>أوامر شغال عليها</b> و<b>تسليمات الشهر</b>.</li>
+        <li><b>مبيعات الشهر</b> و<b>المستحق على العملاء</b>.</li>
+        <li><b>أحدث أوامر التشغيل</b> بالعميل والمرحلة والباقي — اضغط على أي أمر يفتحه.</li>
+        <li><b>محتاج انتباهك:</b> أوامر متأخرة أو خامات ناقصة، لو فيه.</li>
+        <li><b>الشهر ده في سطرين:</b> المبيعات والتكلفة والربح المتوقع والمحصّل ومصاريف الورشة والصافي بعد المصاريف.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> أمر تشغيل جديد</h2>
+      <p class="lead">نافذة واحدة، سطر أمر واحد: العميل، والفتحة، واللي بيتحط فيها. والحساب على البرنامج.</p>
+      <figure><img src="images/03-neworder.jpg" alt="أمر تشغيل جديد"><figcaption>أمر تشغيل جديد — العميل والفتحة وتفاصيل الوحدة</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>+ أمر تشغيل</b> في الشريط العلوي.</li>
+        <li>اختار عميل موجود، أو اكتب اسم وعنوان جديد.</li>
+        <li>حدد تاريخ الأمر وتاريخ التسليم المتفق عليه.</li>
+        <li>اكتب الوحدة: <b>شباك غرفة النوم</b> مثلًا.</li>
+        <li>اكتب <b>العرض والارتفاع</b> بالسنتيمتر — عرض ٢٤٠ وارتفاع ٢٦٠ = ٦.٢٤ م².</li>
+        <li>اختار اللون ونوع الشيش ونوع الزجاج.</li>
+        <li>اكتب الملاحظات اللي تفرق في الورشة («العميل عايز رمادي، التركيب بعد الدهان»).</li>
+        <li>احفظ — الأمر بيتعمل وشيت المقايسة بتاعه بيفتح.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>قيس مرتين واكتب مرة.</b> العرض والارتفاع اللي بتكتبهم هنا هما اللي بيطلّعوا أمتار القطاع ومساحة الشيش والزجاج — رقم غلط هنا = مقايسة غلط وقايمة قص غلط.</div></div>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> شيت المقايسة</h2>
+      <p class="lead">ده قلب البرنامج: الأمر بيتحوّل لكميات خامات، بالهالك، بتكلفة وسعر.</p>
+      <figure><img src="images/04-order.jpg" alt="شيت المقايسة"><figcaption>شيت المقايسة — الكميات لكل خامة والإجمالي</figcaption></figure>
+      <table class="ref">
+        <tr><th>العمود</th><th>معناه</th></tr>
+        <tr><td>الخامة</td><td>قطاع، شيش، كالون، مفصلات، سيلكون، برشام — من قايمة المخزون</td></tr>
+        <tr><td>الوحدة</td><td>متر، م²، قطعة</td></tr>
+        <tr><td>الكمية المطلوبة</td><td>محسوبة من مقاس الفتحة + نسبة الهالك</td></tr>
+        <tr><td>المتاح في المخزون</td><td>اللي عندك — تعرف قبل ما توعد العميل بميعاد</td></tr>
+      </table>
+      <p>تحت الشيت: <b>طباعة المقايسة</b>، <b>إرسال ملخص واتساب</b>، <b>تعديل</b> و<b>حذف الأمر</b>، وقسم المدفوعات بزرار <b>+ تسجيل دفعة</b>.</p>
+      <div class="tip"><span class="i">💡</span><div><b>ابعت المقايسة على واتساب من الأمر نفسه.</b> العميل بيشوف نفس الأرقام اللي عندك، والكلام على السعر بيحصل قبل ما الورشة تبدأ تقص.</div></div>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> أوامر التشغيل ومراحلها</h2>
+      <p class="lead">كل أمر بمرحلته ومساحته وإجماليه والباقي — وفلاتر اللي محتاجه النهاردة.</p>
+      <figure><img src="images/05-orders.jpg" alt="أوامر التشغيل"><figcaption>أوامر التشغيل — المرحلة والمساحة والإجمالي والباقي</figcaption></figure>
+      <ul class="dots">
+        <li><b>الفلاتر:</b> شغال عليها، عليها باقي، تم التسليم، والكل.</li>
+        <li><b>الأعمدة:</b> رقم الأمر، العميل، التاريخ، المساحة بالمتر المربع، الإجمالي، الباقي، المرحلة.</li>
+        <li><b>المراحل:</b> الأمر بيبدأ من «قياس» وبيتحرك مع الشغل — قياس، تصنيع، دهان، تركيب، تم التسليم.</li>
+        <li><b>فتح</b> أي أمر تشوف شيت المقايسة وتطبعه تاني أو تسجّل دفعة.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>حرّك المرحلة في يومها.</b> ورشة عارفة بالظبط أنهي أوامر لسه على القياس هي ورشة مش بتفوّت ميعاد تسليم.</div></div>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> العملاء</h2>
+      <p class="lead">كل عميل بأوامره وإجماليه والمتبقي عليه.</p>
+      <figure><img src="images/06-customers.jpg" alt="العملاء"><figcaption>العملاء وأوامرهم</figcaption></figure>
+      <p>لما تاخد أمر جديد تقدر تكتب عميل جديد من نفس الأمر، وبيظهر هنا بعنوانه وتليفونه.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> المخزون</h2>
+      <p class="lead">القطاعات والشيش والزجاج والإكسسوار بسعرها وكميتها — الأرقام اللي الحساب بيمشي عليها.</p>
+      <figure><img src="images/07-stock.jpg" alt="المخزون"><figcaption>المخزون — القطاعات والزجاج والإكسسوار بالأسعار والكميات</figcaption></figure>
+      <ul class="dots">
+        <li><b>الأقسام:</b> قطاعات ألومنيوم، شيش، زجاج، إكسسوار، دهان.</li>
+        <li><b>السعر والكمية</b> لكل صنف، بالوحدة (متر، م²، قطعة).</li>
+        <li><b>وارد</b> بيزوّد الكمية لما بضاعة توصل، و<b>تعديل</b> بيغيّر السعر.</li>
+        <li>شيت المقايسة بيقرا الأسعار والكميات دي، فطول ما هي مظبوطة المقايسة مظبوطة.</li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>حدّث السعر لما المورد يرفعه.</b> سعر قديم معناه إن كل مقايسة جديدة سعرها أقل من الحقيقة، وهتعرف بعد ما الشغل يخلص.</div></div>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> الحسابات</h2>
+      <p class="lead">اللي دخل، واللي الورشة صرفته، واللي لسه ليك.</p>
+      <figure><img src="images/08-accounts.jpg" alt="الحسابات"><figcaption>الحسابات — التحصيلات والمصاريف والمتبقي على العملاء</figcaption></figure>
+      <ul class="dots">
+        <li><b>المبيعات والمحصّل والمصاريف</b> للشهر.</li>
+        <li><b>الصافي المتوقع</b> بعد المصاريف.</li>
+        <li><b>مصاريف الورشة:</b> <b>+ مصروف</b> للكهربا والإيجار والدهان والنقل — أي حاجة بتدفعها.</li>
+        <li><b>تحصيلات الشهر:</b> الدفعات اللي اتقبضت بالتاريخ والأمر.</li>
+        <li><b>المستحق على العملاء:</b> الأرصدة اللي لسه مفتوحة.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>سجّل المقدم في يومه.</b> كده «المستحق على العملاء» فلوس حقيقية تتابعها، مش تخمين.</div></div>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> التقارير</h2>
+      <p class="lead">الشهر بالأرقام: بعت بكام، وكلفك كام، وكسبت كام فعلًا.</p>
+      <figure><img src="images/09-reports.jpg" alt="التقارير"><figcaption>التقارير — المبيعات والتكلفة والربح المتوقع</figcaption></figure>
+      <table class="ref">
+        <tr><th>الرقم</th><th>معناه</th></tr>
+        <tr><td>إجمالي المبيعات</td><td>كل الأوامر في الفترة</td></tr>
+        <tr><td>إجمالي التكلفة</td><td>خامات + مصنعية + هالك</td></tr>
+        <tr><td>الربح المتوقع</td><td>المبيعات ناقص التكلفة</td></tr>
+        <tr><td>المحصّل من العملاء</td><td>الدفعات اللي اتقبضت</td></tr>
+        <tr><td>مصروفات الورشة</td><td>إيجار وكهربا ودهان ونقل…</td></tr>
+        <tr><td>الصافي بعد المصاريف</td><td>اللي الورشة بتكسبه فعلًا</td></tr>
+      </table>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> على الموبايل</h2>
+      <p class="lead">البرنامج بيفتح على الموبايل في الورشة أو عند العميل — وهو المكان اللي بتاخد فيه المقاس أصلًا.</p>
+      <figure><img src="images/10-mobile.jpg" alt="على الموبايل"><figcaption>البرنامج على الموبايل</figcaption></figure>
+      <p>تقدر تسطّبه على الشاشة الرئيسية عشان يفتح في نافذة لوحده: على أندرويد <b>إضافة إلى الشاشة الرئيسية</b> من قايمة كروم، وعلى آيفون <b>مشاركة ← إضافة إلى الشاشة الرئيسية</b>.</p>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">١٢</span> التجربة والتفعيل</h2>
+      <p class="lead">البرنامج بيشتغل 7 أيام تجربة بكل المميزات. بعدها التسجيل والطباعة بيقفوا والبيانات بتفضل زي ما هي.</p>
+      <ul class="dots">
+        <li><b>التجربة:</b> 7 أيام من أول تشغيل.</li>
+        <li><b>التفعيل:</b> كود من م. هاني بكر على واتساب — 0100 821 9417 · 0122 290 3071.</li>
+        <li><b>بياناتك:</b> بتفضل على جهازك، والتفعيل مش بيمسها.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">١٣</span> أسئلة شائعة</h2>
+      <div class="faq">
+        <div class="q">إجمالي الأمر طلع صفر أو قليل — ليه؟</div>
+        <div class="a">الإجمالي بيتبني من أسعار الخامات في المخزون ونسبة الربح في الإعدادات. ظبّط أسعارك الأول، وبعدها راجع الإجمالي على الأمر قبل ما تبعت المقايسة. ولو الخصم أكبر من قيمة الأمر البرنامج بيطلع تحذير أحمر والإجمالي بيبقى صفر — ده تحذير مش عيب.</div>
+        <div class="q">العرض والارتفاع بوحدة إيه؟</div>
+        <div class="a">سنتيمتر، زي ما بتقيس الفتحة على الأرض: شباك عرض ٢٤٠ وارتفاع ٢٦٠ بيطلع ٦.٢٤ م². جرّب أول أمر وقارن نتيجته بشباك انت حاسب سعره بإيدك — أسرع طريقة تتأكد إن البرنامج ماشي زي شغلك.</div>
+        <div class="q">أقدر أحط أكتر من شباك في الأمر؟</div>
+        <div class="a">كل سطر أمر بيحمل فتحة واحدة بلونها وشيشها وزجاجها. لشقة فيها كذا شباك، اعمل أمر لكل فتحة لنفس العميل، أو ضيف سطور في نفس الأمر.</div>
+        <div class="q">أبعت المقايسة للعميل إزاي؟</div>
+        <div class="a">افتح الأمر واستخدم <b>إرسال ملخص واتساب</b>، أو <b>طباعة المقايسة</b> لنسخة ورقية.</div>
+        <div class="q">بيعرفني لو الخامات مش كفاية؟</div>
+        <div class="a">أيوه — شيت المقايسة بيوريك المتاح في المخزون جنب كل كمية مطلوبة، فتشوف النقص قبل ما توعد بميعاد.</div>
+        <div class="q">بيشتغل من غير نت؟</div>
+        <div class="a">أيوه، والبيانات على جهازك. خد نسخة احتياطية بانتظام.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">١٤</span> الدعم والتواصل</h2>
+      <p class="lead">أي استفسار أو تعديل يناسب طريقة شغل ورشتك، كلّمنا على واتساب.</p>
+      <p><b>واتساب وتليفون:</b> 0100 821 9417 · 0122 290 3071<br><b>إعداد وبرمجة مهندس / هاني بكر</b> — تطبيقات وأنظمة إدارية.</p>
+      <p class="lead">الدليل ده بيشرح ورشة الألومنيوم والمطابخ إصدار ١.٠. الصور والأرقام من أمر تشغيل تجريبي في البرنامج.</p>
+    </section>
+
+    <footer class="doc">ورشة الألومنيوم والمطابخ — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

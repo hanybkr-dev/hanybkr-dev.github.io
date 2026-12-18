@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة الموظفين — حضور وانصراف</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f172a;color:#f8fafc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:14px 14px 30px}
+h1{font-size:20px;margin:6px 0 10px;text-align:center}
+#brand{text-align:center;margin:2px 0 6px}
+#brand img{max-height:56px;max-width:70%;object-fit:contain;border-radius:8px}
+#brand .cn{font-size:14px;font-weight:700;color:#cbd5e1}
+.card{background:#1e293b;border-radius:14px;padding:14px;margin-top:12px}
+.card h2{font-size:15px;margin:0 0 10px;color:#cbd5e1}
+label{display:block;font-size:13px;color:#94a3b8;margin:10px 0 4px}
+input[type=text],input[type=tel],select{width:100%;padding:13px;font-size:16px;border-radius:11px;border:1px solid #475569;background:#0b1220;color:#fff}
+input.ltr{direction:ltr;text-align:center}
+button{width:100%;padding:14px;font-size:16px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;margin-top:12px}
+button.sec{background:#334155}
+button.danger{background:#b91c1c}
+button.small{width:auto;padding:9px 13px;font-size:13px;margin:0;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.emp{background:#0b1220;border:1px solid #334155;border-radius:12px;padding:12px;margin-top:10px}
+.emp .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.emp .nm{font-size:16px;font-weight:800}
+.emp .meta{font-size:12.5px;color:#94a3b8;margin-top:4px;line-height:1.6}
+.emp .code{font-size:13px;font-weight:800;color:#93c5fd;direction:ltr}
+.badge{font-size:11px;padding:3px 8px;border-radius:999px;background:#166534;color:#dcfce7;white-space:nowrap}
+.badge.off{background:#7f1d1d;color:#fee2e2}
+.badge.susp{background:#78350f;color:#fde68a}
+.acts{display:flex;gap:6px;margin-top:10px}
+.hint{font-size:12px;color:#94a3b8;line-height:1.6;margin-top:8px}
+.msg{font-size:13.5px;margin-top:10px;padding:10px;border-radius:10px;display:none}
+.msg.show{display:block}
+.msg.ok{background:#14532d;color:#dcfce7}
+.msg.err{background:#7f1d1d;color:#fee2e2}
+.foot{text-align:center;color:#64748b;font-size:12px;margin:22px 0 4px}
+.foot a{color:#94a3b8}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0b1220;border:1px solid #334155;border-radius:11px;padding:11px;margin-top:8px}
+.kv .k{font-size:12.5px;color:#94a3b8}
+.kv .v{font-size:17px;font-weight:800;letter-spacing:1px;direction:ltr;color:#93c5fd}
+a.linkbtn{display:block;text-align:center;text-decoration:none;background:#334155;color:#fff;font-weight:700;padding:13px;border-radius:12px;margin-top:10px;font-size:15px}
+#logoimg{max-height:80px;max-width:100%;border-radius:10px;background:#0b1220;padding:6px;display:none;margin-top:10px}
+</style>
+<style>
+/* طبقة التنسيق الموحّدة v3 */
+html{background:#0b1220}
+body{max-width:720px;margin:0 auto;padding:16px 14px 30px;background:#0b1220;color:#e9eef7;line-height:1.55}
+h1{font-size:22px;font-weight:800;margin:8px 0 12px}
+#brand img{max-height:52px;border-radius:12px}
+.card{background:#111c31;border:1px solid #1e2b45;border-radius:16px;padding:16px;margin-top:12px}
+.card h2{font-size:14px;font-weight:800;color:#a9b8cf;margin:0 0 12px}
+label{font-size:12.5px;color:#93a3ba;margin:12px 0 5px;font-weight:600}
+input[type=text],input[type=tel],select{min-height:50px;font-size:16px;border-radius:13px;border:1px solid #1e2b45;background:#0a1526}
+input:focus,select:focus{outline:2px solid #2f6fed;outline-offset:1px}
+button{min-height:50px;border-radius:13px;font-size:16px;font-weight:800;background:#2f6fed;margin-top:12px}
+button.sec{background:#243550}
+button.danger{background:#b91c1c}
+button.small{min-height:42px;padding:10px 14px;font-size:13px;border-radius:11px;margin:0}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:3px solid rgba(47,111,237,.5);outline-offset:2px}
+.emp{background:#0d1728;border:1px solid #1e2b45;border-radius:14px;padding:14px;margin-top:10px}
+.emp .nm{font-size:16.5px;font-weight:800}
+.emp .meta{font-size:12.5px;color:#93a3ba;margin-top:6px;line-height:1.7}
+.emp .code{font-size:13px;font-weight:800;color:#93c5fd}
+.acts{display:flex;gap:8px;margin-top:12px}
+.badge{font-size:11px;padding:4px 10px;border-radius:999px}
+.kv{background:#0d1728;border:1px solid #1e2b45;border-radius:13px;padding:12px;margin-top:10px}
+.hint{font-size:12.5px;color:#8fa0b8;line-height:1.7;margin-top:10px}
+.msg{border-radius:12px;padding:11px}
+a.linkbtn{min-height:50px;display:flex;align-items:center;justify-content:center;background:#243550;border-radius:13px;font-size:15px;font-weight:800;margin-top:10px}
+#logoimg{background:#0a1526;border-radius:12px;padding:8px;margin-top:12px}
+.foot{font-size:11.5px;color:#64748b;margin:22px 0 6px}
+</style>
+<script src="/assets/licence/codes-bosma.js?v=2"></script>
+<script>window.LIC={program:"bosma",name:"نظام الحضور والانصراف بالـQR"};</script>
+<script src="/assets/licence/licence.js?v=9"></script>
+<script src="/assets/sw-refresh.js?v=1"></script>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+<div id="brand"></div>
+<h1>إدارة الموظفين</h1>
+
+<!-- الدخول -->
+<div id="login" class="card" style="display:none">
+  <h2>كود المسؤول</h2>
+  <input type="text" id="pin" class="ltr" placeholder="••••" autocomplete="off" inputmode="text">
+  <button id="loginbtn">دخول</button>
+  <div class="hint">كود المسؤول موجود في ورقة «الإعدادات» في شيت جوجل (تحت اسم «كود المسؤول»).</div>
+  <div class="msg" id="loginmsg"></div>
+</div>
+
+<!-- الإضافة / التعديل -->
+<div id="app" style="display:none">
+  <div class="card">
+    <h2 id="formtitle">إضافة موظف</h2>
+    <label>الاسم *</label>
+    <input type="text" id="f_name" placeholder="مثال: أحمد سيد">
+    <label>رقم التليفون</label>
+    <input type="tel" id="f_phone" class="ltr" placeholder="01xxxxxxxxx" inputmode="tel">
+    <label>الوظيفة</label>
+    <input type="text" id="f_job" placeholder="مثال: عامل إنتاج">
+    <label>القسم</label>
+    <input type="text" id="f_dept" placeholder="مثال: خط التجميع">
+    <label>كود الموظف (سيبه فاضي والنظام يطلعه لوحده)</label>
+    <input type="text" id="f_code" class="ltr" placeholder="EMP001" autocomplete="off">
+    <button id="savebtn">إضافة الموظف</button>
+    <button class="sec" id="cancelbtn" style="display:none">إلغاء التعديل</button>
+    <div class="msg" id="formmsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>الموظفين (<span id="count">0</span>)</h2>
+    <div id="list"></div>
+    <div class="hint">الموظف المحذوف بيتعلّم «محذوف» ومبينمسحش — سجلات حضوره القديمة تفضل في ورقة «السجل».</div>
+  </div>
+
+  <div class="card">
+    <h2>شعار الشركة</h2>
+    <img id="logoimg" alt="">
+    <input type="file" id="logofile" accept="image/*" style="width:100%;color:#cbd5e1;margin-top:10px">
+    <button class="sec" id="logodel" style="display:none">حذف الشعار</button>
+    <div class="hint">الشعار بيظهر في صفحة تسجيل الموظف، كروت الـQR، والتقارير. لو مفيش شعار بيظهر اسم الشركة.</div>
+    <div class="msg" id="logomsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>أكواد الدخول</h2>
+    <div class="kv"><span class="k">كود الشركة (للموظفين)</span><span class="v" id="ccode">—</span></div>
+    <div class="row">
+      <button class="small sec" id="copycode">نسخ كود الشركة</button>
+      <button class="small sec" id="chgcode">تغيير كود الشركة</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="small sec" id="chgpin">تغيير كود المسؤول</button>
+      <button class="small sec" id="chgname">تغيير اسم الشركة</button>
+    </div>
+    <div class="hint">كود الشركة بيتكتب مرة واحدة على موبايل كل موظف. لو غيّرته، كل الموظفين هيكتبوا الجديد.</div>
+    <div class="msg" id="codemsg"></div>
+  </div>
+
+  <a class="linkbtn" href="cards.html">كروت QR للطباعة</a>
+  <a class="linkbtn" href="./">صفحة تسجيل الموظف</a>
+  <button class="sec" id="logout">خروج</button>
+</div>
+
+<div class="foot">تطوير م. هاني بكر — 01008219417 · v9</div>
+
+<script>
+(function(){
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwStbixHZfBoqCRrLnBYn2c1ZWkHeJT0IFh22B7v8PZXYUt8bmdydQAxpnyPNlRhOohNA/exec';
+  var K_PIN = 'att_pin', K_BRAND = 'att_brand';
+  var PIN = '';
+  var emps = [];
+  var editing = null;
+  var brand = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function jget(k,d){ try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } }
+  function jset(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function msg(el, text, kind){
+    var e = $(el); e.className = 'msg show ' + (kind || 'ok'); e.textContent = text || '';
+    if (!text) e.className = 'msg';
+  }
+
+  function get(params, done){
+    var cb = 'cb' + Date.now() + Math.floor(Math.random()*1e6), sc = document.createElement('script'), fin = false;
+    function end(r){ if (fin) return; fin = true; try{delete window[cb];}catch(e){window[cb]=undefined;} try{sc.remove();}catch(e){} done(r); }
+    window[cb] = function(r){ end(r || null); };
+    sc.onerror = function(){ end(null); };
+    setTimeout(function(){ end(null); }, 75000);
+    var q = 'action=' + encodeURIComponent(params.action);
+    for (var k in params){ if (k === 'action') continue; q += '&' + k + '=' + encodeURIComponent(params[k]); }
+    sc.src = EXEC + '?' + q + '&callback=' + cb + '&_=' + Date.now();
+    document.body.appendChild(sc);
+  }
+
+  function paintBrand(b){
+    var el = $('brand');
+    if (b && b.logo) el.innerHTML = '<img alt="" src="' + b.logo + '">';
+    else if (b && b.name){ el.innerHTML = '<div class="cn"></div>'; el.firstChild.textContent = b.name; }
+    else el.innerHTML = '';
+  }
+  function loadBrand(done){
+    var cached = jget(K_BRAND, null);
+    if (cached){ brand = cached; paintBrand(cached); }
+    get({ action: 'brand' }, function(r){
+      if (r && r.ok){ brand = { name: r.name, logo: r.logo }; jset(K_BRAND, brand); paintBrand(brand); }
+      if (done) done(brand || cached || {});
+    });
+  }
+
+  function showLogin(){
+    $('login').style.display = 'block';
+    $('app').style.display = 'none';
+  }
+  function showApp(){
+    $('login').style.display = 'none';
+    $('app').style.display = 'block';
+    loadEmployees();
+    loadSettings();
+  }
+
+  function loadEmployees(){
+    get({ action: 'employees', pin: PIN }, function(r){
+      if (!r){ msg('formmsg', 'مش قادر أوصل للسيرفر. اتأكد من النت.', 'err'); return; }
+      if (r.needPin){ PIN = ''; jset(K_PIN, ''); showLogin(); msg('loginmsg', 'كود المسؤول غلط.', 'err'); return; }
+      if (!r.ok){ msg('formmsg', r.message || 'حصل خطأ', 'err'); return; }
+      emps = r.employees || [];
+      drawList();
+    });
+  }
+
+  function drawList(){
+    $('count').textContent = emps.filter(function(e){ return e.status === 'نشط'; }).length;
+    var box = $('list');
+    if (!emps.length){ box.innerHTML = '<div class="hint">مفيش موظفين لسه. ضيف أول موظف من الفورم فوق.</div>'; return; }
+    box.innerHTML = '';
+    emps.forEach(function(e){
+      var d = document.createElement('div');
+      d.className = 'emp';
+      var bcls = e.status === 'نشط' ? 'badge' : (e.status === 'محذوف' ? 'badge off' : 'badge susp');
+      d.innerHTML = '<div class="top"><div><div class="nm">' + esc(e.name) + '</div>'
+        + '<div class="code">' + esc(e.code) + '</div></div>'
+        + '<span class="' + bcls + '">' + esc(e.status) + '</span></div>'
+        + '<div class="meta">'
+        + (e.job ? 'الوظيفة: ' + esc(e.job) + '<br>' : '')
+        + (e.dept ? 'القسم: ' + esc(e.dept) + '<br>' : '')
+        + (e.phone ? 'التليفون: ' + esc(e.phone) : '')
+        + '</div>';
+      var acts = document.createElement('div');
+      acts.className = 'acts';
+      var bEdit = document.createElement('button'); bEdit.className = 'small sec'; bEdit.textContent = 'تعديل';
+      bEdit.onclick = function(){ startEdit(e); };
+      var bDel = document.createElement('button'); bDel.className = 'small danger'; bDel.textContent = 'حذف';
+      bDel.onclick = function(){ del(e); };
+      acts.appendChild(bEdit);
+      if (e.status === 'محذوف'){
+        var bRest = document.createElement('button'); bRest.className = 'small sec'; bRest.textContent = 'رجّعه';
+        bRest.onclick = function(){ update(e.code, { status: 'نشط' }); };
+        acts.appendChild(bRest);
+      }
+      acts.appendChild(bDel);
+      d.appendChild(acts);
+      box.appendChild(d);
+    });
+  }
+
+  function startEdit(e){
+    editing = e;
+    $('formtitle').textContent = 'تعديل: ' + e.name;
+    $('f_name').value = e.name || '';
+    $('f_phone').value = e.phone || '';
+    $('f_job').value = e.job || '';
+    $('f_dept').value = e.dept || '';
+    $('f_code').value = e.code || '';
+    $('f_code').disabled = true;
+    $('savebtn').textContent = 'حفظ التعديل';
+    $('cancelbtn').style.display = 'block';
+    msg('formmsg', '');
+    window.scrollTo(0, 0);
+  }
+  function resetForm(){
+    editing = null;
+    $('formtitle').textContent = 'إضافة موظف';
+    $('f_name').value = ''; $('f_phone').value = ''; $('f_job').value = ''; $('f_dept').value = ''; $('f_code').value = '';
+    $('f_code').disabled = false;
+    $('savebtn').textContent = 'إضافة الموظف';
+    $('cancelbtn').style.display = 'none';
+    msg('formmsg', '');
+  }
+
+  function save(){
+    var name = $('f_name').value.trim();
+    if (!name){ msg('formmsg', 'اكتب اسم الموظف.', 'err'); return; }
+    $('savebtn').disabled = true;
+    var p = {
+      action: editing ? 'emp_update' : 'emp_add',
+      pin: PIN, name: name, phone: $('f_phone').value.trim(),
+      job: $('f_job').value.trim(), dept: $('f_dept').value.trim()
+    };
+    if (editing) p.code = editing.code;
+    else if ($('f_code').value.trim()) p.code = $('f_code').value.trim();
+    msg('formmsg', 'جاري الحفظ… استنى لحد ما تظهر النتيجة (ممكن تاخد شوية).', 'ok');
+    get(p, function(r){
+      $('savebtn').disabled = false;
+      if (!r){
+        msg('formmsg', 'مفيش رد من السيرفر لسه — بتأكد إذا كان الموظف اتضاف…', 'ok');
+        setTimeout(function(){
+          get({ action: 'employees', pin: PIN }, function(rr){
+            var list = (rr && rr.ok && rr.employees) || [];
+            var found = null;
+            for (var i = 0; i < list.length; i++){
+              var e = list[i];
+              if (e.status === 'نشط' && e.name === name && (!p.phone || e.phone === p.phone)) { found = e; break; }
+            }
+            if (found){ emps = list; drawList(); resetForm(); msg('formmsg', 'الموظف اتضاف فعلاً. كوده: ' + found.code + ' — تقدر تطبع كارت الـQR من تحت.', 'ok'); return; }
+            msg('formmsg', 'مش قادر أوصل للسيرفر. جرّب تاني — ولو لقيت الموظف في القائمة تحت يبقى اتضاف فعلاً.', 'err');
+          });
+        }, 1200);
+        return;
+      }
+      if (r.needPin){ showLogin(); return; }
+      if (!r.ok){ msg('formmsg', r.message || 'حصل خطأ', 'err'); return; }
+      var wasEdit = !!editing;
+      var newCode = r.code || (r.employee && r.employee.code) || '';
+      resetForm();
+      msg('formmsg', (wasEdit ? 'اتحفظ التعديل.' : 'اتضاف الموظف. كوده: ' + newCode + ' — تقدر تطبع كارت الـQR من تحت.'), 'ok');
+      loadEmployees();
+    });
+  }
+
+  function update(code, fields){
+    var p = { action: 'emp_update', pin: PIN, code: code };
+    for (var k in fields) p[k] = fields[k];
+    get(p, function(r){
+      if (!r || !r.ok){ msg('formmsg', (r && r.message) || 'حصل خطأ', 'err'); return; }
+      resetForm();
+      loadEmployees();
+    });
+  }
+
+  function del(e){
+    var ok = window.confirm('تأكيد حذف الموظف: ' + e.name + ' (' + e.code + ')?\n\nسجلات حضوره القديمة هتفضل محفوظة في ورقة «السجل».');
+    if (!ok) return;
+    get({ action: 'emp_del', pin: PIN, code: e.code }, function(r){
+      if (!r || !r.ok){ msg('formmsg', (r && r.message) || 'حصل خطأ', 'err'); return; }
+      resetForm();
+      msg('formmsg', 'اتحذف ' + (r.name || e.name) + '. سجلاته القديمة لسه في ورقة «السجل».', 'ok');
+      loadEmployees();
+    });
+  }
+
+  function loadSettings(){
+    get({ action: 'settings', pin: PIN }, function(r){
+      if (!r || !r.ok){ if (r && r.needPin) showLogin(); return; }
+      $('ccode').textContent = r.company || '—';
+      if (r.companyName){ $('f_name') && null; }
+      paintBrand({ name: r.companyName, logo: (brand && brand.logo) || '' });
+      $('logoimg').style.display = (brand && brand.logo) ? 'block' : 'none';
+      if (brand && brand.logo) $('logoimg').src = brand.logo;
+      $('logodel').style.display = (brand && brand.logo) ? 'block' : 'none';
+    });
+  }
+
+  function setCode(what){
+    var label = what === 'company' ? 'كود الشركة الجديد' : 'كود المسؤول الجديد';
+    var v = window.prompt(label + ' (حروف/أرقام إنجليزي، 4 لـ20):', '');
+    if (v === null) return;
+    v = v.replace(/\s+/g, '').toUpperCase();
+    if (v.length < 4){ msg('codemsg', 'الكود قصير — 4 حروف/أرقام على الأقل.', 'err'); return; }
+    get({ action: 'set_code', pin: PIN, what: what, value: v }, function(r){
+      if (!r || !r.ok){ msg('codemsg', (r && r.message) || 'حصل خطأ', 'err'); return; }
+      if (what === 'company'){
+        $('ccode').textContent = v;
+        msg('codemsg', 'اتغيّر كود الشركة. قوله للموظفين — كل واحد هيكتبه مرة واحدة.', 'ok');
+      } else {
+        PIN = v; jset(K_PIN, v);
+        msg('codemsg', 'اتغيّر كود المسؤول. احفظه — هتحتاجه المرة الجاية.', 'ok');
+      }
+    });
+  }
+
+  // ---- الشعار ----
+  function resizeToDataUrl(img){
+    var tries = [[512,0.85],[440,0.8],[380,0.75],[320,0.7],[260,0.65]];
+    var out = '';
+    for (var i = 0; i < tries.length; i++){
+      var max = tries[i][0];
+      var r = Math.min(max / img.width, max / img.height, 1);
+      var c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * r));
+      c.height = Math.max(1, Math.round(img.height * r));
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      out = c.toDataURL('image/jpeg', tries[i][1]);
+      if (out.length <= 44000) break;
+    }
+    return out;
+  }
+
+  function uploadLogo(dataUrl){
+    msg('logomsg', 'جاري رفع الشعار...', 'ok');
+    var body = JSON.stringify({ action: 'logo_upload', pin: PIN, dataUrl: dataUrl });
+    fetch(EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+      .then(function(res){ return res.json(); })
+      .then(function(r){
+        if (!r || !r.ok){ msg('logomsg', (r && r.message) || 'الرفع فشل.', 'err'); return; }
+        brand = { name: r.name || (brand && brand.name) || '', logo: r.logo };
+        jset(K_BRAND, brand);
+        paintBrand(brand);
+        $('logoimg').src = r.logo; $('logoimg').style.display = 'block';
+        $('logodel').style.display = 'block';
+        msg('logomsg', 'اتحفظ الشعار. بيظهر في صفحة التسجيل والكروت والتقارير.', 'ok');
+      })
+      .catch(function(){ msg('logomsg', 'الرفع فشل. جرّب صورة أصغر أو جرّب تاني.', 'err'); });
+  }
+
+  $('logofile').onchange = function(){
+    var f = this.files && this.files[0];
+    this.value = '';
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){ uploadLogo(resizeToDataUrl(img)); };
+      img.onerror = function(){ msg('logomsg', 'مش قادر أقرا الصورة. جرّب صورة تانية.', 'err'); };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  };
+
+  $('logodel').onclick = function(){
+    if (!window.confirm('تحذف شعار الشركة؟')) return;
+    var body = JSON.stringify({ action: 'logo_delete', pin: PIN });
+    fetch(EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+      .then(function(res){ return res.json(); })
+      .then(function(r){
+        if (!r || !r.ok){ msg('logomsg', (r && r.message) || 'حصل خطأ', 'err'); return; }
+        brand = { name: (brand && brand.name) || '', logo: '' };
+        jset(K_BRAND, brand);
+        paintBrand(brand);
+        $('logoimg').style.display = 'none'; $('logodel').style.display = 'none';
+        msg('logomsg', 'اتحذف الشعار — هيظهر اسم الشركة مكانه.', 'ok');
+      })
+      .catch(function(){ msg('logomsg', 'حصل خطأ. جرّب تاني.', 'err'); });
+  };
+
+  // ---- أحداث ----
+  $('loginbtn').onclick = function(){
+    var v = ($('pin').value || '').replace(/\s+/g, '').toUpperCase();
+    if (!v){ msg('loginmsg', 'اكتب كود المسؤول.', 'err'); return; }
+    $('loginbtn').disabled = true;
+    get({ action: 'settings', pin: v }, function(r){
+      $('loginbtn').disabled = false;
+      if (!r){ msg('loginmsg', 'مش قادر أوصل للسيرفر. اتأكد من النت.', 'err'); return; }
+      if (!r.ok){ msg('loginmsg', 'كود المسؤول غلط.', 'err'); return; }
+      PIN = v; jset(K_PIN, v);
+      $('pin').value = '';
+      msg('loginmsg', '');
+      showApp();
+    });
+  };
+  $('pin').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('loginbtn').click(); });
+  $('savebtn').onclick = save;
+  $('cancelbtn').onclick = resetForm;
+  $('copycode').onclick = function(){
+    var t = $('ccode').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ msg('codemsg', 'اتنسخ: ' + t, 'ok'); }, function(){ msg('codemsg', t, 'ok'); });
+    } else msg('codemsg', t, 'ok');
+  };
+  $('chgcode').onclick = function(){ setCode('company'); };
+  $('chgpin').onclick = function(){ setCode('admin'); };
+  $('chgname').onclick = function(){
+    var v = window.prompt('اسم الشركة (بيظهر في صفحة التسجيل والتقارير):', (brand && brand.name) || '');
+    if (v === null) return;
+    v = v.trim();
+    if (!v) return;
+    // اسم الشركة بيتحفظ في ورقة «الإعدادات» — بنستخدم set_code مش مناسب، فبنبعته كإعداد
+    get({ action: 'set_code', pin: PIN, what: 'name', value: v }, function(r){
+      if (r && r.ok){ brand = { name: v, logo: (brand && brand.logo) || '' }; jset(K_BRAND, brand); paintBrand(brand); msg('codemsg', 'اتغيّر اسم الشركة.', 'ok'); }
+      else msg('codemsg', (r && r.message) || 'حصل خطأ', 'err');
+    });
+  };
+  $('logout').onclick = function(){
+    PIN = ''; jset(K_PIN, ''); emps = [];
+    $('app').style.display = 'none';
+    showLogin();
+  };
+
+  // ---- بداية ----
+  loadBrand();
+  PIN = jget(K_PIN, '');
+  if (PIN) showApp(); else showLogin();
+})();
+</script>
+</body>
+</html>

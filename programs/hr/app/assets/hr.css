@@ -1,0 +1,85 @@
+/* ===== هوية برنامج الموارد البشرية — نفس ألوان ملف الإكسل ===== */
+:root{
+  --nav:#0E4A54;
+  --pri:#14505C;
+  --pri-d:#0C3A43;
+  --gold:#C9A227;
+  --acc:#1E6B45;
+  --line:#DCE6E7;
+  --muted:#6B7C7E;
+}
+body{font-family:'Cairo',system-ui,Tahoma,Arial,sans-serif;background:#F4F8F8}
+.sidebar{background:linear-gradient(175deg,#0E4A54 0%,#0A343B 100%)}
+.brand-mark{background:linear-gradient(140deg,#C9A227,#E3C55C);color:#0E4A54}
+.sidebar-foot b{color:#E3C55C}
+.nav-item.active{background:linear-gradient(90deg,rgba(201,162,39,.25),rgba(201,162,39,.05));box-shadow:inset 3px 0 0 var(--gold)}
+.btn-pri{background:linear-gradient(180deg,#1A6B79,#14505C);border-color:#0C3A43;box-shadow:0 2px 8px rgba(20,80,92,.25)}
+.btn-pri:hover{background:linear-gradient(180deg,#14505C,#0C3A43)}
+.btn-gold{background:linear-gradient(180deg,#D8B33F,#C9A227);border-color:#A9821C;color:#2a1f07}
+.topbar{background:rgba(255,255,255,.94)}
+
+/* أقسام بألوان الشيتات */
+.sec-emp{--sec:#1F4E79}
+.sec-att{--sec:#1E6B45}
+.sec-leave{--sec:#8A6D1B}
+.sec-adv{--sec:#9C2A2A}
+.sec-pay{--sec:#5B3E8E}
+.sec-rep{--sec:#B35C11}
+.sec-set{--sec:#55676A}
+.page-head h1 .tag-sec{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--sec,#14505C);margin-inline-end:8px;vertical-align:middle}
+
+/* جدول بألوان متبادلة */
+table.tb tbody tr:nth-child(even){background:#F7FAFA}
+table.tb th{background:#EFF5F5;color:#3D5558}
+table.tb tfoot td{background:#E3EEEE;font-weight:800;border-top:2px solid #14505C}
+
+/* شرائح الحالة */
+.st-present{background:#DDEDE3;color:#14532D}
+.st-late{background:#FCE8C8;color:#7A4B00}
+.st-absent{background:#F8D7DA;color:#842029}
+
+/* أشرطة الرسوم */
+.hbars{display:flex;flex-direction:column;gap:9px}
+.hrow{display:grid;grid-template-columns:96px 1fr 92px;gap:10px;align-items:center;font-size:12.5px}
+.htrack{background:#EDF3F4;border-radius:8px;height:16px;overflow:hidden}
+.hfill{height:100%;border-radius:8px;background:linear-gradient(90deg,#1F6F78,#14505C)}
+.hfill.g{background:linear-gradient(90deg,#2E9E6B,#1E6B45)}
+.hfill.o{background:linear-gradient(90deg,#D08A3E,#B35C11)}
+.hval{text-align:left;font-variant-numeric:tabular-nums;color:#3D5558;font-weight:700}
+
+/* قسيمة الراتب */
+.slip{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.slip-head{background:#8A6A12;color:#fff;padding:16px;text-align:center}
+.slip-head b{font-size:18px;display:block}
+.slip-head span{font-size:12px;opacity:.9}
+.slip-body{padding:16px}
+.slip-table{width:100%;border-collapse:collapse;font-size:13px}
+.slip-table th{background:#F2EAD2;color:#6B520E;padding:8px;border:1px solid #E4D9B5}
+.slip-table td{padding:8px;border:1px solid #E4D9B5}
+.slip-net{display:flex;justify-content:space-between;align-items:center;background:#FBF3D5;border:2px solid #C9A227;border-radius:10px;padding:12px 16px;margin-top:12px;font-weight:800}
+.slip-net b{font-size:20px;color:#6B520E}
+
+@media print{
+  .sidebar,.topbar,.page-actions,.no-print{display:none!important}
+  .view{padding:0;max-width:none}
+  .slip{box-shadow:none;border:0}
+  body{background:#fff}
+}
+@media(max-width:900px){
+  .g-4,.g-3,.g-2{grid-template-columns:1fr}
+  .hrow{grid-template-columns:70px 1fr 70px}
+}
+
+/* جداول: منع الالتفاف وضبط العرض */
+.table-wrap{width:100%;overflow-x:auto}
+table.tb{width:100%;table-layout:auto}
+table.tb th{position:static!important;top:auto!important;white-space:nowrap}
+table.tb td{white-space:normal}
+table.tb td.mono,table.tb th.mono{display:table-cell;white-space:nowrap}
+table.tb td.t-center{white-space:nowrap}
+
+/* زرار تسطيب البرنامج (PWA) */
+.pwa-install{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(140deg,#c79a3e,#e0b95f);color:#0d2740;border:0;border-radius:10px;padding:8px 13px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(199,154,62,.35);white-space:nowrap}
+.pwa-install:hover{filter:brightness(1.05)}
+.pwa-install svg{flex:0 0 16px}
+.pwa-install-fixed{position:fixed;bottom:18px;left:18px;z-index:250}

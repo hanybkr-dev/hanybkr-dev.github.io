@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/travel/admin.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إدارة أكواد السفريات</title>
+<style>
+:root{--brand:#0d6b5f;--brand-d:#0a5449;--brand-l:#e6f2f0;--gold:#c98a1b;--gold-l:#fdf3e0;--bg:#f3f5f6;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8ea;--danger:#c62828;--danger-l:#fdecec;--ok:#1b7f3b;--ok-l:#e8f5ec;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;font-size:17.2px;line-height:1.5}
+h1,h2,h3{margin:0;font-weight:700}
+button,input,select{font-family:inherit;font-size:inherit}
+.appbar{background:linear-gradient(135deg,var(--brand-d),var(--brand) 60%,#128a7a);color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center}
+.appbar b{font-size:19.5px}
+.appbar span{font-size:13.8px;opacity:.85;display:block}
+main{max-width:1000px;margin:0 auto;padding:14px 12px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card+.card{margin-top:12px}
+.muted{color:var(--muted);font-size:14.9px}
+.small{font-size:14.4px}
+label{display:block;font-size:14.9px;color:var(--muted);margin:0 0 4px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-l)}
+.field{margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+.btn.gray{background:#eef1f3;color:var(--text);border:1px solid var(--line)}
+.btn.sm{padding:6px 10px;font-size:14.4px;border-radius:8px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13.8px;font-weight:700}
+.badge.ok{background:var(--ok-l);color:var(--ok)}.badge.low{background:var(--gold-l);color:#8a5c0a}.badge.out{background:var(--danger-l);color:var(--danger)}.badge.gray{background:#eef1f3;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14.9px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #f0f3f4;white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:13.8px;background:#fbfcfc}
+.code{font-family:Consolas,monospace;font-weight:700;letter-spacing:.5px;direction:ltr;display:inline-block}
+.gate{max-width:420px;margin:8vh auto;padding:0 12px}
+.note{background:var(--gold-l);border:1px solid #ecd9ab;border-radius:12px;padding:10px 12px;font-size:14.9px;color:#8a5c0a;font-weight:600;line-height:1.7}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;font-size:14.9px;opacity:0;transition:.2s;z-index:50}
+.toast.show{opacity:1}
+.wm{text-align:center;font-size:13.2px;color:#94a3b8;padding:18px 0 4px}
+.wm a{color:#94a3b8}
+.scroll{overflow:auto;max-height:60vh}
+</style>
+<style id="wa-pair-css">.wa-pair{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;vertical-align:middle}.wa-pair a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;direction:ltr;white-space:nowrap}.wa-pair a:hover{text-decoration:underline}.btn svg{width:17px;height:17px;fill:currentColor;flex:0 0 auto}</style>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/ui.css?v=8">
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+<div class="appbar"><div style="flex:1"><b>إدارة أكواد التفعيل — مكتب سفريات وتأشيرات</b><span>هاني بكر · <span class="wa-pair"><a href="https://wa.me/201008219417" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:#25d366;flex:0 0 auto"><path d="M17.5 14.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-1.6-.8-2.7-1.9-3.4-3.4-.1-.3 0-.5.1-.6.2-.2.5-.6.7-.8.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.8-.9-2.4-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 1.7.7 2.3.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>01008219417</a><a href="https://wa.me/201222903071" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:#25d366;flex:0 0 auto"><path d="M17.5 14.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-1.6-.8-2.7-1.9-3.4-3.4-.1-.3 0-.5.1-.6.2-.2.5-.6.7-.8.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.8-.9-2.4-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 1.7.7 2.3.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>01222903071</a></span></span></div><button class="btn gray sm" id="outBtn" style="display:none" onclick="logout()">خروج</button></div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+var API=(location.origin||'')+'/travel';
+var TOK=localStorage.getItem('travel_admin_tok')||'';
+var CODES=[];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){var t=$('toast');t.textContent=m;t.className='toast show';clearTimeout(toast._t);toast._t=setTimeout(function(){t.className='toast'},2600)}
+function dstr(ts){return ts?new Date(ts).toLocaleDateString('en-GB'):'—'}
+function post(path,body){
+  return fetch(API+path,{method:'POST',headers:{'content-type':'application/json',authorization:TOK?'Bearer '+TOK:''},body:JSON.stringify(body||{})})
+    .then(function(r){return r.json().catch(function(){return {ok:false,error:'bad_response'}})})
+    .catch(function(){return {ok:false,error:'offline'}});
+}
+function get(path){
+  return fetch(API+path,{headers:{authorization:TOK?'Bearer '+TOK:''}})
+    .then(function(r){return r.json().catch(function(){return {ok:false,error:'bad_response'}})})
+    .catch(function(){return {ok:false,error:'offline'}});
+}
+function gate(){
+  $('outBtn').style.display='none';
+  $('app').innerHTML='<div class="gate"><div class="card"><h3 style="margin-bottom:6px">باسورد الإدارة</h3>'+
+    '<div class="muted small" id="gMsg" style="margin-bottom:10px">بجرّب أوصل للسيرفر…</div>'+
+    '<div id="gForm" style="display:none"><div class="field"><label>الباسورد</label><input id="pw" type="password" autocomplete="current-password"></div>'+
+    '<div class="field" id="pw2Wrap"><label>تأكيد الباسورد</label><input id="pw2" type="password" autocomplete="new-password"></div>'+
+    '<button class="btn block" id="gBtn" onclick="gateGo()">دخول</button></div></div>'+
+    '<div class="wm">إعداد وبرمجة هاني بكر · 01008219417</div></div>';
+  get('/api/health').then(function(r){
+    if(!r||!r.ok){$('gMsg').textContent='مش قادر أوصل للسيرفر — راجع النت وجرب تاني.';return}
+    $('gForm').style.display='block';
+    if(!r.admin_set){$('gMsg').innerHTML='أول مرة: <b>حط باسورد الإدارة</b> اللي انت هتستخدمه من دلوقتي.';$('gBtn').textContent='حفظ الباسورد والدخول'}
+    else{$('pw2Wrap').style.display='none';$('gMsg').textContent='ادخل باسورد الإدارة.';$('pw').focus()}
+  });
+}
+function gateGo(){
+  var pw=($('pw')||{}).value||'';
+  if(pw.length<6){toast('الباسورد 6 حروف على الأقل');return}
+  var btn=$('gBtn');btn.disabled=true;
+  var isSetup=$('pw2Wrap').style.display!=='none';
+  if(isSetup){
+    var pw2=($('pw2')||{}).value||'';
+    if(pw!==pw2){btn.disabled=false;toast('الباسوردين مش زي بعض');return}
+    post('/api/admin/setup',{password:pw}).then(function(r){
+      btn.disabled=false;
+      if(r&&r.ok){TOK=r.token;localStorage.setItem('travel_admin_tok',TOK);dash();return}
+      if(r&&r.error==='admin_exists'){toast('فيه باسورد متسجل بالفعل — دخول');gate();return}
+      toast('مش عارف أحفظ الباسورد — جرب تاني');
+    });
+  }else{
+    post('/api/admin/login',{password:pw}).then(function(r){
+      btn.disabled=false;
+      if(r&&r.ok){TOK=r.token;localStorage.setItem('travel_admin_tok',TOK);dash();return}
+      toast(r&&r.error==='bad_password'?'الباسورد غلط':'حصلت مشكلة — جرب تاني');
+    });
+  }
+}
+function logout(){TOK='';localStorage.removeItem('travel_admin_tok');gate()}
+function dash(){
+  $('outBtn').style.display='inline-block';
+  $('app').innerHTML='<main>'+
+    '<div class="card"><div class="note">الكود بيفتح البرنامج <b>سنة كاملة من يوم التفعيل</b> (أو دائم لو اخترت «دائم»). ابعته للعميل على واتساب، وهو بيدخله في البرنامج من زرار «عندي كود».</div>'+
+    '<div class="grid2" style="margin-top:12px"><div class="field"><label>اسم المحل (اللي هيتكتب في الكود)</label><input id="f_shop" placeholder="مكتب سفريات وتأشيرات"></div>'+
+    '<div class="field"><label>المدة</label><select id="f_term"><option value="year">سنة من التفعيل</option><option value="perpetual">دائم (بدون انتهاء)</option></select></div></div>'+
+    '<div class="field"><label>ملاحظة (اختياري)</label><input id="f_note" placeholder="تليفون العميل / اسم المندوب"></div>'+
+    '<button class="btn block" id="genBtn" onclick="gen()">توليد كود</button>'+
+    '<div id="genOut" style="margin-top:12px"></div></div>'+
+    '<div class="card"><div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3>الأكواد</h3>'+
+    '<div><button class="btn gray sm" onclick="load()">تحديث</button> <button class="btn gray sm" onclick="csv()">CSV</button></div></div>'+
+    '<div class="scroll"><table id="tbl"><thead><tr><th>الكود</th><th>المحل</th><th>المدة</th><th>اتولد</th><th>حالة/انتهاء</th><th>تفعيلات</th><th></th></tr></thead><tbody></tbody></table></div>'+
+    '<div class="muted small" style="margin-top:8px" id="cnt"></div></div>'+
+    '<div class="wm">إعداد وبرمجة هاني بكر · واتساب <span class="wa-pair"><a href="https://wa.me/201008219417" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:#25d366;flex:0 0 auto"><path d="M17.5 14.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-1.6-.8-2.7-1.9-3.4-3.4-.1-.3 0-.5.1-.6.2-.2.5-.6.7-.8.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.8-.9-2.4-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 1.7.7 2.3.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>01008219417</a><a href="https://wa.me/201222903071" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:#25d366;flex:0 0 auto"><path d="M17.5 14.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-1.6-.8-2.7-1.9-3.4-3.4-.1-.3 0-.5.1-.6.2-.2.5-.6.7-.8.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.8-.9-2.4-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 1.7.7 2.3.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>01222903071</a></span></div></main>';
+  load();
+}
+function gen(){
+  var shop=($('f_shop')||{}).value||'',term=($('f_term')||{}).value||'year',note=($('f_note')||{}).value||'';
+  if(String(shop).trim().length<2){toast('اكتب اسم المحل');return}
+  var b=$('genBtn');b.disabled=true;
+  post('/api/admin/codes',{shop:shop,term:term,note:note}).then(function(r){
+    b.disabled=false;
+    if(!r||!r.ok){toast(r&&r.error==='auth'?'الجلسة خلصت — ادخل تاني':'مش قادر أولّد كود');if(r&&r.error==='auth')logout();return}
+    var msg='كود تفعيل برنامج المحل لـ «'+shop+'»: '+r.code+' — '+(term==='perpetual'?'نسخة دائمة (بدون انتهاء)':'سنة كاملة من يوم التفعيل')+'. للتفعيل: افتح البرنامج → «عندي كود» → اكتب الكود.';
+    $('genOut').innerHTML='<div class="card" style="background:var(--brand-l);border-color:#cfe6e2"><div class="muted small">الكود جاهز</div>'+
+      '<div style="font-size:27.6px;font-weight:800;letter-spacing:1px;direction:ltr;text-align:center;margin:6px 0" class="code">'+esc(r.code)+'</div>'+
+      '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="btn sm" onclick="copyText(\''+esc(r.code)+'\')">انسخ الكود</button>'+
+      '<a class="btn sm gray" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">ابعته واتساب</a></div></div>';
+    load();
+  });
+}
+function copyText(t){
+  try{navigator.clipboard.writeText(t);toast('اتنسخ')}catch(e){toast(t)}
+}
+function load(){
+  get('/api/admin/codes').then(function(r){
+    if(!r||!r.ok){if(r&&r.error==='auth')logout();else toast('مش قادر أجيب الأكواد');return}
+    CODES=r.codes||[];
+    var tb=$('tbl')?$('tbl').querySelector('tbody'):null;if(!tb)return;
+    var now=Date.now(),h='';
+    CODES.forEach(function(c){
+      var st;
+      if(c.revoked)st='<span class="badge out">ملغي</span>';
+      else if(c.term==='perpetual')st='<span class="badge ok">دائم</span>';
+      else if(c.expires_at)st=(c.expires_at>now?'<span class="badge ok">لحد '+dstr(c.expires_at)+'</span>':'<span class="badge out">انتهى '+dstr(c.expires_at)+'</span>');
+      else st='<span class="badge gray">لسه متفعلش</span>';
+      h+='<tr><td><span class="code">'+esc(c.code)+'</span></td><td>'+esc(c.shop)+'</td><td>'+(c.term==='perpetual'?'دائم':'سنة')+'</td><td>'+dstr(c.created_at)+'</td><td>'+st+'</td><td>'+c.activations+'</td>'+
+        '<td><button class="btn gray sm" onclick="rev(\''+esc(c.code)+'\','+(c.revoked?0:1)+')">'+(c.revoked?'رجّعه':'إلغاء')+'</button></td></tr>';
+    });
+    tb.innerHTML=h||'<tr><td colspan="7" class="muted">مفيش أكواد لسه</td></tr>';
+    $('cnt').textContent=CODES.length+' كود';
+  });
+}
+function rev(code,on){
+  post('/api/admin/revoke',{code:code,revoke:!!on}).then(function(r){
+    if(!r||!r.ok){toast('مش قادر أعدّل الكود');return}
+    toast(on?'الكود اتلغى':'الكود رجع شغال');load();
+  });
+}
+function csv(){
+  var rows=[['الكود','المحل','المدة','ملاحظة','تاريخ التوليد','أول تفعيل','الانتهاء','ملغي','عدد التفعيلات']];
+  CODES.forEach(function(c){rows.push([c.code,c.shop,c.term==='perpetual'?'دائم':'سنة',c.note||'',dstr(c.created_at),dstr(c.first_activated_at),c.term==='perpetual'?'دائم':dstr(c.expires_at),c.revoked?'نعم':'لا',c.activations])});
+  var txt=rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/csv;charset=utf-8'}));a.download='اكواد-المحل.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+if(TOK)dash();else gate();
+</script>
+</body>
+</html>

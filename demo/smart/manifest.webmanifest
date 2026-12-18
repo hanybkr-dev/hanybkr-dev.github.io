@@ -1,0 +1,14 @@
+{
+  "name": "نظام المبيعات والمشتريات والمخزون الذكي — م. هاني بكر",
+  "short_name": "مبيعات ومخزون",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f2f6f5",
+  "theme_color": "#0d6b5f",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/makhzan/guide-en/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory System — User Guide — Guide | Eng. Hany Bakr</title>
+<meta name="description" content="Complete illustrated guide to the Inventory System: items, warehouses, receiving, issuing, transfers, stock counts, low-stock alerts, suppliers, permissions, reports, activation and backup.">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">I</div>
+    <div>
+      <h1>Inventory System — User Guide</h1>
+      <p class="sub">Items, warehouses, receiving and issuing — step by step from the first screen to activation</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="Eng. Hany Bakr"><span>Guide by Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071</span></div>
+      <div><a class="pdfbtn" href="makhzan-guide-en.pdf" download="inventory-system-guide-en.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Download the PDF guide</span></a></div>
+    </div>
+    <div class="meta">Guide version<b>1.0</b>December 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">First open — the dashboard</a></li>
+      <li><a href="#s3">Navigation</a></li>
+      <li><a href="#s4">Items</a></li>
+      <li><a href="#s5">Adding an item</a></li>
+      <li><a href="#s6">The item card and its movement</a></li>
+      <li><a href="#s7">Warehouses</a></li>
+      <li><a href="#s8">Receiving note (in)</a></li>
+      <li><a href="#s9">Issuing note (out)</a></li>
+      <li><a href="#s10">Transfer between warehouses</a></li>
+      <li><a href="#s11">Stock count</a></li>
+      <li><a href="#s12">Low-stock alerts and the restock note</a></li>
+      <li><a href="#s13">Suppliers</a></li>
+      <li><a href="#s14">Users and permissions</a></li>
+      <li><a href="#s15">Reports and export</a></li>
+      <li><a href="#s16">Settings and the low-stock beep</a></li>
+      <li><a href="#s17">Activation and licence code</a></li>
+      <li><a href="#s18">Backup and keeping your data</a></li>
+      <li><a href="#s19">Installing on a computer</a></li>
+      <li><a href="#s20">Installing on a phone</a></li>
+      <li><a href="#s21">Working without internet</a></li>
+      <li><a href="#s22">FAQ</a></li>
+      <li><a href="#s23">Support</a></li>
+    </ol>
+    <a class="toc-cta" href="https://abni-bi-edak.pages.dev/programs/makhzan/app/" target="_blank" rel="noopener">Open the program</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span> Overview</h2>
+      <p class="lead">Inventory System runs in the browser on a phone or a computer — no software to install and no server to run. You record every movement on an item once, and the balance corrects itself in every warehouse: receiving, issuing, transfer and stock count, with low-stock alerts and a beep when an item reaches its minimum.</p>
+      <div class="tip"><span class="i">ℹ️</span><div><b>About this guide:</b> the program's interface is in Arabic. This guide is in English and follows the screens in the same order, so you can match every step to what you see. The screenshots are the real program.</div></div>
+      <h3>What is inside</h3>
+      <ul class="dots">
+        <li><b>Stock:</b> items, warehouses, low-stock alerts.</li>
+        <li><b>Movements:</b> receiving (in), issuing (out), transfer between warehouses, stock count.</li>
+        <li><b>Administration:</b> suppliers, users and permissions, reports, settings.</li>
+      </ul>
+      <h3>Three things to know before you start</h3>
+      <ul class="dots">
+        <li><b>Your data lives in the browser</b> you open the program with, not on a server. If browser data is cleared or you change device, it does not move by itself — so download a copy of items and movements regularly (section 18).</li>
+        <li><b>Sample data:</b> the version you get is loaded with a sample company ("Madar Trading &amp; Distribution") — 50 items, 3 warehouses and months of movements. You can bring it back at any time with the ↻ button in the top bar, or edit it and start with your own numbers.</li>
+        <li><b>Opening it:</b> the program opens from a link, and you can install it on your home screen so it runs in its own window (sections 19 and 20).</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Setting up a real warehouse,</b> go in this order: warehouses → items and minimum levels → opening balance with a receiving note called "opening count" → after that, record every in and out day by day.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span> First open — the dashboard</h2>
+      <p class="lead">The dashboard gives you the whole warehouse at a glance: value, items, movement and shortages.</p>
+      <figure><img src="images/01-dashboard.jpg" alt="Dashboard"><figcaption>Dashboard — figures, charts and low-stock alerts</figcaption></figure>
+      <table class="ref">
+        <tr><th>Figure</th><th>What it means</th></tr>
+        <tr><td>Stock value</td><td>Cost price × current balance, for every item in every warehouse</td></tr>
+        <tr><td>Items</td><td>Items registered, with categories and suppliers underneath</td></tr>
+        <tr><td>Below minimum</td><td>Items that need restocking, and how many of them are completely out</td></tr>
+        <tr><td>Received this month</td><td>Value and count of receiving notes this month, with the change from last month</td></tr>
+        <tr><td>Issued this month</td><td>Value and count of issuing notes this month</td></tr>
+        <tr><td>Today's movement</td><td>In and out today, in units (not in money)</td></tr>
+        <tr><td>Dead stock</td><td>Items with no movement in 30 days</td></tr>
+        <tr><td>Top supplier</td><td>The supplier you received the most value from this month</td></tr>
+      </table>
+      <p>Under the figures: received versus issued for the last six months, stock value split by warehouse, low-stock alerts with a <b>Restock</b> button beside each item, and the latest movements.</p>
+      <div class="tip"><span class="i">💡</span><div><b>The top bar</b> holds a quick search (item name or note number, then Enter), the alerts bell, a mute button for the beep, the install button, the ↻ button that restores sample data, and the trial chip that opens the activation screen.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span> Navigation</h2>
+      <p class="lead">The side menu is split into three groups: Stock, Movements, Administration. Every screen has a title and one line under it saying what the screen does.</p>
+      <figure><img src="images/02-dashboard-mobile.jpg" alt="Dashboard on a phone"><figcaption>The dashboard on a phone — cards stacked</figcaption></figure>
+      <p>On a phone the menu folds into the ☰ button, the cards stack, and tables turn into small cards — you can work standing in the warehouse.</p>
+      <p>The trial chip beside the bar counts the remaining days of the 7-day trial. Tap it to open the activation screen and see your device number (section 17).</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span> Items</h2>
+      <p class="lead">The items screen is the heart of the program: every item with its code, category, unit, balance, minimum level and prices — and its stock value worked out at cost price.</p>
+      <figure><img src="images/03-items.jpg" alt="Items"><figcaption>Items — 50 items in the sample data</figcaption></figure>
+      <p>Filters at the top: search by code or name, category, and status (all, below minimum, available, out of stock).</p>
+      <table class="ref">
+        <tr><th>Column</th><th>What it means</th></tr>
+        <tr><td>Item</td><td>Name with the code under it (SKU-001)</td></tr>
+        <tr><td>Category / unit</td><td>Classification and unit of measure (sack, carton, pack, bale)</td></tr>
+        <tr><td>Balance</td><td>Total across all warehouses</td></tr>
+        <tr><td>Minimum</td><td>The level below which the item shows in low-stock alerts</td></tr>
+        <tr><td>Cost / selling price</td><td>Item prices — stock value is worked out at cost</td></tr>
+        <tr><td>Stock value</td><td>Balance × cost price</td></tr>
+        <tr><td>Status</td><td>Available, near the minimum, below minimum, out of stock</td></tr>
+      </table>
+      <p>Above the table: a summary of the screen (items, value, total units), <b>Export to Excel</b> (a CSV file), and <b>New item</b>.</p>
+      <figure><img src="images/04-items-mobile.jpg" alt="Items on a phone"><figcaption>Items on a phone — the same data as cards</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">5</span> Adding an item</h2>
+      <p class="lead"><b>New item</b> opens one window: code, name, category, unit, minimum, cost price, selling price and opening balance.</p>
+      <figure><img src="images/05-item-new.jpg" alt="New item"><figcaption>The new item window</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>New item</b> at the top.</li>
+        <li>Type the name and the code — leave the code empty and the program fills it for you.</li>
+        <li>Choose the category and the unit, and set the <b>minimum</b> — that number drives the low-stock alerts.</li>
+        <li>Type the <b>cost price</b> and the <b>selling price</b>. Stock value is worked out at cost price.</li>
+        <li>Save. The item appears in the table at a zero balance until you receive it with a receiving note.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>The minimum is not decoration.</b> Leave it at zero and the item will never show in low-stock alerts and the beep will never sound for it.</div></div>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">6</span> The item card and its movement</h2>
+      <p class="lead">Tap any item name and you get a card with everything about it: the balance in each warehouse, and every movement in or out.</p>
+      <figure><img src="images/06-item-card.jpg" alt="Item card"><figcaption>The item card — balance per warehouse and the item's movement</figcaption></figure>
+      <ul class="dots">
+        <li><b>Balance per warehouse:</b> where the item is and how much of it.</li>
+        <li><b>Item movement:</b> every receiving, issuing, transfer or count adjustment that touched the item, with date and quantity.</li>
+        <li><b>Prices and minimum:</b> editable from the same card.</li>
+      </ul>
+      <p>This is the fastest place to answer a customer or a supplier: when did this item come in, and where did it go?</p>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">7</span> Warehouses</h2>
+      <p class="lead">Every warehouse or branch has its own card: its value, how many items it holds, in and out over the last three months, and the storekeeper.</p>
+      <figure><img src="images/07-warehouses.jpg" alt="Warehouses"><figcaption>Warehouses — a card per warehouse</figcaption></figure>
+      <ul class="dots">
+        <li><b>Stock value:</b> the money standing in this warehouse right now.</li>
+        <li><b>Item count:</b> how many of your items are in it (47 of 50, for example).</li>
+        <li><b>In and out over 3 months:</b> the warehouse's movement in units.</li>
+        <li><b>Open warehouse:</b> shows the items filtered to this warehouse.</li>
+      </ul>
+      <p>At the top there is a <b>Transfer between warehouses</b> button and a <b>New count</b> button — the same two screens described below.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">8</span> Receiving note (in)</h2>
+      <p class="lead">The receiving note is what raises a balance. Each note has a serial number (ST-0093), a date, a supplier, a warehouse, and items with quantities and prices.</p>
+      <figure><img src="images/08-receive-list.jpg" alt="Receiving notes"><figcaption>Receiving notes — everything that came in</figcaption></figure>
+      <p>Filters: search by note number or supplier name, by supplier, and by warehouse. Above them: the number and value of notes, <b>Export to Excel</b>, and <b>New receiving note</b>.</p>
+      <figure><img src="images/10-receive-new.jpg" alt="New receiving note"><figcaption>New receiving note — supplier, warehouse and items</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>New receiving note</b>.</li>
+        <li>Choose the <b>supplier</b>, the <b>warehouse</b> and the <b>date</b> (it defaults to today).</li>
+        <li>Under "note items" press <b>+ Add item</b>, choose the item, and type the quantity and the cost price. The current balance is shown beside the item.</li>
+        <li>Repeat for each item on the note. The total is worked out underneath.</li>
+        <li>Press <b>Save note</b> — the balance goes up in the chosen warehouse immediately.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>The cost price you type here is what stock value is worked out on afterwards.</b> It does not have to match the supplier invoice to the penny, but keep it close to reality.</div></div>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">9</span> Issuing note (out)</h2>
+      <p class="lead">The issuing note takes stock out: a sale to a branch, a handover to a sales rep, internal use, damage, or a sample for a customer.</p>
+      <figure><img src="images/09-issue-list.jpg" alt="Issuing notes"><figcaption>Issuing notes — everything that left the warehouse</figcaption></figure>
+      <p>Filters: the destination (branch, wholesale rep, internal use, damage, sample), the warehouse, and search by note number.</p>
+      <figure><img src="images/11-issue-new.jpg" alt="New issuing note"><figcaption>New issuing note — destination, warehouse and items</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>New issuing note</b>.</li>
+        <li>Choose the <b>destination</b> (branch, rep, or reason), the <b>warehouse</b> it leaves, and the date.</li>
+        <li>Under "note items" press <b>+ Add item</b>, choose the item and type the quantity. The available column shows the balance in that warehouse before you issue.</li>
+        <li>The total is worked out at cost, and the balance drops as soon as you save.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>Issuing is valued at cost, not at selling price.</b> This is an inventory program, not a sales program — real sales are recorded in the cashier or the accounting program.</div></div>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">10</span> Transfer between warehouses</h2>
+      <p class="lead">A transfer moves an item from one warehouse to another in one movement: it goes down at the source and up at the destination, and the total balance does not change.</p>
+      <figure><img src="images/12-transfer-list.jpg" alt="Transfers"><figcaption>Transfers between warehouses</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>New transfer</b>.</li>
+        <li>Choose <b>from</b> and <b>to</b> (they must be different) and the date.</li>
+        <li>Add the items and quantities — the available quantity in the source warehouse is shown beside each item.</li>
+        <li>Press <b>Execute transfer</b>.</li>
+      </ol>
+      <p>Each transfer gets a serial number (TR-015) and appears twice on the item card: out of the source, into the destination.</p>
+      <figure><img src="images/13-transfer-new.jpg" alt="New transfer"><figcaption>New transfer — from one warehouse to another</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">11</span> Stock count</h2>
+      <p class="lead">A count matches the book balance in the program against what is actually on the shelf. The program works out the difference and posts an adjustment.</p>
+      <figure><img src="images/14-stocktake-list.jpg" alt="Stock counts"><figcaption>Count sessions — each count and its differences</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>New count</b>.</li>
+        <li>Choose the warehouse and the count date — the program lists every item in that warehouse with its book balance.</li>
+        <li>Walk the shelf and type the <b>actual</b> quantity for each item. The difference (surplus or shortage) is worked out for you.</li>
+        <li>Press <b>Approve count</b> — balances are set to the actual figures and the session is saved with its date.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>Count at the end of every month,</b> or before a tax inspection. Old sessions are kept, so you can compare one month's shortage with another and see where the problem is.</div></div>
+      <figure><img src="images/15-stocktake-new.jpg" alt="New count"><figcaption>New count — book balance against actual</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">12</span> Low-stock alerts and the restock note</h2>
+      <p class="lead">This screen gathers every item that needs restocking, and works out the suggested quantity and what restocking would cost.</p>
+      <figure><img src="images/16-alerts.jpg" alt="Low-stock alerts"><figcaption>Low-stock alerts — out of stock and below minimum</figcaption></figure>
+      <ul class="dots">
+        <li><b>Out of stock:</b> zero balance in every warehouse.</li>
+        <li><b>Below minimum:</b> needs restocking soon.</li>
+        <li><b>Suggested restock value:</b> what it would cost to order everything that is short.</li>
+        <li><b>Table:</b> balance, minimum, suggested quantity (enough to cover twice the minimum), restock value, and the warehouse with the lowest balance.</li>
+      </ul>
+      <ol class="steps">
+        <li>Press <b>Restock note</b> — it opens a receiving note already filled with the suggested quantities.</li>
+        <li>Review and change the quantities if you want, then choose the supplier and the warehouse.</li>
+        <li>Save. The balance goes up and the alert clears by itself.</li>
+      </ol>
+      <p>The same screen has an export button that downloads the shortage list as a file you can send to the supplier or the manager.</p>
+      <figure><img src="images/17-replenish.jpg" alt="Restock note"><figcaption>Restock note — a receiving note with the suggested quantities</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">13</span> Suppliers</h2>
+      <p class="lead">Every supplier has a record: contact person, mobile, address, number of receiving notes, number of items, total supplied and last delivery.</p>
+      <figure><img src="images/18-suppliers.jpg" alt="Suppliers"><figcaption>Suppliers — how much each one supplies</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>New supplier</b>.</li>
+        <li>Type the name, the contact person, the mobile and the address.</li>
+        <li>Save — the supplier appears straight away in the supplier list inside receiving notes.</li>
+      </ol>
+      <p>From the same screen you can export the supplier list and see who your biggest supplier is in one tap.</p>
+      <figure><img src="images/19-supplier-new.jpg" alt="New supplier"><figcaption>The new supplier window</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">14</span> Users and permissions</h2>
+      <p class="lead">You can add a storekeeper per branch, an accountant and an auditor — each with a role, and send each one an invitation on WhatsApp.</p>
+      <figure><img src="images/20-users.jpg" alt="Users"><figcaption>Users — permissions and last sign-in</figcaption></figure>
+      <table class="ref">
+        <tr><th>Role</th><th>What it can do</th></tr>
+        <tr><td>System manager</td><td>Everything: items, warehouses, movements, users, settings</td></tr>
+        <tr><td>Storekeeper</td><td>Receive, issue, transfer and count in their warehouse</td></tr>
+        <tr><td>Inventory accountant</td><td>Follow balances and reports</td></tr>
+        <tr><td>Inventory auditor</td><td>See reports without editing</td></tr>
+      </table>
+      <p>Each user has an invitation link you send on WhatsApp, or one button that invites everyone at once. A user's status is active or suspended; a suspended user cannot get in.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>In the current version the user name and role organise the work on one device; there is no separate password per user.</b> If you need separate branches with locked permissions, talk to us.</div></div>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">15</span> Reports and export</h2>
+      <p class="lead">Reports gather receiving, issuing and stock value for any period you choose.</p>
+      <figure><img src="images/21-reports.jpg" alt="Reports"><figcaption>Reports — stock movement over the period</figcaption></figure>
+      <p>At the top: <b>this month</b>, <b>last 30 days</b>, <b>last 90 days</b>, <b>all time</b>, or pick your own from and to dates.</p>
+      <ul class="dots">
+        <li><b>Total received:</b> value, units and number of notes.</li>
+        <li><b>Total issued:</b> value, units and number of notes.</li>
+        <li><b>Net movement:</b> received minus issued, at cost.</li>
+        <li><b>Stock value now:</b> current value and units.</li>
+        <li><b>Monthly movement:</b> the last six months, received, issued and net.</li>
+        <li><b>Warehouses:</b> items, stock value, received and issued per warehouse for the period.</li>
+        <li><b>Stock value by category:</b> value and share for each category.</li>
+        <li><b>Top 8 moving items:</b> the ones you must always keep in stock.</li>
+      </ul>
+      <p><b>Export to Excel</b> downloads the report as a CSV file that opens in Excel, and you can print it or turn it into a PDF from there.</p>
+    </section>
+
+    <section class="sec" id="s16">
+      <h2><span class="n">16</span> Settings and the low-stock beep</h2>
+      <p class="lead">Settings holds two things: installing the program on the device, and the beep that sounds when an item reaches its minimum.</p>
+      <figure><img src="images/22-settings.jpg" alt="Settings"><figcaption>Settings — installation and the beep</figcaption></figure>
+      <ul class="dots">
+        <li><b>Volume:</b> set it with the slider (70% by default).</li>
+        <li><b>When it sounds:</b> first when you touch the screen (browsers block sound before the first interaction), then every time an item reaches its minimum or runs out.</li>
+        <li><b>Mute:</b> from the bell button in the top bar.</li>
+        <li><b>Test the beep:</b> a button that plays the sound so you know it works on your device.</li>
+      </ul>
+      <p>At the bottom of the same screen there is a table of every item with its balance, where you can change the minimum level directly without opening the item card.</p>
+      <figure><img src="images/23-settings-sound.jpg" alt="Beep settings"><figcaption>The low-stock beep settings</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s17">
+      <h2><span class="n">17</span> Activation and licence code</h2>
+      <p class="lead">The program runs a full 7-day trial with every feature. After the 7 days it locks until you enter the activation code you receive from Eng. Hany Bakr.</p>
+      <figure><img src="images/24-activate.jpg" alt="Activation"><figcaption>The activation screen — days remaining and device number</figcaption></figure>
+      <ol class="steps">
+        <li>Tap the <b>7-day trial</b> chip in the top bar (it also opens by itself when the trial ends).</li>
+        <li>Under it you will find the <b>device number</b>, a code like <b>9602-F193-363F</b>. Copy it.</li>
+        <li>Send it on WhatsApp to <b>+20 100 821 9417</b> or <b>+20 122 290 3071</b>, or press "Request an activation code on WhatsApp" and the message is written for you.</li>
+        <li>When the code arrives, type it in the activation field and press <b>Activate</b>.</li>
+      </ol>
+      <table class="ref">
+        <tr><th>Message</th><th>What it means</th></tr>
+        <tr><td>Invalid code</td><td>The code is mistyped or incomplete — check it character by character</td></tr>
+        <tr><td>Code is for another program</td><td>Each program has its own codes</td></tr>
+        <tr><td>Code expired</td><td>The licence has run out — contact us to renew</td></tr>
+        <tr><td>Internet needed</td><td>Activation needs a connection the first time only</td></tr>
+      </table>
+    </section>
+
+    <section class="sec" id="s18">
+      <h2><span class="n">18</span> Backup and keeping your data</h2>
+      <p class="lead">Because the data lives in the browser, the backup file is your protection. Download it regularly and keep it somewhere else.</p>
+      <ol class="steps">
+        <li>From the program, download the items and movements file.</li>
+        <li>Save it on Google Drive or send it to yourself on WhatsApp.</li>
+        <li>If you change device or clear the browser, restore from that file.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>Clearing the browser data wipes the program.</b> A weekly backup takes a minute and saves you months of records.</div></div>
+    </section>
+
+    <section class="sec" id="s19">
+      <h2><span class="n">19</span> Installing on a computer</h2>
+      <p class="lead">The program runs in the browser and can be installed so it opens in its own window with an icon on the desktop.</p>
+      <ol class="steps">
+        <li>Open the program link in Chrome or Edge.</li>
+        <li>Use the install icon in the address bar, or the browser menu and choose <b>Install</b>.</li>
+        <li>The program opens in its own window and the icon sits on the desktop.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s20">
+      <h2><span class="n">20</span> Installing on a phone</h2>
+      <p class="lead">On a phone the program installs to the home screen and opens like an app.</p>
+      <ul class="dots">
+        <li><b>Android (Chrome):</b> open the link, press the three dots, choose <b>Add to Home screen</b> or <b>Install app</b>.</li>
+        <li><b>iPhone (Safari):</b> open the link, press <b>Share</b>, choose <b>Add to Home Screen</b>.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s21">
+      <h2><span class="n">21</span> Working without internet</h2>
+      <p class="lead">The program and your data are on your device, so day-to-day work does not need a connection. The internet is needed only for activation and for downloading the program the first time.</p>
+      <p>If you work on two devices, remember the data does not sync between them by itself — each device has its own copy, so choose one device for recording and use the other for reading.</p>
+    </section>
+
+    <section class="sec" id="s22">
+      <h2><span class="n">22</span> FAQ</h2>
+      <div class="faq">
+        <div class="q">Is this a sales program?</div>
+        <div class="a">No. It tracks stock: items, warehouses, receiving, issuing, transfers and counts. Selling, invoices and profit belong to the cashier program.</div>
+        <div class="q">Why does the balance not match the shelf?</div>
+        <div class="a">Either a movement is missing or goods left without a note. Run a stock count: type the actual quantity and approve — the program adjusts the balances and keeps the session.</div>
+        <div class="q">Can I work with more than one warehouse?</div>
+        <div class="a">Yes, and each one has its own card, its own balance per item, and its own storekeeper role.</div>
+        <div class="q">How do I move stock from one branch to another?</div>
+        <div class="a">With a transfer: it takes the quantity out of the source and puts it into the destination in one movement, and the total does not change.</div>
+        <div class="q">The beep never sounds.</div>
+        <div class="a">Check that the item has a minimum above zero, that the sound is not muted from the bell, and that you have touched the screen once — browsers do not allow sound before the first interaction.</div>
+        <div class="q">Can I get the data into Excel?</div>
+        <div class="a">Yes, from the export buttons on items, notes, suppliers and reports. The files are CSV and open directly in Excel.</div>
+        <div class="q">Do the users have passwords?</div>
+        <div class="a">In the current version users and roles organise the work on one device; there is no separate password per user yet.</div>
+        <div class="q">What happens after the 7 days?</div>
+        <div class="a">The program locks until you enter the activation code. Your data stays exactly as it is.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s23">
+      <h2><span class="n">23</span> Support</h2>
+      <p class="lead">Any question about setup, activation or a feature you need, message us on WhatsApp.</p>
+      <p><b>WhatsApp and phone:</b> +20 100 821 9417 · +20 122 290 3071<br><b>Eng. Hany Bakr</b> — business apps and systems.</p>
+      <p class="lead">This guide covers Inventory System version 1.0. The screens and figures in the pictures come from the sample company "Madar Trading &amp; Distribution".</p>
+    </section>
+
+    <footer class="doc">Inventory System — <b>Eng. Hany Bakr</b> · +20 100 821 9417 · +20 122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

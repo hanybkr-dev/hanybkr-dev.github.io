@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/smarket/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام برنامج السوبر ماركت — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لبرنامج السوبر ماركت: الكاشير والباركود، المخزن والعروض، المشتريات من الموردين، التقارير وتقفيل اليوم، الفروع والتفعيل.">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">س</div>
+    <div>
+      <h1>دليل استخدام برنامج السوبر ماركت</h1>
+      <p class="sub">كاشير ومخزن وعروض ومشتريات — دليل التشغيل خطوة بخطوة</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="smarket-guide.pdf" download="دليل-السوبر-ماركت.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">الكاشير والبيع</a></li>
+      <li><a href="#s3">المخزن والعروض</a></li>
+      <li><a href="#s4">المشتريات من الموردين</a></li>
+      <li><a href="#s5">التقارير وتقفيل اليوم</a></li>
+      <li><a href="#s6">الفروع والإعدادات</a></li>
+      <li><a href="#s7">الترخيص والنسخ الاحتياطي</a></li>
+      <li><a href="#s8">على الموبايل</a></li>
+      <li><a href="#s9">أسئلة شائعة</a></li>
+      <li><a href="#s10">الدعم والتواصل</a></li>
+    </ol>
+    <a class="toc-cta" href="https://smarket-765.pages.dev/" target="_blank" rel="noopener">افتح البرنامج</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">برنامج السوبر ماركت بيمسك البيع والمخزن والمشتريات: كاشير بالباركود، مخزن بحدود تنبيه، عروض وخصومات، مشتريات من الموردين، وتقارير وتقفيل يوم — وكله بيتحفظ على السيرفر بعد التفعيل.</p>
+      <h3>الشاشات</h3>
+      <ul class="dots">
+        <li><b>الكاشير:</b> الأصناف والسلة وطرق الدفع وإتمام البيع.</li>
+        <li><b>المخزن:</b> الأصناف والأسعار والكميات وحدود التنبيه والعروض.</li>
+        <li><b>المشتريات:</b> فواتير الموردين.</li>
+        <li><b>التقارير:</b> المبيعات والربح والخصومات وتقفيل اليوم.</li>
+        <li><b>الإعدادات:</b> الفروع والترخيص وبيانات الفرع والنسخ الاحتياطي.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> الكاشير والبيع</h2>
+      <p class="lead">شاشة البيع هي اللي الكاشير بيقف عليها: كروت الأصناف، بحث، باركود، وسلة.</p>
+      <figure><img src="images/01-pos.jpg" alt="شاشة الكاشير"><figcaption>الكاشير — الأصناف والسلة وطرق الدفع</figcaption></figure>
+      <ol class="steps">
+        <li>دوّر على الصنف بالاسم، أو امسح الباركود بالكاميرا (زرار 📷) أو بالاسكانر.</li>
+        <li>دوس على الصنف — بيتحط في السلة بكمية ١، وعدّل الكمية من السلة.</li>
+        <li>لو فيه خصم، اكتبه في خانة <b>خصم</b>.</li>
+        <li>اختار طريقة الدفع: <b>كاش</b>، <b>فوري</b>، أو <b>محفظة</b>.</li>
+        <li>اكتب <b>المدفوع</b> لو العميل دفع أكتر، ودوس <b>تم البيع</b>.</li>
+      </ol>
+      <p>زرار <b>تفريغ</b> بيفضّي السلة لو العميل غيّر رأيه. وكل بيعة بتنقص من المخزن لوحدها.</p>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> المخزن والعروض</h2>
+      <p class="lead">المخزن فيه أصنافك بأسعار بيع وشراء وكميات وحدود تنبيه، وفيه قسم للعروض والخصومات.</p>
+      <figure><img src="images/02-store.jpg" alt="المخزن"><figcaption>المخزن — الأصناف والأسعار وحدود التنبيه</figcaption></figure>
+      <ul class="dots">
+        <li><b>+ صنف جديد:</b> الاسم، الباركود (اختياري)، سعر البيع والشراء، الكمية، حد التنبيه.</li>
+        <li><b>توريد:</b> زيادة كمية صنف موجود.</li>
+        <li><b>تعديل:</b> تغيير السعر أو الحد.</li>
+        <li><b>النواقص:</b> فلتر بيوريك الأصناف اللي وصلت لحد التنبيه.</li>
+        <li><b>تصدير Excel:</b> ملف بكل الأصناف.</li>
+      </ul>
+      <h3>العروض والخصومات</h3>
+      <p>تقدر تعمل خصم % على الفاتورة، أو مبلغ ثابت فوق حد معين، أو خصم على صنف معين — من زرار <b>+ عرض</b> في قسم العروض.</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> المشتريات من الموردين</h2>
+      <p class="lead">كل فاتورة مشتريات بتتسجل عشان تعرف تكلفة بضاعتك وربحك الحقيقي.</p>
+      <figure><img src="images/03-purchases.jpg" alt="المشتريات"><figcaption>المشتريات — فواتير الموردين</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>+ فاتورة مشتريات</b>.</li>
+        <li>اختار المورد واكتب الأصناف والكميات وأسعار الشراء.</li>
+        <li>احفظ — الكميات بتزيد في المخزن والتكلفة بتتحدث.</li>
+      </ol>
+      <p>فوق بتلاقي إجمالي مشتريات الشهر — مؤشر سريع على حركة الشراء.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> التقارير وتقفيل اليوم</h2>
+      <p class="lead">آخر اليوم بتقفل الدرج: مبيعات، ربح، خصومات، وطرق الدفع.</p>
+      <figure><img src="images/04-reports.jpg" alt="التقارير"><figcaption>التقارير — المبيعات والربح وتقفيل اليوم</figcaption></figure>
+      <table class="ref">
+        <tr><th>الرقم</th><th>معناه</th></tr>
+        <tr><td>المبيعات</td><td>إجمالي الفواتير</td></tr>
+        <tr><td>الربح</td><td>المبيعات ناقص تكلفة البضاعة</td></tr>
+        <tr><td>عدد الفواتير</td><td>عدد عمليات البيع ومتوسط الفاتورة</td></tr>
+        <tr><td>الخصومات</td><td>إجمالي الخصومات في الفترة</td></tr>
+        <tr><td>تقفيل اليوم</td><td>كاش وفودافون كاش وطرق الدفع التانية</td></tr>
+      </table>
+      <p>وفيه <b>الأكثر مبيعاً</b> و<b>نواقص المخزن</b>، وزرار <b>تصدير المبيعات Excel</b> و<b>طبع التقرير</b>.</p>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> الفروع والإعدادات</h2>
+      <p class="lead">لو عندك أكتر من فرع، كل فرع مخزنه وأصنافه وفواتيره وتقاريره لوحده.</p>
+      <figure><img src="images/05-settings.jpg" alt="الإعدادات"><figcaption>الإعدادات — الفروع والترخيص وبيانات الفرع</figcaption></figure>
+      <ul class="dots">
+        <li><b>+ فرع جديد:</b> اسم الفرع وتليفونه وعنوانه.</li>
+        <li><b>تقرير كل الفروع:</b> مبيعات كل الفروع في شاشة واحدة.</li>
+        <li><b>بيانات الفرع:</b> اسم المحل، التليفون، العنوان، العملة، الضريبة، وسطر الفاتورة.</li>
+        <li><b>الترخيص:</b> حالة النسخة والتفعيل بكود.</li>
+        <li><b>النسخ الاحتياطي:</b> تنزيل نسخة واسترجاعها.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> الترخيص والنسخ الاحتياطي</h2>
+      <p class="lead">النسخة 7 أيام تجربة، وبعد التفعيل بياناتك بتتحفظ على السيرفر وترجع على أي جهاز بنفس الكود.</p>
+      <ol class="steps">
+        <li>من الإعدادات، قسم الترخيص، دوس <b>عندي كود</b> واكتب الكود.</li>
+        <li>ولو محتاج كود: واتساب <b style="direction:ltr;display:inline-block">0100 821 9417</b>.</li>
+        <li>وللنسخة على جهازك: <b>تنزيل نسخة احتياطية</b>، وللرجوع <b>استرجاع نسخة</b>.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> على الموبايل</h2>
+      <p class="lead">البرنامج بيفتح على الموبايل — تقدر تبيع من موبايل أو تابلت.</p>
+      <figure class="phone"><img src="images/06-mobile.jpg" alt="السوبر ماركت على الموبايل"><figcaption>الكاشير على الموبايل</figcaption></figure>
+      <p>سطّبه على الشاشة الرئيسية من كروم أو سفاري (إضافة إلى الشاشة الرئيسية).</p>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> أسئلة شائعة</h2>
+      <div class="faq"><b>إزاي أبيع صنف بالوزن؟</b><p>سجّل الصنف بوحدة الكيلو وسعره للكيلو، واكتب الوزن في الكمية — الإجمالي بيتحسب بالكسر عادي.</p></div>
+      <div class="faq"><b>الصنف خلص وأنا ببيع؟</b><p>البرنامج بيسمح بالبيع والكمية بتوصل تحت الصفر — هتلاقيها في المخزن، والأفضل تعمل توريد.</p></div>
+      <div class="faq"><b>إزاي أعمل عرض «خصم ١٠٪ على الفاتورة»؟</b><p>من المخزن ← العروض ← <b>+ عرض</b>، اختار نوع الخصم (نسبة على الفاتورة أو مبلغ فوق حد معين).</p></div>
+      <div class="faq"><b>تقفيل اليوم بيطلع إيه؟</b><p>إجمالي كل طريقة دفع والصافي — تقدر تطبعه وتحفظه.</p></div>
+      <div class="faq"><b>الربح مش دقيق؟</b><p>الربح بيتحسب من سعر الشراء المسجل. حدّث أسعار الشراء من المشتريات أو من تعديل الصنف.</p></div>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> الدعم والتواصل</h2>
+      <p class="lead">أي استفسار أو مشكلة، كلّمنا على واتساب.</p>
+      <dl class="kv">
+        <dt>واتساب</dt><dd><b style="direction:ltr;display:inline-block">0100 821 9417</b></dd>
+        <dt>البرمجة</dt><dd>مهندس / هاني بكر — تطبيقات وأنظمة إدارية</dd>
+      </dl>
+      <p style="font-size:14.4px;color:var(--muted);margin-top:16px">هذا الدليل يشرح برنامج السوبر ماركت والمكتبة إصدار ١.٠. الشاشات والأرقام في الصور من النسخة التجريبية.</p>
+    </section>
+
+    <footer class="doc">برنامج السوبر ماركت — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

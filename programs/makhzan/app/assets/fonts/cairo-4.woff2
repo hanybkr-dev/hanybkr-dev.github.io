@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام إدارة متكامل | شركة النور للتجارة والتوزيع</title>
+<meta name="theme-color" content="#0d2740">
+<meta name="description" content="نظام ERP متكامل لإدارة المشتريات والمخزون والمبيعات والعملاء والخزائن والتقارير - ديمو تجريبي">
+<link rel="stylesheet" href="assets/fonts/cairo-local.css">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2740'/%3E%3Ctext x='32' y='44' font-size='32' font-family='Arial' fill='%23c79a3e' text-anchor='middle'%3E%D9%86%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+<div class="drawer-mask" id="drawerMask"></div>
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+<script src="assets/seed.js"></script>
+<script src="assets/license.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/asnan/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام برنامج عيادة الأسنان — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لبرنامج عيادة الأسنان: المواعيد وجدول الأسبوع، المرضى، الحسابات والمصاريف والإيصالات، التقارير، الخدمات والأسعار، التفعيل.">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">س</div>
+    <div>
+      <h1>دليل استخدام برنامج عيادة الأسنان</h1>
+      <p class="sub">مواعيد ومرضى وحسابات وخدمات — دليل التشغيل خطوة بخطوة</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="asnan-guide.pdf" download="دليل-عيادة-الأسنان.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">شاشة اليوم</a></li>
+      <li><a href="#s3">المواعيد — جدول الأسبوع</a></li>
+      <li><a href="#s4">المرضى</a></li>
+      <li><a href="#s5">الحسابات والمصاريف</a></li>
+      <li><a href="#s6">التقارير</a></li>
+      <li><a href="#s7">الخدمات والأسعار والإعدادات</a></li>
+      <li><a href="#s8">النسخ الاحتياطي والتفعيل</a></li>
+      <li><a href="#s9">على الموبايل</a></li>
+      <li><a href="#s10">أسئلة شائعة</a></li>
+      <li><a href="#s11">الدعم والتواصل</a></li>
+    </ol>
+    <a class="toc-cta" href="https://asnan-765.pages.dev/" target="_blank" rel="noopener">افتح البرنامج</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">برنامج عيادة الأسنان بيمسك يوم العيادة: مواعيد النهاردة، مرضى وملفاتهم، الحسابات والمصاريف، وتقرير بالإيراد — ومعاه قايمة الخدمات وأسعارها ومددها.</p>
+      <h3>الشاشات</h3>
+      <ul class="dots">
+        <li><b>اليوم:</b> مواعيد النهاردة وحالتها، ومواعيد بكرة، ومدفوع ومتبقي.</li>
+        <li><b>المواعيد:</b> جدول الأسبوع كامل بمواعيد كل يوم.</li>
+        <li><b>المرضى:</b> ملف كل مريض وآخر زيارة والمتبقي عليه.</li>
+        <li><b>الحسابات:</b> المدفوعات والمصاريف وإيصالات الدفع.</li>
+        <li><b>التقارير:</b> إيراد الشهر والصافي والمتبقي على المرضى.</li>
+        <li><b>إعدادات:</b> بيانات العيادة والخدمات والأسعار والنسخ الاحتياطي.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>ابدأ منين؟</b> بيانات العيادة (الاسم والطبيب والتليفون ومواعيد العمل) ← الخدمات وأسعارها ← بعدها سجّل المرضى والمواعيد.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> شاشة اليوم</h2>
+      <p class="lead">أول ما تفتح البرنامج بتشوف شغل النهاردة بالترتيب بالساعة.</p>
+      <figure><img src="images/01-day.jpg" alt="شاشة اليوم"><figcaption>اليوم — مواعيد النهاردة وحالتها</figcaption></figure>
+      <ul class="dots">
+        <li><b>فوق:</b> مواعيد النهاردة، مستنيين الدور، مدفوع النهاردة، والمتبقي على المرضى.</li>
+        <li><b>+ موعد جديد</b> و<b>+ مريض جديد</b> من نفس الشاشة.</li>
+        <li><b>كل موعد:</b> الساعة، اسم المريض، الخدمة، والتليفون، وحالته (منتظر / داخل / خلص).</li>
+        <li><b>أزرار الموعد:</b> تذكير (واتساب)، تعديل، خلص، وسهم يفتح تفاصيل المريض.</li>
+        <li><b>مواعيد بكرة:</b> تحت في الآخر عشان تحضر بكرة.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> المواعيد — جدول الأسبوع</h2>
+      <p class="lead">شاشة المواعيد بتوريك الأسبوع كله: كل يوم وعدد مواعيده، وتقدر تتنقل بين الأيام.</p>
+      <figure><img src="images/02-appointments.jpg" alt="المواعيد"><figcaption>المواعيد — جدول الأسبوع</figcaption></figure>
+      <ol class="steps">
+        <li>اختار اليوم من الشريط اللي فوق (الجمعة ١١ ← السبت ١٢ ← الأحد ١٣...).</li>
+        <li>دوس <b>+ موعد</b> واختار المريض والخدمة والوقت.</li>
+        <li>الخدمة بتحدد السعر ومدة الجلسة لوحدها من قايمة الخدمات.</li>
+        <li><b>طباعة جدول اليوم</b> بيطلع الجدول على ورقة — تعلقه على الاستقبال.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> المرضى</h2>
+      <p class="lead">كل مريض ليه ملف: التليفون، السن، آخر زيارة، والمتبقي عليه.</p>
+      <figure><img src="images/03-patients.jpg" alt="المرضى"><figcaption>المرضى — الملفات والمتبقي</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>+ مريض</b> واكتب الاسم والتليفون والسن.</li>
+        <li>المريض بيظهر في القايمة، وتقدر تحجزله موعد على طول.</li>
+        <li>المبلغ اللي جنب اسمه هو المتبقي عليه من جلسات سابقة.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> الحسابات والمصاريف</h2>
+      <p class="lead">كل جنيه دخل أو خرج في العيادة مسجل هنا: المدفوعات من المرضى، والمصاريف (مستلزمات، إيجار، كهربا).</p>
+      <figure><img src="images/04-accounts.jpg" alt="الحسابات"><figcaption>الحسابات — المدفوعات والمصاريف والصافي</figcaption></figure>
+      <h3>فوق في الشاشة</h3>
+      <table class="ref">
+        <tr><th>الرقم</th><th>معناه</th></tr>
+        <tr><td>إيراد الشهر (مدفوع)</td><td>اللي اتقبض فعلاً في الشهر</td></tr>
+        <tr><td>مصاريف الشهر</td><td>مصاريف العيادة المسجلة</td></tr>
+        <tr><td>صافي الشهر</td><td>المدفوع ناقص المصاريف</td></tr>
+        <tr><td>متبقي على المرضى</td><td>اللي لسه على المرضى</td></tr>
+      </table>
+      <h3>المدفوعات</h3>
+      <p>كل دفعة بتاريخها وطريقة الدفع (كاش، فودافون كاش) وجنبها زرار <b>إيصال</b> — تطبع إيصال للمريض. وتقدر تحدد الفترة من/إلى.</p>
+      <h3>المصاريف</h3>
+      <p>دوس <b>+ مصروف</b> واكتب البيان والمبلغ والنوع (مستلزمات، إيجار، مصاريف). لو غلطت، <b>×</b> بيشيله.</p>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> التقارير</h2>
+      <p class="lead">تقرير الشهر: مدفوع ومصاريف وصافي، ومواعيد اليوم، والمتبقي على المرضى.</p>
+      <figure><img src="images/05-reports.jpg" alt="التقارير"><figcaption>التقارير — الشهر والصافي والمتبقي</figcaption></figure>
+      <ul class="dots">
+        <li><b>الفترة:</b> الشهر الحالي، الشهر اللي فات، أو كل الفترة.</li>
+        <li><b>مواعيد اليوم:</b> بالحالة، وزرار طباعة.</li>
+        <li><b>إيراد الشهر:</b> مدفوع، مصاريف، صافي.</li>
+        <li><b>تصدير تقرير CSV:</b> ملف يفتح في Excel.</li>
+        <li><b>المتبقي على المرضى:</b> كل مريض والمبلغ اللي عليه.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> الخدمات والأسعار والإعدادات</h2>
+      <p class="lead">من الإعدادات بتظبط بيانات العيادة، وقايمة الخدمات اللي بتقدمها بأسعارها ومددها.</p>
+      <figure><img src="images/06-settings.jpg" alt="الإعدادات والخدمات"><figcaption>الإعدادات — بيانات العيادة والخدمات</figcaption></figure>
+      <h3>بيانات العيادة</h3>
+      <ul class="dots">
+        <li><b>اسم العيادة واسم الطبيب والتليفون والعنوان.</b></li>
+        <li><b>العملة</b> و<b>مدة الجلسة</b> الافتراضية بالدقايق.</li>
+        <li><b>العيادة بتفتح / بتقفل:</b> مواعيد العمل.</li>
+      </ul>
+      <h3>الخدمات والأسعار</h3>
+      <p>كل خدمة بسعرها ومدة الجلسة: كشف واستشارة، حشو أملجم، حشو تجميلي، خلع سن، تنظيف جير وتلميع، علاج عصب. دوس <b>+ خدمة</b> تضيف خدمة، و<b>تعديل</b> تغيّر السعر أو المدة، و<b>×</b> تشيلها.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> النسخ الاحتياطي والتفعيل</h2>
+      <p class="lead">بياناتك على الجهاز، والنسخة الاحتياطية بملف — والتفعيل بكود بيربطها بالسيرفر.</p>
+      <h3>النسخة الاحتياطية</h3>
+      <ol class="steps">
+        <li>من الإعدادات، قسم النسخة الاحتياطية، دوس <b>تنزيل نسخة</b>.</li>
+        <li>احفظ الملف على واتساب أو درايف بعيد عن الجهاز.</li>
+        <li>للرجوع: <b>استرجاع</b> واختار الملف.</li>
+      </ol>
+      <h3>التفعيل</h3>
+      <ol class="steps">
+        <li>من قسم الترخيص دوس <b>عندي كود</b>.</li>
+        <li>اكتب الكود اللي وصلك من م. هاني بكر.</li>
+        <li>ولو محتاج كود: واتساب <b style="direction:ltr;display:inline-block">0100 821 9417</b>.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> على الموبايل</h2>
+      <p class="lead">البرنامج بيفتح على الموبايل والتابلت — الاستقبال يقدر يحجز ويطبع من التابلت.</p>
+      <figure class="phone"><img src="images/07-mobile.jpg" alt="عيادة الأسنان على الموبايل"><figcaption>عيادة الأسنان على الموبايل</figcaption></figure>
+      <p>سطّبه: كروم ← النقط الثلاثة ← إضافة إلى الشاشة الرئيسية، أو سفاري ← مشاركة ← إضافة إلى الشاشة الرئيسية.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> أسئلة شائعة</h2>
+      <div class="faq"><b>مريض محتاج أكتر من جلسة؟</b><p>اعمل موعد لكل جلسة (زي «علاج عصب — جلسة تانية»)، والمتبقي عليه بيفضل ظاهر في ملفه.</p></div>
+      <div class="faq"><b>مريض دفع جزء؟</b><p>سجّل الدفعة بالمبلغ اللي دفعه — المتبقي بيتحسب لوحده ويظهر في «متبقي على المرضى».</p></div>
+      <div class="faq"><b>إزاي أغير سعر خدمة؟</b><p>من الإعدادات، قسم الخدمات والأسعار، دوس <b>تعديل</b> جنب الخدمة.</p></div>
+      <div class="faq"><b>الصافي طالع بالسالب؟</b><p>يعني مصاريف الشهر أكبر من المدفوع — طبيعي في شهر فيه إيجار ومستلزمات. راجع إن المصاريف مسجلة صح.</p></div>
+      <div class="faq"><b>البيانات بتضيع؟</b><p>قبل التفعيل البيانات على الجهاز. نزّل نسخة احتياطية كل فترة، وفعّل بدري عشان البيانات تتحفظ على السيرفر.</p></div>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> الدعم والتواصل</h2>
+      <p class="lead">أي استفسار أو مشكلة، كلّمنا على واتساب.</p>
+      <dl class="kv">
+        <dt>واتساب</dt><dd><b style="direction:ltr;display:inline-block">0100 821 9417</b></dd>
+        <dt>البرمجة</dt><dd>مهندس / هاني بكر — تطبيقات وأنظمة إدارية</dd>
+      </dl>
+      <p style="font-size:14.4px;color:var(--muted);margin-top:16px">هذا الدليل يشرح برنامج عيادة الأسنان إصدار ١.٠. الشاشات والأرقام في الصور من النسخة التجريبية للعيادة.</p>
+    </section>
+
+    <footer class="doc">برنامج عيادة الأسنان — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

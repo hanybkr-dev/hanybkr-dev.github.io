@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<style id="demoStyle">
+#demoBar{position:sticky;top:0;z-index:99999;width:100%;box-sizing:border-box;background:linear-gradient(90deg,#b45309,#f59e0b);color:#1a1205;
+ font-family:Cairo,Tahoma,Arial,sans-serif;font-weight:800;font-size:12.5px;padding:7px 8px;display:flex;gap:6px 10px;
+ align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 4px 14px rgba(0,0,0,.35);line-height:1.5;direction:rtl}
+#demoBar .tag{background:#1a1205;color:#fbbf24;padding:3px 8px;border-radius:8px;font-size:12px}
+#demoBar .ph{direction:ltr;font-weight:900}
+#demoBar .rst{background:#1a1205;color:#fde68a;border:0;border-radius:8px;padding:5px 9px;font:inherit;font-size:11.5px;cursor:pointer}
+#demoLock{position:fixed;inset:0;z-index:100000;background:#0b1220;color:#f8fafc;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;padding:26px;font-family:Cairo,Tahoma,Arial,sans-serif;gap:16px}
+#demoLock h2{font-size:22px;margin:0;font-weight:900}
+#demoLock p{margin:0;color:#cbd5e1;line-height:1.9;font-size:14px;max-width:320px}
+#demoLock .big{font-size:20px;font-weight:900;direction:ltr;color:#fbbf24}
+#demoLock a.btn{background:#22c55e;color:#04120a;text-decoration:none;font-weight:900;padding:12px 20px;border-radius:14px;font-size:15px}
+</style>
+<script id="demoHead">
+(function(){
+  var K='optics_demo_v1', SK='optics_demo_v1', F='optics_demo_first', S='optics_demo_seed', DAY=86400000, LIMIT=7*DAY;
+  try{
+    var first=parseInt(localStorage.getItem(F)||'0',10);
+    if(!first){ first=Date.now(); localStorage.setItem(F,String(first)); }
+    function hasLic(){
+      try{ var u=+localStorage.getItem(K+'_unlock')||0; if(u>Date.now()) return true; }catch(e){}
+      try{
+        for(var i=0;i<localStorage.length;i++){
+          var k=localStorage.key(i); if(!/_demo_v1$/.test(k)) continue;
+          var raw=localStorage.getItem(k); if(!raw) continue;
+          var o=JSON.parse(raw); if(!o) continue;
+          var L=o.lic||o.license;
+          if(!L) continue;
+          if(L.perp) return true;
+          if(L.token && !L.revoked) return true;
+          if(+L.exp>Date.now()) return true;
+          if(L.mode==='lic' && (!L.expires || +L.expires>Date.now())) return true;
+        }
+      }catch(e){}
+      return false;
+    }
+    if(Date.now()-first>LIMIT && !hasLic()){ void 0; }
+    if(!localStorage.getItem(S)){
+      var raw="{\"v\": 1, \"setup\": true, \"shop\": {\"name\": \"نظارات النور\", \"phone\": \"01001234567\", \"addr\": \"شارع الجامعة — العبور\", \"footer\": \"شكراً لزيارتكم\", \"currency\": \"ج.م\"}, \"customers\": [{\"id\": \"oc1\", \"name\": \"أحمد سمير\", \"phone\": \"01011223344\", \"addr\": \"مدينة نصر\", \"notes\": \"\", \"created\": 1795018922214}, {\"id\": \"oc2\", \"name\": \"منى عبد الله\", \"phone\": \"01122334455\", \"addr\": \"العبور\", \"notes\": \"\", \"created\": 1794932522214}, {\"id\": \"oc3\", \"name\": \"كريم فؤاد\", \"phone\": \"01233445566\", \"addr\": \"شبرا\", \"notes\": \"\", \"created\": 1794846122214}, {\"id\": \"oc4\", \"name\": \"سلمى حسن\", \"phone\": \"01044556677\", \"addr\": \"المعادي\", \"notes\": \"\", \"created\": 1794759722214}, {\"id\": \"oc5\", \"name\": \"طارق منير\", \"phone\": \"01155667788\", \"addr\": \"العبور\", \"notes\": \"\", \"created\": 1794673322214}, {\"id\": \"oc6\", \"name\": \"ياسمين علي\", \"phone\": \"01266778899\", \"addr\": \"الرحاب\", \"notes\": \"\", \"created\": 1794586922214}], \"rx\": [{\"id\": \"orx1\", \"custId\": \"oc1\", \"date\": 1796574122214, \"doctor\": \"د. هشام كمال\", \"pd\": \"63\", \"notes\": \"نظارة قراءة\", \"right\": {\"sph\": \"-1.25\", \"cyl\": \"-0.50\", \"axis\": \"90\", \"add\": \"\", \"va\": \"6/6\"}, \"left\": {\"sph\": \"-1.25\", \"cyl\": \"-0.50\", \"axis\": \"90\", \"add\": \"\", \"va\": \"6/6\"}}, {\"id\": \"orx2\", \"custId\": \"oc3\", \"date\": 1796314922214, \"doctor\": \"د. هشام كمال\", \"pd\": \"64\", \"notes\": \"\", \"right\": {\"sph\": \"+1.00\", \"cyl\": \"-0.75\", \"axis\": \"80\", \"add\": \"+1.50\", \"va\": \"6/9\"}, \"left\": {\"sph\": \"+1.00\", \"cyl\": \"-0.75\", \"axis\": \"80\", \"add\": \"+1.50\", \"va\": \"6/9\"}}, {\"id\": \"orx3\", \"custId\": \"oc5\", \"date\": 1796055722214, \"doctor\": \"د. سارة عادل\", \"pd\": \"62\", \"notes\": \"بعيدة\", \"right\": {\"sph\": \"-2.00\", \"cyl\": \"\", \"axis\": \"\", \"add\": \"\", \"va\": \"6/12\"}, \"left\": {\"sph\": \"-2.00\", \"cyl\": \"\", \"axis\": \"\", \"add\": \"\", \"va\": \"6/12\"}}], \"products\": [{\"id\": \"op1\", \"name\": \"إطار رجالي كلاسيك\", \"kind\": \"إطار\", \"brand\": \"RayBan\", \"price\": 850, \"cost\": 520, \"qty\": 6}, {\"id\": \"op2\", \"name\": \"إطار نسائي شفاف\", \"kind\": \"إطار\", \"brand\": \"Vogue\", \"price\": 700, \"cost\": 430, \"qty\": 4}, {\"id\": \"op3\", \"name\": \"عدسة شمس بلو لايت\", \"kind\": \"عدسة\", \"brand\": \"Essilor\", \"price\": 1200, \"cost\": 760, \"qty\": 8}, {\"id\": \"op4\", \"name\": \"نظارة شمس رجالي\", \"kind\": \"نظارة\", \"brand\": \"Police\", \"price\": 1500, \"cost\": 980, \"qty\": 3}, {\"id\": \"op5\", \"name\": \"عدسة بروجريسيف\", \"kind\": \"عدسة\", \"brand\": \"Zeiss\", \"price\": 2400, \"cost\": 1500, \"qty\": 5}, {\"id\": \"op6\", \"name\": \"إطار أطفال مرن\", \"kind\": \"إطار\", \"brand\": \"Julbo\", \"price\": 600, \"cost\": 350, \"qty\": 7}], \"orders\": [{\"id\": \"oo1\", \"no\": 1, \"date\": 1796746922214, \"custId\": \"oc1\", \"rxId\": \"\", \"items\": [{\"prodId\": \"op1\", \"kind\": \"إطار\", \"name\": \"إطار رجالي كلاسيك\", \"price\": 850, \"qty\": 1}, {\"prodId\": \"op3\", \"kind\": \"عدسة\", \"name\": \"عدسة شمس بلو لايت\", \"price\": 1200, \"qty\": 1}], \"discount\": 0, \"payments\": [{\"id\": \"opay1\", \"amount\": 1000, \"date\": 1796746922214, \"method\": \"كاش\", \"note\": \"دفعة مقدمة\"}], \"status\": \"جاهز\", \"notes\": \"العميل يستلم الخميس\", \"dueDate\": 1797006122214}, {\"id\": \"oo2\", \"no\": 2, \"date\": 1796660522214, \"custId\": \"oc3\", \"rxId\": \"\", \"items\": [{\"prodId\": \"op5\", \"kind\": \"عدسة\", \"name\": \"عدسة بروجريسيف\", \"price\": 2400, \"qty\": 2}], \"discount\": 100, \"payments\": [{\"id\": \"opay2\", \"amount\": 1500, \"date\": 1796660522214, \"method\": \"كاش\", \"note\": \"دفعة مقدمة\"}], \"status\": \"توريد\", \"notes\": \"\", \"dueDate\": 1797178922214}, {\"id\": \"oo3\", \"no\": 3, \"date\": 1796574122214, \"custId\": \"oc2\", \"rxId\": \"\", \"items\": [{\"prodId\": \"op2\", \"kind\": \"إطار\", \"name\": \"إطار نسائي شفاف\", \"price\": 700, \"qty\": 1}, {\"prodId\": \"op3\", \"kind\": \"عدسة\", \"name\": \"عدسة شمس بلو لايت\", \"price\": 1200, \"qty\": 1}], \"discount\": 0, \"payments\": [{\"id\": \"opay3\", \"amount\": 1900, \"date\": 1796574122214, \"method\": \"كاش\", \"note\": \"دفعة مقدمة\"}], \"status\": \"تم التسليم\", \"notes\": \"\", \"dueDate\": 1796746922214}, {\"id\": \"oo4\", \"no\": 4, \"date\": 1796487722214, \"custId\": \"oc5\", \"rxId\": \"\", \"items\": [{\"prodId\": \"op4\", \"kind\": \"نظارة\", \"name\": \"نظارة شمس رجالي\", \"price\": 1500, \"qty\": 1}], \"discount\": 0, \"payments\": [], \"status\": \"طلب\", \"notes\": \"\", \"dueDate\": 1797351722214}], \"counter\": 5, \"lic\": null, \"fp\": \"\", \"trialStart\": 1796833322214, \"syncSavedAt\": 0, \"lastBackup\": 0}", BASE=1796833322214, delta=Date.now()-BASE;
+      try{
+        var dd=JSON.parse(raw); if(typeof dd==='string') dd=JSON.parse(dd);
+        function walk(o){
+          if(Array.isArray(o)){ for(var i=0;i<o.length;i++) o[i]=walk(o[i]); return o; }
+          if(o && typeof o==='object'){ for(var k in o){ o[k]=walk(o[k]); } return o; }
+          if(typeof o==='number' && o>1.6e12) return o+delta;
+          if(typeof o==='string' && /^\d{4}-\d{2}-\d{2}$/.test(o)){
+            return new Date(Date.parse(o+'T12:00:00Z')+delta).toISOString().slice(0,10);
+          }
+          return o;
+        }
+        raw=JSON.stringify(walk(dd));
+      }catch(e){}
+      localStorage.setItem(SK, raw); localStorage.setItem(S,'1');
+    }
+  }catch(e){}
+})();
+</script>
+
+<head><style id="demoStyle">
+#demoBar{position:sticky;top:0;z-index:99999;width:100%;box-sizing:border-box;background:linear-gradient(90deg,#b45309,#f59e0b);color:#1a1205;
+ font-family:Cairo,Tahoma,Arial,sans-serif;font-weight:800;font-size:12.8px;padding:5px 7px;display:flex;gap:5px;
+ align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;box-shadow:0 4px 14px rgba(0,0,0,.35);line-height:1.5;direction:rtl}
+#demoBar .tag{background:#1a1205;color:#fbbf24;padding:2px 7px;border-radius:8px;font-size:12.4px;white-space:nowrap}
+#demoBar .rst{font-size:11.6px;padding:4px 7px}
+@media(max-width:460px){#demoBar .buy{display:none}}
+#demoBar .ph{direction:ltr;font-weight:900}
+#demoBar .rst{background:#1a1205;color:#fde68a;border:0;border-radius:8px;padding:4px 8px;font:inherit;font-size:11.8px;cursor:pointer;white-space:nowrap}
+#demoLock{position:fixed;inset:0;z-index:100000;background:#0b1220;color:#f8fafc;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;padding:26px;font-family:Cairo,Tahoma,Arial,sans-serif;gap:16px}
+#demoLock h2{font-size:25.3px;margin:0;font-weight:900}
+#demoLock p{margin:0;color:#cbd5e1;line-height:1.9;font-size:16.1px;max-width:320px}
+#demoLock .big{font-size:23px;font-weight:900;direction:ltr;color:#fbbf24}
+#demoLock a.btn{background:#22c55e;color:#04120a;text-decoration:none;font-weight:900;padding:12px 20px;border-radius:14px;font-size:17.2px}
+</style>
+<script id="demoHead">
+(function(){
+  var F='trial_first', DAY=86400000, LIMIT=7*DAY;
+  try{
+    var first=parseInt(localStorage.getItem(F)||'0',10);
+    if(!first){ first=Date.now(); localStorage.setItem(F,String(first)); }
+    var left=Math.ceil((first+LIMIT-Date.now())/DAY);
+    document.documentElement.setAttribute('data-demo-days-left', String(left>0?left:0));
+    if(Date.now()-first>LIMIT){ void 0; }
+  }catch(e){}
+})();
+</script>
+
+<!--RESILIENCE-->
+<script id="resil">
+
+/* resilience — optics */
+(function(){
+  var API_T = 4000;
+  try{
+    var of = window.fetch;
+    if (of) {
+      window.fetch = function(input, init){
+        var u = '';
+        try { u = (typeof input === 'string') ? input : ((input && input.url) || ''); } catch(e){}
+        var isApi = /\/api(\/|$|\?)/.test(u);
+        if (!isApi || !window.AbortController) return of.apply(window, arguments);
+        init = init || {};
+        var ctl = new AbortController();
+        var prev = init.signal;
+        if (prev && prev.addEventListener) { try { prev.addEventListener('abort', function(){ ctl.abort(); }); } catch(e){} }
+        var timer = setTimeout(function(){ try { ctl.abort(); } catch(e){} }, API_T);
+        var opts = {}; for (var k in init) opts[k] = init[k];
+        opts.signal = ctl.signal;
+        return of.call(window, input, opts).then(function(r){ clearTimeout(timer); return r; }, function(err){
+          clearTimeout(timer);
+          if (err && (err.name === 'AbortError' || /abort/i.test(err.message || ''))) {
+            var e2 = new Error('انتهت مهلة الاتصال بالسيرفر (4 ثواني) — البرنامج شغال، هيحاول تاني');
+            e2.name = 'TimeoutError';
+            throw e2;
+          }
+          throw err;
+        });
+      };
+    }
+  }catch(e){}
+
+  function show(msg){
+    try{
+      var ex = document.getElementById('errBar');
+      if (ex) { var em = ex.querySelector('.eb-msg'); if (em) em.textContent = msg; return; }
+      var d = document.createElement('div'); d.id = 'errBar';
+      d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:10001;background:#b91c1c;color:#fff;border-radius:12px;padding:9px 11px;box-shadow:0 8px 22px rgba(0,0,0,.3);font:13px/1.5 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;display:flex;flex-direction:column;gap:7px';
+      var m = document.createElement('div'); m.className = 'eb-msg'; m.dir = 'auto';
+      m.style.cssText = 'word-break:break-word;max-height:5.5em;overflow:auto';
+      m.textContent = msg;
+      var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:7px;flex-wrap:wrap';
+      function btn(t, fn, bg, fg){
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+        b.style.cssText = 'border:0;border-radius:9px;padding:7px 11px;font-weight:700;font-size:12.5px;background:' + bg + ';color:' + fg;
+        b.onclick = fn; return b;
+      }
+      row.appendChild(btn('انسخ الخطأ', function(){
+        var txt = '[' + location.href + '] ' + (document.getElementById('errBar').querySelector('.eb-msg').textContent || '');
+        var done = function(){ try { row.firstChild.textContent = 'اتنسخ'; } catch(e){} };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); return; }
+        } catch(e){}
+        try {
+          var ta = document.createElement('textarea'); ta.value = txt;
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+        } catch(e){}
+      }, '#fff', '#b91c1c'));
+      row.appendChild(btn('إعادة تحميل', function(){ location.reload(); }, '#7f1d1d', '#fff'));
+      row.appendChild(btn('\u00d7', function(){ try { d.remove(); } catch(e){} }, 'transparent', '#fecaca'));
+      d.appendChild(m); d.appendChild(row);
+      (document.body || document.documentElement).appendChild(d);
+    }catch(e){}
+  }
+  window.__showErr = show;
+
+  window.addEventListener('error', function(ev){
+    var t = ev && ev.target;
+    if (t && t !== window && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) {
+      show('مشكلة في تحميل ملف: ' + (t.src || t.href || '')); return;
+    }
+    var msg = (ev && (ev.message || (ev.error && ev.error.message))) || 'خطأ غير معروف';
+    var at = (ev && ev.filename) ? (' — ' + String(ev.filename).split('/').pop() + ':' + (ev.lineno || 0)) : '';
+    show('خطأ في الصفحة: ' + msg + at);
+  }, true);
+
+  window.addEventListener('unhandledrejection', function(ev){
+    var r = ev && ev.reason;
+    var msg = (r && (r.message || String(r))) || 'وعد مرفوض';
+    show('خطأ في التشغيل: ' + msg);
+  });
+
+  setTimeout(function(){
+    try{
+      var a = document.getElementById('app');
+      var txt = ((document.body && document.body.innerText) || '').trim();
+      if (txt.length < 30 && (!a || !a.innerHTML.trim())) {
+        show('الصفحة مش بترسم — اضغط «إعادة تحميل»، ولو كررت اقفل البرنامج وافتحه من جديد.');
+      }
+    }catch(e){}
+  }, 3000);
+})();
+
+</script>
+<!--/RESILIENCE-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محل النظارات — إعداد م. هاني بكر</title>
+<meta name="theme-color" content="#0d6b5f">
+<meta name="description" content="برنامج إدارة محل نظارات: قياسات النظر ووصفة الطبيب، إطارات وعدسات، طلبات وتسليم، مدفوعات وتقارير — إعداد م. هاني بكر">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/photo.png?v=2612140559">
+<link rel="apple-touch-icon" href="assets/photo.png?v=2612140559">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex,follow">
+<script src="/assets/cloud-config.js?v=1"></script>
+<script src="/assets/cloud-gate.js?v=1"></script>
+<script>window.addEventListener("load",function(){try{if(window.CLOUDGATE&&window.CLOUD_CONFIG&&CLOUD_CONFIG.enabled)CLOUDGATE.init("optics")}catch(e){}});</script>
+<script src="/assets/pwa-install.js?v=6" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0369a1">
+<link rel="apple-touch-icon" href="icons/pwa-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="محل النظارات">
+<script src="/assets/apps-api-client.js?v=3"></script>
+<script src="/assets/apps-bridge.js?v=11"></script>
+<script>window.addEventListener("load",function(){try{APPSBRIDGE.init({program:"optics",keys:["optics_demo_v1"],base:"https://apps-api.fullstack908070.workers.dev"})}catch(e){}});</script>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" class="modal"></div>
+<div id="toast" class="toast"></div>
+<div id="receiptWrap"></div>
+<script src="app.js?v=2612151804"></script>
+<!--OFFLINE-SHELL-->
+<script>
+/* offline shell + install */
+(function(){
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(reg){
+      try{reg.update()}catch(e){}
+      var reloaded=false;
+      navigator.serviceWorker.addEventListener('controllerchange',function(){if(!reloaded){reloaded=true;location.reload()}});
+      navigator.serviceWorker.addEventListener('message',function(ev){if(ev&&ev.data==='shell-updated'){try{newChip(null)}catch(e){}}});
+      function watch(w){ if(!w)return; w.addEventListener('statechange',function(){
+        if(w.state==='installed' && navigator.serviceWorker.controller){ newChip(w); }
+      }); }
+      if(reg.waiting && navigator.serviceWorker.controller) newChip(reg.waiting);
+      reg.addEventListener('updatefound',function(){watch(reg.installing)});
+    }).catch(function(){})})}
+  function newChip(w){
+    if(document.getElementById('updBar'))return;
+    var d=document.createElement('div');d.id='updBar';
+    d.style.cssText='position:fixed;left:10px;right:10px;top:10px;z-index:10000;background:#0f3d34;color:#fff;border-radius:12px;padding:9px 12px;box-shadow:0 6px 18px rgba(0,0,0,.28);font-family:inherit;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between';
+    var s=document.createElement('span');s.textContent='نسخة جديدة من البرنامج — اضغط للتحديث';
+    var b=document.createElement('button');b.textContent='حدّث دلوقتي';b.style.cssText='background:#fff;color:#0f3d34;border:0;border-radius:9px;padding:7px 11px;font-weight:700;font-size:12.5px';
+    b.onclick=function(){try{if(w)w.postMessage('skipWaiting')}catch(e){};d.remove();setTimeout(function(){location.reload()},600)};
+    d.appendChild(s);d.appendChild(b);document.body.appendChild(d);
+  }
+  var KEYB='installHide_'+location.host;
+  var deferred=null;
+  function chip(msg,btn,cb){
+    if(document.getElementById('instBar'))return;
+    try{if(localStorage.getItem(KEYB)==='1')return}catch(e){}
+    var d=document.createElement('div');d.id='instBar';
+    d.style.cssText='position:fixed;left:10px;bottom:86px;z-index:9999;max-width:78%;background:#0f3d34;color:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.26);font-family:inherit;font-size:12.5px;display:flex;gap:8px;align-items:center';
+    var s=document.createElement('span');s.textContent=msg;s.style.cssText='line-height:1.45';
+    var b=document.createElement('button');b.textContent=btn;b.style.cssText='background:#fff;color:#0f3d34;border:0;border-radius:8px;padding:6px 9px;font-weight:700;font-size:12px;white-space:nowrap';
+    var x=document.createElement('button');x.textContent='\u00d7';x.setAttribute('aria-label','\u0625\u063a\u0644\u0627\u0642');x.style.cssText='background:transparent;color:#cfe9e0;border:0;font-size:16px;padding:0 2px';
+    function close(){try{d.remove()}catch(e){}};
+    b.onclick=function(){try{cb&&cb()}catch(e){};close();};
+    x.onclick=function(){close();try{localStorage.setItem(KEYB,'1')}catch(e){}};
+    d.appendChild(s);d.appendChild(b);d.appendChild(x);document.body.appendChild(d);
+    setTimeout(function(){try{d.remove()}catch(e){}}, 14000);
+  }
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show();});
+  function show(){
+    if(deferred){chip('\u062b\u0628\u0651\u062a \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629','\u062b\u0628\u0651\u062a',function(){deferred.prompt();deferred=null;});}
+    else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){chip('\u062a\u062b\u0628\u064a\u062a: \u0645\u0646 \u0633\u0641\u0627\u0631\u064a \u062f\u0648\u0633 \u0645\u0634\u0627\u0631\u0643\u0629 \u062b\u0645 \u00ab\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629\u00bb','\u062a\u0645\u0627\u0645',null);}
+  }
+  window.addEventListener('load',function(){setTimeout(show,3000)});
+})();
+</script>
+<!--/OFFLINE-SHELL-->
+<script id="demoTail">
+(function(){
+  var K='optics_demo_v1', SK='optics_demo_v1', S='optics_demo_seed';
+  function reset(){
+    try{ localStorage.removeItem(K); localStorage.removeItem(SK); localStorage.removeItem(S); localStorage.removeItem(K+'_mirror'); localStorage.removeItem(SK+'_mirror'); }catch(e){}
+    location.reload();
+  }
+  if(document.documentElement.getAttribute('data-demo-locked')){
+    var w=document.createElement('div'); w.id='demoLock';
+    w.innerHTML='<h2>التجربة المجانية خلصت</h2>'+
+      '<p>فترة التجربة (7 أيام) بتاعت <b>برنامج محل النظارات</b> خلصت. لو حابب تكمّل وتشتري الترخيص كلّم م. هاني بكر.</p>'+
+      '<div class="big">01008219417</div>'+
+      '<a class="btn" href="https://wa.me/201008219417" target="_blank" rel="noopener">كلّم على واتساب</a>'+
+      '<div style="display:flex;gap:8px;width:100%;max-width:340px;margin-top:4px">'+
+        '<input id="demoCode" placeholder="اكتب الكود هنا" style="flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#f8fafc;text-align:center;direction:ltr;font-family:ui-monospace,monospace;font-size:15px">'+
+        '<button id="demoUnlock" class="btn" type="button" style="background:#fbbf24;color:#111">افتح</button>'+
+      '</div>'+
+      '<p id="demoCodeMsg" style="font-size:12.5px;color:#94a3b8;min-height:18px;margin:0"></p>'+
+      '<p style="font-size:12px;color:#94a3b8">الترخيص سنة كاملة — كلمنا على واتساب وفعّلهالك في دقايق. لو معاك كود، اضغط «عندي كود تفعيل» وادخله من شاشة التفعيل.</p>';
+    (document.body||document.documentElement).appendChild(w);
+    document.body.style.overflow='hidden';
+    var PKEY='optics', VURL='https://codes.abni-bi-edak.pages.dev/api/verify';
+    function writeLic(code, exp){
+      try{
+        for(var i=0;i<localStorage.length;i++){
+          var k=localStorage.key(i); if(!/_demo_v[12]$/.test(k)) continue;
+          var raw=localStorage.getItem(k); if(!raw) continue;
+          var o=JSON.parse(raw); if(!o) continue;
+          o.lic={token:code, exp:exp, perp:false};
+          o.license={mode:'lic', expires:exp, code:code, activatedAt:Date.now(), fp:(o.license&&o.license.fp)||''};
+          localStorage.setItem(k, JSON.stringify(o));
+        }
+      }catch(e){}
+    }
+    var ub=w.querySelector('#demoUnlock');
+    if(ub)ub.addEventListener('click',function(){
+      var el=w.querySelector('#demoCode'), msg=w.querySelector('#demoCodeMsg');
+      var code=(el&&el.value||'').trim();
+      if(!code){ if(msg)msg.textContent='اكتب الكود الأول'; return; }
+      if(msg)msg.textContent='بجرّب الكود…';
+      fetch(VURL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:code})})
+        .then(function(r){return r.json()})
+        .then(function(j){
+          if(j&&j.ok&&j.program===PKEY){
+            try{ localStorage.setItem(K+'_unlock', String(j.exp||0)); }catch(e){}
+            writeLic(code, j.exp||0);
+            if(msg)msg.textContent='الكود صح — بفتح البرنامج…';
+            setTimeout(function(){location.reload()},700);
+          }else if(j&&j.ok){
+            if(msg)msg.textContent='الكود ده لبرنامج تاني: '+(j.name||'');
+          }else if(j&&j.error==='expired'){
+            if(msg)msg.textContent='الكود ده انتهت مدته — كلّم هاني';
+          }else{
+            if(msg)msg.textContent='الكود مش صح — راجعه أو كلّم هاني';
+          }
+        })
+        .catch(function(){ if(msg)msg.textContent='مفيش نت — جرب تاني'; });
+    });
+    var cb=null;
+    if(cb)cb.addEventListener('click',function(){
+      w.style.display='none'; document.body.style.overflow='';
+      try{ if(typeof window.openActivate==='function'){window.openActivate();return;} }catch(e){}
+      try{ if(typeof window.openSettings==='function'){window.openSettings();return;} }catch(e){}
+      try{ if(typeof window.go==='function'){window.go('settings');return;} }catch(e){}
+      window.scrollTo(0,0);
+    });
+    return;
+  }
+  try{
+    var u2=+localStorage.getItem(K+'_unlock')||0;
+    if(u2>Date.now()){
+      if(typeof window.LIC_SIG_OK!=='undefined') window.LIC_SIG_OK=true;
+      try{ if(typeof LIC_SIG_OK!=='undefined') LIC_SIG_OK=true; }catch(e){}
+      try{
+        if(typeof DB!=='undefined' && DB && ('license' in DB)){
+          DB.license=DB.license||{};
+          DB.license.mode=(typeof licState==='function')?'year':'lic'; DB.license.expires=u2; DB.license.activatedAt=DB.license.activatedAt||Date.now();
+          DB.license.code=DB.license.code||'demo-unlock';
+          if(typeof save==='function') setTimeout(function(){try{save()}catch(e){}},60);
+        }
+      }catch(e){}
+      try{
+        if(typeof ROOT!=='undefined' && ROOT){
+          ROOT.lic={token:(ROOT.lic&&ROOT.lic.token)||'demo-unlock', exp:u2, perp:false};
+          ROOT.license={mode:'lic', expires:u2, code:'demo-unlock', activatedAt:Date.now(), fp:(ROOT.license&&ROOT.license.fp)||''};
+          if(typeof save==='function') setTimeout(function(){try{save()}catch(e){}},60);
+        }
+      }catch(e){}
+      try{ if(typeof render==='function') setTimeout(function(){try{render()}catch(e){}},400); }catch(e){}
+    }
+  }catch(e){}
+  var b=document.createElement('div'); b.id='demoBar';b.style.display='none';
+  function mount(){ if(!document.getElementById('demoBar') && document.body) document.body.insertBefore(b, document.body.firstChild); }
+  b.innerHTML='<span class="tag">نسخة تجربة - أسبوع مجانا</span>'+
+    '<span class="buy">للشراء: <span class="ph">01008219417</span></span>'+
+    '<button class="rst" type="button">إعادة ضبط التجربة</button>';
+  b.querySelector('.rst').addEventListener('click', reset);
+  mount(); setInterval(mount, 800);
+})();
+</script>
+<script id="demoTail">
+(function(){
+  function reset(){ try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('optics')===0 || k.indexOf('optics::')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); }
+  if(document.documentElement.getAttribute('data-demo-locked')){
+    var w=document.createElement('div'); w.id='demoLock';
+    w.innerHTML='<h2>التجربة المجانية خلصت</h2>'+
+      '<p>فترة التجربة (7 أيام) بتاعت <b>محل النظارات</b> انتهت. لو حابب تكمّل وتشتري الترخيص كلّم م. هاني بكر.</p>'+
+      '<div class="big">01008219417</div>'+
+      '<a class="btn" href="https://wa.me/201008219417?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D9%85%D8%AD%D9%84%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener">كلّم على واتساب</a>'+
+      '<p style="font-size:13.8px;color:#94a3b8">الترخيص مدى الحياة — كلمنا على واتساب وفعّلهالك في دقايق.</p>';
+    document.documentElement.appendChild(w);
+    if(document.body) document.body.style.overflow='hidden';
+    return;
+  }
+  var d=document.documentElement.getAttribute('data-demo-days-left')||'7';
+  var b=document.createElement('div'); b.id='demoBar';b.style.display='none';
+  b.innerHTML='<span class="tag">نسخة تجربة — فاضل '+d+' يوم</span>'+
+    '<span class="buy">للشراء: <span class="ph">01008219417</span></span>'+
+    '<button class="rst" type="button">إعادة ضبط التجربة</button>';
+  b.querySelector('.rst').addEventListener('click', reset);
+  function mount(){ if(!document.getElementById('demoBar') && document.body) document.body.insertBefore(b, document.body.firstChild); }
+  mount(); setInterval(mount, 900);
+})();
+</script>
+<script src="/assets/licence/codes-optics.js?v=2"></script>
+<script>window.LIC={program:'optics', name:"محل النظارات"};</script>
+<script src="/assets/licence/licence.js?v=9"></script>
+<script src="/assets/sw-refresh.js?v=1"></script>
+<script id="demoQuiet">
+/* demo mode: no backup prompts, no restore offers, no download toasts, no trial reset */
+(function(){
+  var demo = window.SITE_SAMPLE;
+  if(!demo){
+    try{ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i); if(k.indexOf('demo2')>=0){var d=JSON.parse(localStorage.getItem(k)||'null'); if(d){demo=true;break}}} }catch(e){}
+  }
+  if(!demo) return;
+  var names=['backup','doBackup','doAutoBackup','dailyBackup','maybeAutoBackup','showBackupTip','backupBar','backupNotice','backupDownload','backupJSON','backupFile','backupName','openRestore','importBackup','restoreMirror','autoExport','openBackup','downloadBackup','backupNow','backupTips','openBackupSheet','showBackupSheet','resetTrial','trialReset','resetDemo','resetAll','factoryReset','resetData'];
+  names.forEach(function(n){ try{ if(typeof window[n]==='function'){ window[n]=function(){ return ''; }; } }catch(e){} });
+  var st=document.createElement('style');
+  st.textContent='.backbar,#backupBar,[id*="backup" i],[id*="restore" i],.bkbar,.backupbar,[class*="backbar" i]{display:none!important}';
+  (document.head||document.documentElement).appendChild(st);
+  var RX=/نسخة احتياطية|استرجاع|استعادة|احتياطي|بياناتك على الجهاز/;
+  var RXR=/إعادة ضبط التجربة|اعادة ضبط التجربة|إعادة ضبط|اعادة ضبط|تصفير التجربة|ابدأ من جديد/;
+  function kill(){
+    try{
+      var els=document.querySelectorAll('.modal.open,.sheet.open,[class*="open"]');
+      for(var i=0;i<els.length;i++){
+        var el=els[i];
+        if(RX.test((el.textContent||'').slice(0,300))){ el.classList.remove('open'); el.style.display='none'; }
+      }
+      var cand=document.querySelectorAll('button,a,[role="button"]');
+      for(var j=0;j<cand.length;j++){
+        var c=cand[j];
+        var t=(c.textContent||'').trim();
+        if(t.length&&t.length<40&&RXR.test(t)){ c.style.display='none'; c.setAttribute('aria-hidden','true'); }
+      }
+    }catch(e){}
+  }
+  [0,150,400,700,1200,2000,3000,4500].forEach(function(ms){ setTimeout(kill,ms); });
+  document.addEventListener('DOMContentLoaded',kill);
+  window.addEventListener('load',kill);
+  try{
+    new MutationObserver(function(){ kill(); }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

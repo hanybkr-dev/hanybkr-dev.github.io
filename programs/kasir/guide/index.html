@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/kasir/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام كاشير ومخزن — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لبرنامج كاشير ومخزن: البيع، السلة وطرق الدفع، طباعة الفاتورة، الأصناف والتوريد، التقارير والمصروفات، الفروع، التفعيل والنسخ الاحتياطي.">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">ك</div>
+    <div>
+      <h1>دليل استخدام كاشير ومخزن</h1>
+      <p class="sub">بيع وأصناف وتقارير في برنامج واحد — دليل التشغيل خطوة بخطوة من أول بيعة لحد التفعيل</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="kasir-guide.pdf" download="دليل-كاشير-ومخزن.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">أول فتح — شاشة البيع</a></li>
+      <li><a href="#s3">التنقل بين الشاشات</a></li>
+      <li><a href="#s4">إتمام عملية بيع</a></li>
+      <li><a href="#s5">الفاتورة والطباعة</a></li>
+      <li><a href="#s6">المخزن — الأصناف</a></li>
+      <li><a href="#s7">صنف جديد وتعديل صنف</a></li>
+      <li><a href="#s8">التوريد — زيادة كمية صنف</a></li>
+      <li><a href="#s9">التقارير</a></li>
+      <li><a href="#s10">المصروفات</a></li>
+      <li><a href="#s11">الفواتير وإلغاء فاتورة</a></li>
+      <li><a href="#s12">الفروع</a></li>
+      <li><a href="#s13">الإعدادات وبيانات الفرع</a></li>
+      <li><a href="#s14">الترخيص والتفعيل</a></li>
+      <li><a href="#s15">النسخ الاحتياطي والاسترجاع</a></li>
+      <li><a href="#s16">الشغل على أكتر من جهاز</a></li>
+      <li><a href="#s17">تسطيب البرنامج على الموبايل والكمبيوتر</a></li>
+      <li><a href="#s18">أسئلة شائعة</a></li>
+      <li><a href="#s19">الدعم والتواصل</a></li>
+    </ol>
+    <a class="toc-cta" href="https://kasir-765.pages.dev/" target="_blank" rel="noopener">افتح البرنامج</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">كاشير ومخزن برنامج واحد بيفتح من المتصفح على الموبايل أو الكمبيوتر. تبيع منه، وكل بيعة بتنقص من المخزن لوحدها، وتشوف مبيعاتك وربحك في التقارير — من غير ما تمسك ورقة وقلم.</p>
+      <h3>التابات الأربعة</h3>
+      <ul class="dots">
+        <li><b>الكاشير:</b> شاشة البيع — أصنافك في كروت، سلة، خصم، طرق دفع، وإتمام البيع.</li>
+        <li><b>المخزن:</b> الأصناف بأسعارها وكمياتها وحد التنبيه، توريد وتعديل وتصدير.</li>
+        <li><b>التقارير:</b> المبيعات والربح والمصروفات والفواتير، وتصدير Excel.</li>
+        <li><b>الإعدادات:</b> بيانات المحل، الفروع، الترخيص، والنسخ الاحتياطي.</li>
+      </ul>
+      <h3>قبل ما تبدأ — ٣ حاجات مهمة</h3>
+      <ol class="steps">
+        <li>النسخة اللي جاية <b>نسخة تجربة 7 أيام</b> بكل المميزات، وفيها بيانات محل تجريبي «سوبر ماركت النور». تقدر ترجعها في أي وقت من <b>إعادة ضبط التجربة</b> اللي فوق.</li>
+        <li>بعد التفعيل بكود، بياناتك بتتحفظ <b>على السيرفر</b> مربوطين بكود التفعيل، وترجع على أي جهاز بنفس الكود. قبل التفعيل، البيانات على الجهاز بس.</li>
+        <li>البرنامج ليه <b>فروع</b>: كل فرع مخزنه وأصنافه وفواتيره وتقاريره لوحده، وفيه تقرير بيجمع كل الفروع.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> أول حاجة اعملها بعد الشراء: عدّل بيانات الفرع (اسم المحل والتليفون والعنوان والضريبة) من الإعدادات — لأن الاسم والعنوان هو اللي بيطلعوا على الفاتورة المطبوعة.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> أول فتح — شاشة البيع</h2>
+      <p class="lead">أول ما تفتح البرنامج بتدخل على شاشة الكاشير على طول: أصنافك قدامك، والسلة على جنب.</p>
+      <figure><img src="images/01-sale.jpg" alt="شاشة البيع"><figcaption>شاشة الكاشير — الأصناف والسلة</figcaption></figure>
+      <h3>اللي في الشاشة</h3>
+      <table class="ref">
+        <tr><th>الجزء</th><th>وظيفته</th></tr>
+        <tr><td>الشريط العلوي</td><td>اسم المحل، مبيعات النهاردة، واختيار الفرع، وأيقونة السلة</td></tr>
+        <tr><td>البحث والكاميرا</td><td>تدور بالاسم أو تمسح الباركود بالكاميرا</td></tr>
+        <tr><td>كروت الأصناف</td><td>اسم الصنف وسعره والمتاح منه — دوس على الصنف يتحط في السلة</td></tr>
+        <tr><td>السلة</td><td>الأصناف بكمياتها، تعدّل الكمية أو تشيل صنف</td></tr>
+        <tr><td>تحت السلة</td><td>خصم، طريقة الدفع، المدفوع، اسم العميل، الإجمالي والمطلوب والباقي</td></tr>
+      </table>
+      <div class="tip"><span class="i">💡</span><div><b>شريط النسخة الاحتياطية:</b> اللي تحت الهيدر بيقولك إن بياناتك محفوظة على السيرفر بعد التفعيل، وفيه زرار <b>تنزيل نسخة</b> لو عايز نسخة على جهازك. تقدر تقفله من نفسه بعد ما تقراه.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> التنقل بين الشاشات</h2>
+      <p class="lead">البرنامج ٤ شاشات بس، وبينهم شريط تنقل ثابت تحت: الكاشير، المخزن، التقارير، الإعدادات.</p>
+      <h3>على الموبايل</h3>
+      <figure class="phone"><img src="images/02-mobile.jpg" alt="شاشة البيع على الموبايل"><figcaption>شاشة الكاشير على الموبايل — الأصناف فوق والسلة تحت</figcaption></figure>
+      <p>الشاشة متقسمة نفس التقسيم: الأصناف، وبعدها السلة وأزرار الدفع. تقدر تبيع من موبايلك عادي.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>ملاحظة:</b> على الكمبيوتر شريط التنقل بيفضل تحت زي الموبايل، فممكن يغطي آخر صف في الجداول الطويلة — اسحب لتحت شوية أو استخدم الشاشة على الموبايل.</div></div>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> إتمام عملية بيع</h2>
+      <p class="lead">البيعة بتاخد ثواني: دوس الصنف، عدّل الكمية لو محتاج، اختار طريقة الدفع، دوس تم البيع.</p>
+      <figure><img src="images/03-cart.jpg" alt="السلة فيها أصناف"><figcaption>السلة بعد إضافة ٣ أصناف — الإجمالي والمطلوب</figcaption></figure>
+      <ol class="steps">
+        <li>دوس على الصنف في الشبكة — بيتحط في السلة بكمية ١.</li>
+        <li>زوّد الكمية من <b>+</b> أو قللها من <b>−</b>، أو اشيل الصنف بـ <b>×</b>.</li>
+        <li>لو فيه خصم، اكتبه في خانة <b>خصم</b>.</li>
+        <li>اختار <b>طريقة الدفع</b>: كاش، فودافون كاش، إنستاباي، أو آجل.</li>
+        <li>لو العميل دفع أكتر، اكتب <b>المدفوع</b> — البرنامج بيحسب <b>الباقي</b> لوحده.</li>
+        <li>لو البيع بالآجل، اكتب <b>اسم العميل</b> عشان يفضل مسجل عليك.</li>
+        <li>دوس <b>تم البيع</b> — الفاتورة بتتسجل والمخزون بينقص فوراً.</li>
+      </ol>
+      <h3>طرق الدفع</h3>
+      <table class="ref">
+        <tr><th>الطريقة</th><th>بتتسجل إزاي</th></tr>
+        <tr><td>كاش</td><td>بتزيد في مبيعات الكاش، والباقي بيتحسب من المدفوع</td></tr>
+        <tr><td>فودافون كاش</td><td>بتتسجل لوحدها في التقارير كتحصيل محفظة</td></tr>
+        <tr><td>إنستاباي</td><td>بتتسجل كتحويل بنكي</td></tr>
+        <tr><td>آجل</td><td>بتتسجل على اسم العميل كمديونية</td></tr>
+      </table>
+      <p>في التقارير بتشوف كل طريقة دفع عملت كام — مفيد عشان تطابق المحفظة والبنك آخر اليوم.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> الفاتورة والطباعة</h2>
+      <p class="lead">بعد كل بيعة بيطلعلك إيصال فيه اسم المحل والتليفون والعنوان ورقم الفاتورة والتاريخ والأصناف والإجمالي — وتقدر تطبعه أو تبدأ بيعة جديدة.</p>
+      <figure><img src="images/04-receipt.jpg" alt="فاتورة بعد البيع"><figcaption>فاتورة البيع — جاهزة للطباعة</figcaption></figure>
+      <h3>اللي في الفاتورة</h3>
+      <ul class="dots">
+        <li>اسم المحل والتليفون والعنوان (اللي كتبتهم في بيانات الفرع).</li>
+        <li>رقم الفاتورة والتاريخ والوقت.</li>
+        <li>الأصناف بالكمية وسعر الوحدة والإجمالي.</li>
+        <li>الإجمالي والمطلوب والمدفوع.</li>
+        <li>سطر زيادة لو حبيت تضيفه من الإعدادات (زي «البضاعة المباعة لا ترد ولا تستبدل»).</li>
+      </ul>
+      <p>زرار <b>طباعة الفاتورة</b> بيطلع نسخة للطابعة الحرارية أو طابعة A4 حسب إعداد الطباعة عندك، وزرار <b>بيع جديد</b> بيفضّي السلة ويبدأ من الأول.</p>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> المخزن — الأصناف</h2>
+      <p class="lead">شاشة المخزن هي اللي بتتحكم في أصنافك: الأسعار، الكميات، وحد التنبيه اللي بيقولك إمتى تورّد.</p>
+      <figure><img src="images/05-store.jpg" alt="شاشة المخزن"><figcaption>المخزن — الأصناف والكميات</figcaption></figure>
+      <h3>فوق في الشاشة</h3>
+      <ul class="dots">
+        <li><b>أصناف:</b> عدد أصناف الفرع.</li>
+        <li><b>قيمة المخزن (بيع):</b> لو بعت كل اللي عندك بسعر البيع، هتاخد كام.</li>
+        <li><b>أصناف محتاجة توريد:</b> وصلت لحد التنبيه.</li>
+        <li><b>بحث</b> وفلتر <b>الناقص بس</b>، وزرار <b>+ صنف جديد</b>، وزرار <b>تصدير Excel</b>.</li>
+      </ul>
+      <h3>كل صنف</h3>
+      <p>بيظهر بسعر الشراء وسعر البيع وحد التنبيه، والكمية المتاحة، وجنبه زرار <b>توريد</b> وزرار <b>تعديل</b>.</p>
+      <figure class="phone"><img src="images/06-store-mobile.jpg" alt="المخزن على الموبايل"><figcaption>المخزن على الموبايل</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> صنف جديد وتعديل صنف</h2>
+      <p class="lead">زرار <b>+ صنف جديد</b> بيفتح نافذة بسيطة: الاسم، الباركود، سعر الشراء، سعر البيع، الكمية، حد التنبيه، والوحدة.</p>
+      <figure><img src="images/07-item-new.jpg" alt="نافذة صنف جديد"><figcaption>صنف جديد — كل بيانات الصنف في نافذة واحدة</figcaption></figure>
+      <ol class="steps">
+        <li>اكتب <b>اسم الصنف</b>.</li>
+        <li><b>الباركود:</b> امسحه بالكاميرا، أو اكتبه، أو دوس <b>توليد</b> لو الصنف ملوش باركود.</li>
+        <li>اكتب <b>سعر الشراء</b> و<b>سعر البيع</b> — الربح في التقارير بيتحسب من الفرق بينهم.</li>
+        <li>اكتب <b>الكمية في المخزن</b> و<b>حد التنبيه</b> (لو الكمية وصلت للرقم ده، الصنف يظهر في «أصناف محتاجة توريد»).</li>
+        <li>اكتب <b>الوحدة</b> (علبة، كيلو، قطعة...) واضغط <b>حفظ</b>.</li>
+      </ol>
+      <p>ولتعديل صنف موجود: دوس <b>✏️</b> جنبه وغيّر اللي محتاجه — السعر أو الحد أو الاسم.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> التوريد — زيادة كمية صنف</h2>
+      <p class="lead">لما بضاعة توصل، مش محتاج تعمل صنف جديد — دوس <b>توريد</b> جنب الصنف وزوّد الكمية.</p>
+      <figure><img src="images/08-supply.jpg" alt="نافذة توريد"><figcaption>توريد — زيادة كمية الصنف</figcaption></figure>
+      <ol class="steps">
+        <li>من المخزن دوس <b>توريد</b> جنب الصنف.</li>
+        <li>اكتب الكمية اللي وصلت، وسعر الشراء الجديد لو اتغير.</li>
+        <li>احفظ — الكمية بتزيد والمخزون بيتظبط على طول.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> خلّي سعر الشراء محدّث في كل توريد. التقارير بتحسب الربح من (سعر البيع − سعر الشراء)، فلو السعر القديم قديم، الربح هيطلع غلط.</div></div>
+    </section>
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> التقارير</h2>
+      <p class="lead">شاشة التقارير بتحكي لك يومك بالأرقام: بعت بكام، ربحت كام، صرفت كام، وإيه اللي بيتحرك أكتر.</p>
+      <figure><img src="images/09-reports.jpg" alt="التقارير"><figcaption>التقارير — مبيعات وربح ومصروفات وفواتير</figcaption></figure>
+      <h3>الفترة</h3>
+      <p>فوق ٤ اختيارات: <b>النهاردة</b>، <b>آخر ٧ أيام</b>، <b>الشهر</b>، <b>الكل</b>. كل الأرقام اللي تحت بتتغير على الفترة اللي تختارها.</p>
+      <h3>الكروت</h3>
+      <table class="ref">
+        <tr><th>الرقم</th><th>معناه</th></tr>
+        <tr><td>المبيعات</td><td>إجمالي الفواتير بعد الخصم</td></tr>
+        <tr><td>الربح</td><td>سعر البيع ناقص سعر الشراء للأصناف اللي اتباعت</td></tr>
+        <tr><td>عدد الفواتير</td><td>عدد عمليات البيع في الفترة</td></tr>
+        <tr><td>متوسط الفاتورة</td><td>المبيعات ÷ عدد الفواتير</td></tr>
+        <tr><td>مصروفات</td><td>المصروفات اللي سجلتها (كهرباء، إيجار، بوفيه...)</td></tr>
+        <tr><td>صافي</td><td>الربح ناقص المصروفات — الرقم اللي بيفضل في جيبك</td></tr>
+      </table>
+      <h3>تحت الكروت</h3>
+      <ul class="dots">
+        <li><b>حسب طريقة الدفع:</b> كام دخل كاش وكام فودافون كاش وكام إنستاباي.</li>
+        <li><b>الأكثر مبيعاً:</b> الأصناف اللي بتتباع أكتر — دي اللي لازم تفضل موجودة دايماً.</li>
+        <li><b>أصناف محتاجة توريد:</b> ومعاها زرار توريد سريع.</li>
+        <li><b>المصروفات:</b> قايمة المصروفات المسجلة.</li>
+        <li><b>الفواتير:</b> آخر ٤٠ فاتورة بتفاصيلها.</li>
+      </ul>
+      <p>وتحت في الآخر زرار <b>تصدير المبيعات Excel</b> وزرار <b>تصدير المخزن Excel</b> — ملفات CSV بتفتح في Excel.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> المصروفات</h2>
+      <p class="lead">عشان «الصافي» يطلع صح، سجّل مصروفاتك اليومية في البرنامج — مش بس المبيعات.</p>
+      <ol class="steps">
+        <li>من التقارير دوس <b>+ مصروف</b>.</li>
+        <li>اكتب اسم المصروف (فاتورة كهرباء، إيجار، بوفيه، صيانة...).</li>
+        <li>اكتب المبلغ والتاريخ واحفظ.</li>
+        <li>المصروف بيظهر في قايمة المصروفات، وبيتخصم من الصافي في التقارير.</li>
+      </ol>
+      <p>لو سجلت مصروف بالغلط، فيه <b>✕</b> جنبه بيشيله.</p>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> الفواتير وإلغاء فاتورة</h2>
+      <p class="lead">قايمة الفواتير في التقارير بتوريك كل بيعة: رقمها، وقتها، طريقة الدفع، والأصناف اللي فيها.</p>
+      <h3>اللي بتقدر تعمله</h3>
+      <ul class="dots">
+        <li><b>🧾 إعادة طباعة:</b> يفتح الفاتورة تاني وتطبعها لو العميل رجع يطلبها.</li>
+        <li><b>إلغاء:</b> بيلغي الفاتورة ويرجّع الكميات للمخزن.</li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>خد بالك:</b> الإلغاء بيرجّع البضاعة للمخزن ويخصم البيعة من التقارير — استخدمه للغلط الحقيقي بس (بيعة اتعملت مرتين مثلاً)، مش لتعديل السعر.</div></div>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">١٢</span> الفروع</h2>
+      <p class="lead">لو عندك أكتر من فرع، كل فرع ليه مخزنه وأصنافه وفواتيره وتقاريره لوحده — والتنقل بينهم من فوق في الشاشة.</p>
+      <figure><img src="images/10-settings.jpg" alt="الإعدادات والفروع"><figcaption>الإعدادات — الفروع والترخيص وبيانات الفرع</figcaption></figure>
+      <h3>إضافة فرع</h3>
+      <figure><img src="images/11-branch-new.jpg" alt="فرع جديد"><figcaption>فرع جديد</figcaption></figure>
+      <ol class="steps">
+        <li>من الإعدادات دوس <b>+ فرع جديد</b>.</li>
+        <li>اكتب اسم الفرع والتليفون والعنوان.</li>
+        <li>احفظ — الفرع بيظهر في اختيار الفرع فوق، وبيبدأ بمخزنه الفاضي.</li>
+      </ol>
+      <p>وزرار <b>تقرير كل الفروع</b> بيجمعلك مبيعات كل الفروع في شاشة واحدة — تعرف أنهي فرع شغال أحسن.</p>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">١٣</span> الإعدادات وبيانات الفرع</h2>
+      <p class="lead">من الإعدادات بتظبط شكل الفاتورة وحماية البرنامج.</p>
+      <h3>بيانات الفرع</h3>
+      <table class="ref">
+        <tr><th>الخانة</th><th>بتظهر فين</th></tr>
+        <tr><td>اسم المحل</td><td>أعلى الشاشة وعلى الفاتورة</td></tr>
+        <tr><td>تليفون</td><td>على الفاتورة</td></tr>
+        <tr><td>العنوان</td><td>على الفاتورة</td></tr>
+        <tr><td>العملة</td><td>جنب كل الأسعار</td></tr>
+        <tr><td>ضريبة %</td><td>بتتضاف على الفاتورة لو محتاج</td></tr>
+        <tr><td>سطر زيادة في الفاتورة</td><td>سطر حر تحت الفاتورة (شروط الاستبدال مثلاً)</td></tr>
+      </table>
+      <h3>الحماية</h3>
+      <p>خانة <b>رمز PIN</b> بتقفل التقارير والإعدادات بكود من ٤ أرقام — عشان الكاشير ما يدخلش يشوف الأرباح أو يعدّل الأسعار. سيبه فاضي لو مش عايزه.</p>
+      <h3>البرنامج</h3>
+      <p>تحت بتلاقي إصدار البرنامج، وطريقة الاستخدام، وزرار <b>مسح كل البيانات</b> — الأخير بيمسح كل حاجة ويرجّعك لصفحة بيضاء، استخدمه بس لو بتبدأ من الأول خالص.</p>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">١٤</span> الترخيص والتفعيل</h2>
+      <p class="lead">النسخة بتشتغل 7 أيام تجربة بكل المميزات. بعد كده البيع والطباعة بيقفوا لحد ما تدخل كود التفعيل — والبيانات بتفضل زي ما هي.</p>
+      <h3>خطوات التفعيل</h3>
+      <ol class="steps">
+        <li>من الإعدادات، قسم <b>الترخيص</b>، دوس <b>عندي كود</b>.</li>
+        <li>اكتب الكود اللي وصلك من م. هاني بكر.</li>
+        <li>لو مش معاك كود، دوس <b>واتساب</b> أو كلّم <b style="direction:ltr;display:inline-block">0100 821 9417</b>.</li>
+      </ol>
+      <h3>الكود بيفتح إيه</h3>
+      <ul class="dots">
+        <li><b>سنة كاملة</b> من يوم التفعيل، أو <b>دائم</b> من غير تاريخ انتهاء — حسب نوع الكود اللي وصلك.</li>
+        <li>بعد التفعيل، البيانات بتتحفظ على السيرفر مربوطين بالكود، وترجع على أي جهاز بنفس الكود.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">١٥</span> النسخ الاحتياطي والاسترجاع</h2>
+      <p class="lead">البرنامج بيحفظ نسخة داخلية تلقائية كل يوم، وبيسمحلك تنزّل نسخة على جهازك وترجّع منها في أي وقت.</p>
+      <h3>النسخة اللي على جهازك</h3>
+      <ol class="steps">
+        <li>من الإعدادات، قسم <b>النسخ الاحتياطي</b>، دوس <b>تنزيل نسخة احتياطية</b>.</li>
+        <li>الملف بيتنزّل على جهازك — احفظه على واتساب أو جوجل درايف.</li>
+        <li>لو احتجت ترجّع، دوس <b>استرجاع نسخة</b> واختار الملف.</li>
+      </ol>
+      <h3>النسخة الداخلية</h3>
+      <p>البرنامج بيحفظ نسخة داخلية تلقائية آخر كل يوم، وجنبها تاريخها. لو حصلت مشكلة في نفس اليوم، <b>استرجاع النسخة الداخلية</b> بيرجّعك لآخر نقطة.</p>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> نزّل نسخة على جهازك آخر كل يوم شغل. النسخة اللي على السيرفر بتحميك لو غيّرت الجهاز، والنسخة اللي على جهازك بتحميك لو حصلت مشكلة في الحساب.</div></div>
+    </section>
+
+    <section class="sec" id="s16">
+      <h2><span class="n">١٦</span> الشغل على أكتر من جهاز</h2>
+      <p class="lead">قبل التفعيل، بياناتك على الجهاز اللي بتشتغل عليه بس. بعد التفعيل، البيانات بترتبط بالكود على السيرفر.</p>
+      <ul class="dots">
+        <li><b>قبل التفعيل:</b> كل جهاز ليه بياناته — لو فتحت من الموبايل هتلاقي بيانات تجريبية.</li>
+        <li><b>بعد التفعيل:</b> افتح البرنامج على أي جهاز وادخل نفس الكود، هتلاقي بياناتك.</li>
+        <li>لو أكتر من كاشير بيبيعوا في نفس اللحظة، محتاج نتأكد من إعداد النسخة — كلّمنا.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s17">
+      <h2><span class="n">١٧</span> تسطيب البرنامج على الموبايل والكمبيوتر</h2>
+      <p class="lead">البرنامج بيشتغل من المتصفح، وتقدر تسطّبه عشان يفتح في نافذة لوحده وأيقونته على الشاشة.</p>
+      <h3>أندرويد (كروم)</h3>
+      <ol class="steps">
+        <li>افتح لينك البرنامج في كروم.</li>
+        <li>دوس النقط الثلاثة فوق على اليمين.</li>
+        <li>اختار <b>إضافة إلى الشاشة الرئيسية</b> أو <b>تثبيت التطبيق</b>.</li>
+      </ol>
+      <h3>آيفون (سفاري)</h3>
+      <ol class="steps">
+        <li>افتح اللينك في سفاري.</li>
+        <li>دوس زرار <b>المشاركة</b>.</li>
+        <li>اختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+      </ol>
+      <h3>كمبيوتر (كروم / إيدج)</h3>
+      <p>من أيقونة التسطيب في شريط العنوان، أو من قايمة المتصفح: <b>تثبيت</b> / <b>Install</b>. البرنامج بيفتح في نافذة لوحده وأيقونته على الديسكتوب.</p>
+    </section>
+
+    <section class="sec" id="s18">
+      <h2><span class="n">١٨</span> أسئلة شائعة</h2>
+      <div class="faq"><b>الكمية في المخزن مش مطابقة للواقع؟</b><p>دوس <b>تعديل</b> على الصنف واكتب الكمية الصح. البرنامج مش بيمنعك من التعديل اليدوي — ده مفيد في الجرد.</p></div>
+      <div class="faq"><b>بعت صنف مش موجود في المخزن؟</b><p>البرنامج بيسمح بالبيع، بس الكمية بتوصل تحت الصفر وده بيبان في المخزن. الأفضل تضيف الكمية الأول بالتوريد.</p></div>
+      <div class="faq"><b>إزاي أطبع فاتورة حرارية ٨٠ مم؟</b><p>من نافذة الطباعة اختار طابعة الإيصالات، وظبط مقاس الورق ٨٠ مم في إعدادات الطباعة على الكمبيوتر.</p></div>
+      <div class="faq"><b>الباركود مش بيتقرأ بالكاميرا؟</b><p>لازم تسمح للمتصفح بالكاميرا أول مرة. لو الكاميرا مش متاحة، اكتب الباركود في خانة البحث أو دوّر باسم الصنف.</p></div>
+      <div class="faq"><b>الربح طالع أقل من الحقيقة؟</b><p>راجع سعر الشراء لكل صنف — الربح بيتحسب من (سعر البيع − سعر الشراء) وقت البيع. لو سعر الشراء قديم، الربح هيطلع غلط.</p></div>
+      <div class="faq"><b>نسيت أفعّل والبيانات اتمسحت؟</b><p>قبل التفعيل البيانات على الجهاز بس. لو مسحت بيانات المتصفح قبل التفعيل، البيانات بتضيع — فعّل بدري وخُد نسخة احتياطية كل يوم.</p></div>
+      <div class="faq"><b>ينفع أغيّر اسم المحل بعد التفعيل؟</b><p>أيوه، من بيانات الفرع في الإعدادات — الاسم والعنوان بيتغيروا على الفاتورة الجديدة على طول.</p></div>
+      <div class="faq"><b>الكاشير بيدخل الإعدادات ويغيّر الأسعار؟</b><p>حط <b>رمز PIN</b> في الإعدادات، والتقارير والإعدادات هتتقفل عليه.</p></div>
+    </section>
+
+    <section class="sec" id="s19">
+      <h2><span class="n">١٩</span> الدعم والتواصل</h2>
+      <p class="lead">أي مشكلة أو استفسار، كلّمنا على واتساب — ومعاك رقم الكود لو الموضوع تفعيل.</p>
+      <table class="ref">
+        <tr><th>الموضوع</th><th>اللي تعمله</th></tr>
+        <tr><td>كود تفعيل</td><td>كلّمنا على واتساب وفعّل بكود في نفس اللحظة</td></tr>
+        <tr><td>مشكلة في البرنامج</td><td>ابعت صورة للشاشة + وصف قصير</td></tr>
+        <tr><td>نسخة احتياطية</td><td>نزّل نسخة وابعت الملف على واتساب لنفسك</td></tr>
+        <tr><td>فرع زيادة أو أكتر من كاشير</td><td>كلّمنا قبل الشراء عشان نجهّز النسخة على مقاسك</td></tr>
+      </table>
+      <dl class="kv">
+        <dt>واتساب</dt><dd><b style="direction:ltr;display:inline-block">0100 821 9417</b></dd>
+        <dt>البرمجة</dt><dd>مهندس / هاني بكر — تطبيقات وأنظمة إدارية</dd>
+      </dl>
+      <p style="font-size:14.4px;color:var(--muted);margin-top:16px">هذا الدليل يشرح كاشير ومخزن إصدار ١.٠. الشاشات والأرقام في الصور من النسخة التجريبية لمحل «سوبر ماركت النور».</p>
+    </section>
+
+    <footer class="doc">كاشير ومخزن — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

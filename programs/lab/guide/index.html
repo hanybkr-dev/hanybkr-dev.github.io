@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/lab/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام نظام معامل التحاليل — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لنظام معامل التحاليل: المرضى، طلبات التحاليل، سحب العينات، النتائج، كتالوج التحاليل والأسعار، الأطباء المحوّلون والعمولات، الفواتير والتقارير، الترخيص.">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">م</div>
+    <div>
+      <h1>دليل استخدام نظام معامل التحاليل</h1>
+      <p class="sub">من تسجيل المريض لحد تسليم النتيجة — دليل التشغيل خطوة بخطوة</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="lab-guide.pdf" download="دليل-معامل-التحاليل.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">لوحة التحكم</a></li>
+      <li><a href="#s3">المرضى وملف المريض</a></li>
+      <li><a href="#s4">طلبات التحاليل</a></li>
+      <li><a href="#s5">سحب العينات ومتابعتها</a></li>
+      <li><a href="#s6">إدخال النتائج</a></li>
+      <li><a href="#s7">كتالوج التحاليل والأسعار</a></li>
+      <li><a href="#s8">الأطباء المحوّلون والعمولات</a></li>
+      <li><a href="#s9">الفواتير والتحصيل</a></li>
+      <li><a href="#s10">التقرير اليومي</a></li>
+      <li><a href="#s11">المستخدمون والصلاحيات</a></li>
+      <li><a href="#s12">الإعدادات والنسخ الاحتياطي</a></li>
+      <li><a href="#s13">الترخيص والتفعيل</a></li>
+      <li><a href="#s14">تسطيب البرنامج</a></li>
+      <li><a href="#s15">أسئلة شائعة</a></li>
+      <li><a href="#s16">الدعم والتواصل</a></li>
+    </ol>
+    <a class="toc-cta" href="https://abni-bi-edak.pages.dev/programs/lab/app/" target="_blank" rel="noopener">افتح البرنامج</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">برنامج معمل التحاليل بيمشي معاك من لحظة ما المريض يدخل لحد ما النتيجة تطلع: تسجيل مريض، طلب تحليل، سحب عينة، إدخال نتيجة، فاتورة وتحصيل — وتقرير يومي بالإيراد.</p>
+      <h3>الشاشات</h3>
+      <ul class="dots">
+        <li><b>لوحة التحكم:</b> طلبات النهاردة، العينات المنتظرة، النتائج الجاهزة، وإيراد اليوم.</li>
+        <li><b>المرضى:</b> ملف لكل مريض بتاريخ زياراته وتحاليله.</li>
+        <li><b>طلبات التحاليل:</b> كل طلب بحالته: منتظر سحب، اتسحبت، جاري، جاهز، ملغي.</li>
+        <li><b>سحب العينات:</b> طابور الشغل مرتب بالمستعجل الأول.</li>
+        <li><b>كتالوج التحاليل:</b> التحاليل وأسعارها ومدد النتيجة.</li>
+        <li><b>الأطباء المحوّلون:</b> نسب العمولة لكل دكتور.</li>
+        <li><b>الفواتير:</b> المدفوع والمتأخرات.</li>
+        <li><b>التقارير:</b> التقرير اليومي جاهز للطباعة.</li>
+        <li><b>المستخدمون، الترخيص، الإعدادات.</b></li>
+      </ul>
+      <h3>قبل ما تبدأ — ٣ حاجات مهمة</h3>
+      <ol class="steps">
+        <li>النسخة اللي جاية <b>تجربة 7 أيام</b> بكل المميزات، وفيها مرضى وطلبات تجريبية.</li>
+        <li>البيانات بتتحفظ <b>على الجهاز</b>، والنسخة الاحتياطية بملف من الإعدادات.</li>
+        <li>الترخيص مربوط <b>بجهاز واحد</b> ومعرّف الجهاز بيتبعت مع الكود — والتحقق على سيرفر الترخيص.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> ابدأ بالإعدادات: اسم المعمل والتليفون والعنوان وحرف الشعار والعملة — الاسم وحرف الشعار بيطلعوا على تقرير النتيجة اللي بتديه للمريض.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> لوحة التحكم</h2>
+      <p class="lead">أول ما تفتح البرنامج بتشوف شغل النهاردة في شاشة واحدة، وتحتها أحدث الطلبات.</p>
+      <figure><img src="images/01-dashboard.jpg" alt="لوحة التحكم"><figcaption>لوحة التحكم — شغل النهاردة</figcaption></figure>
+      <h3>الكروت</h3>
+      <table class="ref">
+        <tr><th>الرقم</th><th>معناه</th></tr>
+        <tr><td>المرضى المسجلين</td><td>عدد ملفات المرضى في المعمل</td></tr>
+        <tr><td>طلبات النهاردة</td><td>عدد طلبات التحاليل النهاردة</td></tr>
+        <tr><td>عينات منتظرة</td><td>طلبات لسه ما اتسحبتش</td></tr>
+        <tr><td>نتائج جاهزة اليوم</td><td>نتائج اتسلمت للمرضى</td></tr>
+        <tr><td>إيراد اليوم</td><td>المحصّل فعلياً النهاردة</td></tr>
+      </table>
+      <p>زرار <b>طلب تحليل جديد</b> فوق بيفتحلك الطلب على طول، وجدول <b>أحدث الطلبات</b> بيوريك رقم الطلب والمريض والتحاليل والحالة والإجمالي.</p>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> المرضى وملف المريض</h2>
+      <p class="lead">كل مريض ليه كود وملف: الاسم، الجنس، السن، التليفون، الدكتور المحوّل، وآخر زيارة.</p>
+      <figure><img src="images/02-patients.jpg" alt="المرضى"><figcaption>المرضى — ملف لكل مريض</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>مريض جديد</b> واكتب الاسم والسن والتليفون.</li>
+        <li>اختار <b>الدكتور المحوّل</b> لو المريض جاي بتحويل — العمولة بتتحسب عليه.</li>
+        <li>احفظ. المريض بياخد كود (P-0001) وملف.</li>
+        <li>من الجدول: <b>الملف</b> يفتح تاريخ المريض، و<b>طلب</b> بيعمل طلب تحليل جديد باسمه على طول.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> طلبات التحاليل</h2>
+      <p class="lead">الطلب هو قلب الشغل: بتحط فيه التحاليل المطلوبة، والبرنامج بيحسب الإجمالي ويعمل الفاتورة.</p>
+      <figure><img src="images/03-orders.jpg" alt="طلبات التحاليل"><figcaption>طلبات التحاليل — الحالة والتحصيل</figcaption></figure>
+      <h3>الفلاتر</h3>
+      <p>الكل، منتظر، اتسحبت، جاري، جاهز، ملغي — تقدر تشوف طابور الشغل في أي لحظة.</p>
+      <h3>خطوات عمل طلب</h3>
+      <ol class="steps">
+        <li>دوس <b>طلب جديد</b> واختار المريض (أو اعمل ملف جديد في نفس اللحظة).</li>
+        <li>اختار التحاليل من الكتالوج — كل تحليل بسعره.</li>
+        <li>حدد لو <b>مستعجل</b> — الطلبات المستعجلة بتطلع أول في طابور السحب.</li>
+        <li>احفظ — الطلب بياخد رقم (ORD-0006) وبيتعمل له فاتورة.</li>
+      </ol>
+      <p>جنب كل طلب زرار <b>تفاصيل</b> وزرار <b>النتائج</b>، وعمود <b>الفاتورة</b> بيقولك مدفوعة أو غير مدفوعة أو جزئي.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> سحب العينات ومتابعتها</h2>
+      <p class="lead">شاشة السحب هي طابور شغل المعمل: مين مستني سحب، ومين جوه المعمل، ومين خلص النهاردة.</p>
+      <figure><img src="images/04-samples.jpg" alt="سحب العينات"><figcaption>سحب العينات — المستعجل الأول</figcaption></figure>
+      <ul class="dots">
+        <li><b>عينات في انتظار السحب:</b> معاها زرار <b>سحب العينة</b> — أول ما تدوس، الطلب بيتحول لـ«اتسحبت العينة».</li>
+        <li><b>عينات جوه المعمل:</b> معاها <b>بدء التحليل</b> و<b>النتائج</b>.</li>
+        <li><b>آخر الطلبات الملغية:</b> لو فيه طلب اتلغي، بيفضل ظاهر للمراجعة.</li>
+      </ul>
+      <p>الترتيب بالمستعجل الأول، فالفني بيعرف يبدأ بأنهي عينة.</p>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> إدخال النتائج</h2>
+      <p class="lead">من زرار <b>النتائج</b> جنب أي طلب، بتدخل نتيجة كل تحليل في الطلب، والبرنامج بيعلّم الطلب «جاهز».</p>
+      <ul class="dots">
+        <li>الكتالوج فيه عدد <b>المعاملات</b> لكل تحليل — بتدخل نتيجة لكل معمل (مثلاً صورة الدم الكاملة ٥ معاملات).</li>
+        <li>لما تخلص، الطلب بيتحول لـ«جاهز» وبيظهر في نتائج اليوم.</li>
+        <li>النتيجة بتطلع بتقرير فيه اسم المعمل وحرف الشعار وبيانات المريض والطبيب المحوّل.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> كتالوج التحاليل والأسعار</h2>
+      <p class="lead">الكتالوج هو قايمة التحاليل اللي بتقدمها: الكود، الاسم، القسم، عدد المعاملات، السعر، ومدة النتيجة.</p>
+      <figure><img src="images/05-catalog.jpg" alt="كتالوج التحاليل"><figcaption>كتالوج التحاليل — الأسعار ومدد النتيجة</figcaption></figure>
+      <table class="ref">
+        <tr><th>العمود</th><th>معناه</th></tr>
+        <tr><td>الكود</td><td>اختصار التحليل (CBC، FBS، HBA1C...)</td></tr>
+        <tr><td>القسم</td><td>أمراض الدم، كيمياء، هرمونات، أخرى</td></tr>
+        <tr><td>عدد المعاملات</td><td>كام معمل في التحليل — بيحدد عدد النتائج اللي تدخلها</td></tr>
+        <tr><td>السعر</td><td>سعر التحليل للمريض</td></tr>
+        <tr><td>مدة النتيجة</td><td>نفس اليوم، خلال يوم، خلال يومين</td></tr>
+        <tr><td>مستخدم في</td><td>كام طلب استخدم التحليل ده</td></tr>
+      </table>
+      <p>زرار <b>تحليل جديد</b> بيضيف تحليل، و<b>تعديل</b> بيغيّر السعر أو المدة، و<b>حذف</b> بيشيله من الكتالوج.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> الأطباء المحوّلون والعمولات</h2>
+      <p class="lead">كل دكتور بيحوّل مرضى للمعمل ليه نسبة عمولة على إجمالي تحاليل مرضاه.</p>
+      <figure><img src="images/06-doctors.jpg" alt="الأطباء المحوّلون"><figcaption>الأطباء المحوّلون — النسبة والعمولة المستحقة</figcaption></figure>
+      <ul class="dots">
+        <li><b>الدكتور والتخصص والتليفون.</b></li>
+        <li><b>النسبة:</b> نسبة العمولة (١٠٪، ١٥٪...).</li>
+        <li><b>عدد الطلبات وإجمالي التحاليل.</b></li>
+        <li><b>العمولة المستحقة:</b> إجمالي تحاليله × النسبة.</li>
+      </ul>
+      <p>زرار <b>دكتور جديد</b> بيضيف دكتور، و<b>تعديل</b> بيغيّر النسبة. ودي أهم شاشة لو بتدفع عمولات — بتعرف كل دكتور له كام من غير حسابات يدوية.</p>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> الفواتير والتحصيل</h2>
+      <p class="lead">كل طلب ليه فاتورة، والفاتورة بتوريك المدفوع والمتبقي والحالة.</p>
+      <figure><img src="images/07-invoices.jpg" alt="الفواتير"><figcaption>الفواتير — المدفوع والمتأخرات</figcaption></figure>
+      <table class="ref">
+        <tr><th>الرقم</th><th>معناه</th></tr>
+        <tr><td>عدد الفواتير</td><td>كل الفواتير بدون الملغية</td></tr>
+        <tr><td>إجمالي المفوتر</td><td>قيمة كل الفواتير</td></tr>
+        <tr><td>المحصّل</td><td>اللي اتقبض فعلاً</td></tr>
+        <tr><td>المتأخرات</td><td>اللي لسه على المرضى</td></tr>
+      </table>
+      <p>من الجدول: <b>فتح</b> بيفتح الفاتورة وتقدر تسجل دفعة أو تسدد الباقي. الحالة بتتحدث لوحدها: مدفوعة، مدفوعة جزئياً، غير مدفوعة.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> التقرير اليومي</h2>
+      <p class="lead">تقرير يوم كامل جاهز للطباعة: طلبات اليوم، فواتير اليوم، المحصّل، والمتأخرات.</p>
+      <figure><img src="images/08-reports.jpg" alt="التقرير اليومي"><figcaption>التقرير اليومي — جاهز للطباعة</figcaption></figure>
+      <p>زرار <b>طباعة</b> بيطلع التقرير على A4 — تقدر تسلمه للمحاسب آخر اليوم أو تحتفظ بيه في ملف.</p>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> المستخدمون والصلاحيات</h2>
+      <p class="lead">كل موظف ليه دور، والبرنامج بيوريه الشاشات المسموح له بيها بس.</p>
+      <figure><img src="images/09-users.jpg" alt="المستخدمون"><figcaption>المستخدمون — الأدوار والدخول</figcaption></figure>
+      <table class="ref">
+        <tr><th>الدور</th><th>بيشوف إيه</th></tr>
+        <tr><td>مدير النظام</td><td>كل حاجة: المرضى والطلبات والكتالوج والأطباء والفواتير والتقارير والإعدادات</td></tr>
+        <tr><td>استقبال</td><td>المرضى والطلبات والفواتير</td></tr>
+        <tr><td>فني معمل</td><td>العينات والنتائج</td></tr>
+        <tr><td>محاسب</td><td>الفواتير والتقارير</td></tr>
+      </table>
+      <p>زرار <b>ادخل بيه</b> بيبدّل المستخدم الحالي، و<b>إيقاف</b> بيقفل حساب الموظف.</p>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">١٢</span> الإعدادات والنسخ الاحتياطي</h2>
+      <p class="lead">من الإعدادات بتظبط بيانات المعمل وتنزّل نسخة من بياناتك.</p>
+      <figure><img src="images/10-settings.jpg" alt="الإعدادات"><figcaption>الإعدادات — بيانات المعمل والنسخ الاحتياطي</figcaption></figure>
+      <h3>بيانات المعمل</h3>
+      <ul class="dots">
+        <li><b>اسم المعمل</b> و<b>التليفون</b> و<b>العنوان</b>.</li>
+        <li><b>حرف الشعار:</b> الحرف اللي يظهر في شعار التقرير.</li>
+        <li><b>العملة</b> و<b>المستخدم الحالي</b>.</li>
+      </ul>
+      <h3>النسخ الاحتياطي</h3>
+      <ol class="steps">
+        <li>من قسم <b>النسخ الاحتياطي والاسترجاع</b> نزّل نسخة — ملف بيتحفظ على جهازك.</li>
+        <li>احفظه على واتساب أو درايف بعيد عن الجهاز.</li>
+        <li>للرجوع: <b>استرجاع</b> واختار الملف.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">١٣</span> الترخيص والتفعيل</h2>
+      <p class="lead">النسخة بتشتغل 7 أيام، وبعدها بتقفل وتطلب كود تفعيل. كل كود بيشتغل على جهاز واحد.</p>
+      <figure><img src="images/11-license.jpg" alt="الترخيص"><figcaption>الترخيص — حالة النسخة ومعرّف الجهاز</figcaption></figure>
+      <ol class="steps">
+        <li>من الإعدادات افتح <b>الترخيص والباقات</b>.</li>
+        <li>هتلاقي <b>معرّف الجهاز</b> (كود طويل) — انسخه وابعته على واتساب <b style="direction:ltr;display:inline-block">0100 821 9417</b>.</li>
+        <li>لما يوصلك الكود، اكتبه في خانة <b>كود التفعيل</b> ودوس <b>تفعيل النسخة</b>.</li>
+        <li>التفعيل بيحتاج نت لحظتها بس.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>ملاحظة:</b> الترخيص مربوط بالجهاز، فلو غيّرت الكمبيوتر أو مسحت بيانات المتصفح، ابعت معرّف الجهاز الجديد وهنعملك كود جديد.</div></div>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">١٤</span> تسطيب البرنامج</h2>
+      <p class="lead">البرنامج بيفتح من المتصفح، وتقدر تسطّبه على الشاشة الرئيسية عشان يفتح في نافذة لوحده.</p>
+      <h3>أندرويد (كروم)</h3>
+      <p>افتح اللينك ← النقط الثلاثة ← <b>إضافة إلى الشاشة الرئيسية</b> أو <b>تثبيت التطبيق</b>.</p>
+      <h3>آيفون (سفاري)</h3>
+      <p>افتح اللينك ← زرار المشاركة ← <b>إضافة إلى الشاشة الرئيسية</b>.</p>
+      <h3>كمبيوتر</h3>
+      <p>من أيقونة التسطيب في شريط العنوان في كروم أو إيدج، أو من قايمة المتصفح: <b>تثبيت</b> / <b>Install</b>.</p>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">١٥</span> أسئلة شائعة</h2>
+      <div class="faq"><b>الطلب مستعجل ومحتاج النتيجة بسرعة؟</b><p>علّم على <b>مستعجل</b> وقت عمل الطلب — بيطلع أول طابور السحب.</p></div>
+      <div class="faq"><b>إزاي أضيف تحليل جديد بسعر مختلف؟</b><p>من كتالوج التحاليل دوس <b>تحليل جديد</b> واكتب الكود والاسم والقسم وعدد المعاملات والسعر ومدة النتيجة.</p></div>
+      <div class="faq"><b>العمولة بتتحسب إزاي؟</b><p>إجمالي تحاليل مرضى الدكتور × النسبة اللي محددة له. غيّر النسبة من <b>تعديل</b> جنب اسمه.</p></div>
+      <div class="faq"><b>مريض دفع جزء من الفاتورة؟</b><p>افتح الفاتورة وسجّل المدفوع — الحالة هتبقى «مدفوعة جزئياً» والمتبقي بيفضل في المتأخرات.</p></div>
+      <div class="faq"><b>البيانات بتضيع لو مسحت المتصفح؟</b><p>أيوه، البيانات على الجهاز — نزّل نسخة احتياطية كل يوم من الإعدادات واحفظها بره الجهاز.</p></div>
+      <div class="faq"><b>ينفع أكتر من مستخدم في نفس الوقت؟</b><p>النسخة دي على جهاز واحد بتبديل مستخدمين. لو محتاج أكتر من جهاز في نفس اللحظة، كلّمنا.</p></div>
+    </section>
+
+    <section class="sec" id="s16">
+      <h2><span class="n">١٦</span> الدعم والتواصل</h2>
+      <p class="lead">أي مشكلة أو استفسار، كلّمنا على واتساب — وابعت صورة للشاشة لو فيه رسالة خطأ.</p>
+      <dl class="kv">
+        <dt>واتساب</dt><dd><b style="direction:ltr;display:inline-block">0100 821 9417</b></dd>
+        <dt>البرمجة</dt><dd>مهندس / هاني بكر — تطبيقات وأنظمة إدارية</dd>
+      </dl>
+      <p style="font-size:14.4px;color:var(--muted);margin-top:16px">هذا الدليل يشرح نظام معامل التحاليل إصدار ١.٠. الشاشات والأرقام في الصور من النسخة التجريبية للمعمل.</p>
+    </section>
+
+    <footer class="doc">نظام معامل التحاليل — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

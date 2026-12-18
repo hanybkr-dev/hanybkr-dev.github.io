@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/makhzan/app/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظام إدارة المخازن | شركة مدار للتجارة والتوزيع</title>
+<meta name="theme-color" content="#0d2740">
+<meta name="description" content="نظام إدارة المخازن: أصناف، استلام وصرف، تحويل بين المخازن، جرد، تنبيهات نقص، موردين وتقارير - ديمو تجريبي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<link rel="icon" href="assets/icons/favicon-32.png?v=2612140559" sizes="32x32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مخازن مدار">
+<meta name="application-name" content="مخازن مدار">
+<link rel="stylesheet" href="assets/fonts/cairo-local.css?v=2612140559">
+<link rel="stylesheet" href="assets/styles.css?v=2612140559">
+<script src="/assets/pwa-install.js?v=1" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7c2d12">
+<link rel="apple-touch-icon" href="icons/pwa-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المخزون">
+<script src="/assets/pwa-install.js?v=1" defer></script>
+<script src="/assets/cloud-sync-lite.js?v=1"></script>
+<script>window.addEventListener("load",function(){try{CLOUDSYNC.init("makhzan",["makhzan_v1"])}catch(e){}});</script>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+<div class="drawer-mask" id="drawerMask"></div>
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root"></div>
+<script src="assets/seed.js?v=2612140559"></script>
+<script>window.LIC={program:"makhzan", name:"نظام المخزون"};</script>
+<script src="/assets/licence/codes-makhzan.js?v=2"></script>
+<script src="/assets/licence/licence.js?v=9"></script>
+<script src="/assets/sw-refresh.js?v=1"></script>
+<script src="assets/license.js?v=2612140559"></script>
+<script src="assets/app.js?v=2612175"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>

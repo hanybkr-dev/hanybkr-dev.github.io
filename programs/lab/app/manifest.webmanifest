@@ -1,0 +1,25 @@
+{
+  "name": "نظام معامل التحاليل — إعداد وبرمجة هاني بكر",
+  "short_name": "معمل التحاليل",
+  "description": "إدارة معمل تحاليل: مرضى، طلبات، عينات، نتائج، فواتير وتقارير.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "categories": ["medical", "business", "productivity"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "الطلبات", "url": "./index.html#/orders" },
+    { "name": "المرضى", "url": "./index.html#/patients" },
+    { "name": "الفواتير", "url": "./index.html#/invoices" }
+  ]
+}

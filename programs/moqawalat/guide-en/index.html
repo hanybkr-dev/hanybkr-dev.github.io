@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/moqawalat/guide-en/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contracts &amp; Projects — User Guide — Guide | Eng. Hany Bakr</title>
+<meta name="description" content="Complete illustrated guide to Contracts &amp; Projects: projects, bill of quantities and measurement, payment certificates and deductions, variation orders, suppliers, labour, cash box, reports and activation.">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">C</div>
+    <div>
+      <h1>Contracts &amp; Projects — User Guide</h1>
+      <p class="sub">Projects, certificates and measured quantities — step by step from the contract to the last payment</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="Eng. Hany Bakr"><span>Guide by Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071</span></div>
+      <div><a class="pdfbtn" href="moqawalat-guide-en.pdf" download="contracts-projects-guide-en.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Download the PDF guide</span></a></div>
+    </div>
+    <div class="meta">Guide version<b>1.0</b>December 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">First step — add a project</a></li>
+      <li><a href="#s3">The project dashboard</a></li>
+      <li><a href="#s4">Projects</a></li>
+      <li><a href="#s5">Items and measurement (BOQ)</a></li>
+      <li><a href="#s6">Payment certificates</a></li>
+      <li><a href="#s7">Variation orders</a></li>
+      <li><a href="#s8">Materials and suppliers</a></li>
+      <li><a href="#s9">Labour and equipment</a></li>
+      <li><a href="#s10">Cash box</a></li>
+      <li><a href="#s11">Reports</a></li>
+      <li><a href="#s12">Settings and sample data</a></li>
+      <li><a href="#s13">Trial and activation</a></li>
+      <li><a href="#s14">FAQ</a></li>
+      <li><a href="#s15">Support</a></li>
+    </ol>
+    <a class="toc-cta" href="https://muqawalat-765.pages.dev" target="_blank" rel="noopener">Open the program</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span> Overview</h2>
+      <p class="lead">Contracts &amp; Projects runs a construction project from the signed contract to the final payment certificate: the bill of quantities and measured work, payment certificates with their deductions, variation orders, suppliers and materials, labour and day rates, and the project cash box — with the expected profit worked out for you.</p>
+      <p>Every figure is drawn from the one before it: the contract items set the contract value, the measurement tells you what you have actually executed, the certificate turns executed work into money due, and the real cost (suppliers, labour, equipment, site expenses) comes off the revenue to give the profit.</p>
+      <div class="tip"><span class="i">ℹ️</span><div><b>About this guide:</b> the program's interface is in Arabic. This guide is in English and follows the screens in the same order, so you can match each step to what you see. The screenshots are the real program.</div></div>
+      <h3>What is inside</h3>
+      <ul class="dots">
+        <li><b>Home:</b> the selected project — contract, executed work, certificates, cost and profit.</li>
+        <li><b>Projects:</b> all your projects in one table.</li>
+        <li><b>Items &amp; measurement:</b> the bill of quantities (BOQ) and the quantities executed on site.</li>
+        <li><b>Payment certificates:</b> the certificate, its deductions, its net value, and a PDF to print.</li>
+        <li><b>Variation orders:</b> additions and omissions and their effect on the contract value.</li>
+        <li><b>Materials &amp; suppliers:</b> suppliers, supply orders and their invoices.</li>
+        <li><b>Labour &amp; equipment:</b> workers, day rates, equipment and site expenses.</li>
+        <li><b>Cash box:</b> money received from the owner, money paid out, and the balance.</li>
+        <li><b>Reports:</b> projects compared, cost breakdown, overdue certificates.</li>
+        <li><b>Settings:</b> sample data, reset, and this guide.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>The program works without internet</b> and keeps your data on your device, so working on site with no connection is normal. Take a copy of your data regularly.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span> First step — add a project</h2>
+      <p class="lead">Everything in the program revolves around a project. Without one, every screen is empty.</p>
+      <figure><img src="images/01-newproject.jpg" alt="New project"><figcaption>The new project window</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ Project</b> in the top bar.</li>
+        <li><b>Project name:</b> be specific — "Six-storey residential building — Obour" beats "Building 1".</li>
+        <li><b>Owner:</b> the client or company the project belongs to.</li>
+        <li><b>Location:</b> city and district — it shows on the project card and in reports.</li>
+        <li><b>Start and end date</b> as in the contract.</li>
+        <li><b>Contract value:</b> the original contract amount.</li>
+        <li><b>Deduction % and retention %:</b> what is withheld on every certificate.</li>
+        <li>Save — the project appears in the selector at the top and opens straight away.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>Pick the project from the selector at the top</b> before any work. The program shows the selected project only, and that selector is how you move between projects.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span> The project dashboard</h2>
+      <p class="lead">Once a project is selected, the home screen gives you its whole picture in one place.</p>
+      <figure><img src="images/02-home.jpg" alt="Project dashboard"><figcaption>Home — contract, executed work, certificates, cost and profit</figcaption></figure>
+      <table class="ref">
+        <tr><th>Figure</th><th>What it means</th></tr>
+        <tr><td>Contract value / original contract</td><td>The project value before any variation orders</td></tr>
+        <tr><td>Executed (measured)</td><td>The value of work actually executed, and its share of the contract</td></tr>
+        <tr><td>Total certificates</td><td>What has been certified, how much is collected, and what the owner still owes</td></tr>
+        <tr><td>Actual cost</td><td>Suppliers + labour + equipment + site expenses</td></tr>
+        <tr><td>Expected profit</td><td>Revenue minus actual cost, and its share of the contract</td></tr>
+        <tr><td>Completion</td><td>Executed divided by contract</td></tr>
+      </table>
+      <p>Under the figures: shortcuts to the screens you use daily (items and measurement, new certificate, variation order, supplier/supply, labour day, payment from the owner), and the <b>latest certificates</b> table with number, date, work value, net value and status.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>Expected profit shows 100% of the contract while no cost is recorded.</b> Record supplier invoices and day rates as they happen, or that number means nothing.</div></div>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span> Projects</h2>
+      <p class="lead">All your projects in one table: contract, executed, certificates — and a card for each project.</p>
+      <figure><img src="images/03-projects.jpg" alt="Projects"><figcaption>Projects — total contract, executed and certificates</figcaption></figure>
+      <ul class="dots">
+        <li><b>Project card:</b> name and status (running), owner and location, contract period, contract value, value after variation orders, executed, completion, actual cost and expected profit.</li>
+        <li><b>Open:</b> makes this the selected project across every screen.</li>
+        <li><b>Edit:</b> change the contract details.</li>
+        <li><b>Print summary:</b> a one-page summary of the project for the owner or your manager.</li>
+        <li><b>Delete:</b> removes the project and everything recorded on it — use it carefully.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">5</span> Items and measurement (BOQ)</h2>
+      <p class="lead">The contract items are the base of everything: description, unit, quantity and unit price — and from them come the contract value and the measurement.</p>
+      <figure><img src="images/04-boq.jpg" alt="BOQ"><figcaption>Contract items and the executed quantity measurement</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ Item</b> (or "add the first item" when the screen is empty).</li>
+        <li>Type the <b>description</b> exactly as it reads in the contract (reinforced concrete for slabs, red brick masonry…).</li>
+        <li>Type the <b>unit</b> (m³, m², tonne, number), the <b>quantity</b> and the <b>unit price</b>.</li>
+        <li>Repeat for every item — the contract total is worked out for you.</li>
+        <li>As work starts, record the <b>executed quantities</b> against each item — that feeds the measurement and the completion percentage.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>Copy the items from the contract in the same order and with the same numbers.</b> When the engineer or the owner asks about an item you will find it where they expect it, which is what saves time in the certificate review.</div></div>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">6</span> Payment certificates</h2>
+      <p class="lead">A certificate gathers the executed quantities, works out the deduction, retention and taxes, gives the net value, and prints a PDF you hand to the owner.</p>
+      <figure><img src="images/05-claims.jpg" alt="Certificates"><figcaption>Certificates — net, collected and outstanding</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ New certificate</b>.</li>
+        <li>The program pulls the executed quantities from the measurement — review them and fix anything recorded wrongly.</li>
+        <li>Deduction and retention are taken at the percentages you set on the project; taxes follow your setup.</li>
+        <li>Check the <b>net value</b> before saving.</li>
+        <li>Save and print the PDF — the certificate takes a serial number (C-1, C-2…) and a status: issued or paid.</li>
+      </ol>
+      <p>At the top you see a summary: total approved net, collected, and outstanding. A certificate that goes past its payment term shows in reports under "overdue certificates".</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>Review the measurement before every certificate.</b> A certificate built on a wrong quantity is painful to correct later, and the owner stops trusting the numbers.</div></div>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">7</span> Variation orders</h2>
+      <p class="lead">Any addition or omission is recorded here, and once you approve the order its value is added to the contract automatically.</p>
+      <figure><img src="images/06-changes.jpg" alt="Variation orders"><figcaption>Variation orders — original, approved and pending</figcaption></figure>
+      <ul class="dots">
+        <li><b>Original contract value.</b></li>
+        <li><b>Approved orders:</b> agreed and added to the contract.</li>
+        <li><b>Contract value after variations:</b> the number everything else is measured against.</li>
+        <li><b>Pending (awaiting approval):</b> work done and still waiting for a signature — keep an eye on it.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>A pending variation is your money in limbo.</b> Record extra work as pending and get it approved before the next certificate.</div></div>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">8</span> Materials and suppliers</h2>
+      <p class="lead">Your suppliers, the supply orders and their invoices — with the balance owed to each supplier.</p>
+      <figure><img src="images/07-suppliers.jpg" alt="Suppliers"><figcaption>Suppliers, supply orders and supplier invoices</figcaption></figure>
+      <ol class="steps">
+        <li><b>+ Supplier:</b> name, type (steel, cement, tiles…) and phone.</li>
+        <li><b>+ Supply order:</b> the supplier, the materials and the quantities — this records what you ordered.</li>
+        <li><b>+ Invoice:</b> the actual invoice and its value — this is what enters the real cost.</li>
+      </ol>
+      <p>The difference between a supply order and an invoice is the difference between "ordered" and "received and billed". The program works out each supplier's balance from the invoices.</p>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">9</span> Labour and equipment</h2>
+      <p class="lead">Workers and their day rates, equipment, and site expenses — all of it lands in the real cost.</p>
+      <figure><img src="images/08-labor.jpg" alt="Labour"><figcaption>Labour and day rates, equipment and site expenses</figcaption></figure>
+      <ol class="steps">
+        <li><b>+ Worker:</b> name, trade (carpenter, steel fixer, labourer) and day rate.</li>
+        <li><b>+ Day rate:</b> the worker, the date and the number of days — the program works out what is due.</li>
+        <li><b>+ Equipment:</b> hire or running cost of equipment.</li>
+        <li><b>+ Expense:</b> any site expense (transport, security, temporary power…).</li>
+      </ol>
+      <p>Payments to workers are recorded from the cash box, and the program shows what each one is still owed in reports.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">10</span> Cash box</h2>
+      <p class="lead">The project's money in one place: what came in from the owner, what went out, and what is left.</p>
+      <figure><img src="images/09-cash.jpg" alt="Cash box"><figcaption>Project cash box — in, paid out and balance</figcaption></figure>
+      <ul class="dots">
+        <li><b>Received from the owner:</b> advance payments and certificate payments.</li>
+        <li><b>Paid out:</b> suppliers, labour and expenses.</li>
+        <li><b>Cash balance:</b> received minus paid out.</li>
+        <li><b>Due from the owner:</b> certificates not yet collected.</li>
+      </ul>
+      <p><b>+ Payment</b> records money coming in from the owner; <b>+ Paid</b> records money going out to a supplier, a worker or an expense.</p>
+      <div class="tip"><span class="i">💡</span><div><b>Record a payment on the day it happens.</b> A cash box written up at the end of the month is a guess, and the contractor with live numbers is the one who can buy materials at the right price.</div></div>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">11</span> Reports</h2>
+      <p class="lead">Reports compare projects, break down the cost, and show what is overdue.</p>
+      <figure><img src="images/10-reports.jpg" alt="Reports"><figcaption>Reports — projects compared and cost breakdown</figcaption></figure>
+      <ul class="dots">
+        <li><b>Projects table:</b> contract, executed, profit and completion for each project, with a total row.</li>
+        <li><b>Cost breakdown for the selected project:</b> supplier invoices, labour, equipment, site expenses, and the total real cost.</li>
+        <li><b>Overdue certificates:</b> how many and how much.</li>
+        <li><b>Supplier position:</b> the balance owed to each supplier.</li>
+        <li><b>Labour dues:</b> what is still owed to each worker.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">12</span> Settings and sample data</h2>
+      <p class="lead">Settings holds a full sample project so you can see the program working, and a reset button for when you start with your own data.</p>
+      <figure><img src="images/11-settings.jpg" alt="Settings"><figcaption>Settings — sample data and reset</figcaption></figure>
+      <ol class="steps">
+        <li><b>Load sample data:</b> fills the program with a complete project (items, measurement, two certificates, suppliers, labour) — dummy data for demonstration.</li>
+        <li><b>Reset all data:</b> erases everything and leaves you with a blank program. Only use it when you really are starting over.</li>
+        <li><b>User guide:</b> opens this guide.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>Reset erases projects and everything recorded on them.</b> If you have real work in the program, do not press it — and loading the sample data replaces your data too.</div></div>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">13</span> Trial and activation</h2>
+      <p class="lead">The program runs a 7-day trial with everything enabled. After that, saving and printing stop and your data stays as it is.</p>
+      <ul class="dots">
+        <li><b>Trial:</b> 7 days from the first run, with every feature.</li>
+        <li><b>After the trial:</b> saving and printing stop until you enter an activation code.</li>
+        <li><b>Your data:</b> stays on your device untouched.</li>
+        <li><b>Buying and activation:</b> on WhatsApp with Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">14</span> FAQ</h2>
+      <div class="faq">
+        <div class="q">Where do I start?</div>
+        <div class="a">Add a project, then enter the contract items under Items &amp; measurement. Without items there is no measurement and no certificate.</div>
+        <div class="q">What is the difference between measurement and a certificate?</div>
+        <div class="a">The measurement says how much work you executed on site, in quantities. The certificate turns that into money due, after deduction, retention and taxes.</div>
+        <div class="q">Why does expected profit show 100%?</div>
+        <div class="a">Because no cost is recorded yet. Enter supplier invoices, day rates, equipment and site expenses and the figure settles.</div>
+        <div class="q">I work on sites with no internet.</div>
+        <div class="a">The program works offline and keeps data on your device. Keep a backup copy of that data.</div>
+        <div class="q">The owner asked for extra work.</div>
+        <div class="a">Record a variation order. Approved ones add to the contract value immediately; pending ones stay pending until signed.</div>
+        <div class="q">Can I run several projects at once?</div>
+        <div class="a">Yes. Each project keeps its own items, certificates, suppliers and cash box, and you switch with the selector at the top.</div>
+        <div class="q">How do I print a certificate?</div>
+        <div class="a">From the certificates screen — it prints to PDF, ready to hand to the owner.</div>
+        <div class="q">Is this for a small contractor or a company?</div>
+        <div class="a">From a contractor with one project to a company with several — the difference is the number of projects and users, and we set that up on WhatsApp before you buy.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">15</span> Support</h2>
+      <p class="lead">Any question, or a change to fit the way you work, message us on WhatsApp.</p>
+      <p><b>WhatsApp and phone:</b> +20 100 821 9417 · +20 122 290 3071<br><b>Eng. Hany Bakr</b> — business apps and systems.</p>
+      <p class="lead">This guide covers Contracts &amp; Projects version 1.0. The screens and figures in the pictures come from the sample project.</p>
+    </section>
+
+    <footer class="doc">Contracts &amp; Projects — <b>Eng. Hany Bakr</b> · +20 100 821 9417 · +20 122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

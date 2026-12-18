@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/lab/guide-en/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Lab — User Guide — Guide | Eng. Hany Bakr</title>
+<meta name="description" content="Complete illustrated guide to the Medical Lab program: patients, test orders, sample collection, results, catalogue and prices, referring doctors and commissions, invoices, reports and activation.">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">L</div>
+    <div>
+      <h1>Medical Lab — User Guide</h1>
+      <p class="sub">Patients, samples and results — step by step from the reception desk to the printed report</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="Eng. Hany Bakr"><span>Guide by Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071</span></div>
+      <div><a class="pdfbtn" href="lab-guide-en.pdf" download="medical-lab-guide-en.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Download the PDF guide</span></a></div>
+    </div>
+    <div class="meta">Guide version<b>1.0</b>December 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">Dashboard</a></li>
+      <li><a href="#s3">Patients and the patient file</a></li>
+      <li><a href="#s4">Test orders</a></li>
+      <li><a href="#s5">Sample collection and tracking</a></li>
+      <li><a href="#s6">Entering results</a></li>
+      <li><a href="#s7">Test catalogue and prices</a></li>
+      <li><a href="#s8">Referring doctors and commissions</a></li>
+      <li><a href="#s9">Invoices and collection</a></li>
+      <li><a href="#s10">Daily report</a></li>
+      <li><a href="#s11">Users and permissions</a></li>
+      <li><a href="#s12">Settings and backup</a></li>
+      <li><a href="#s13">Licence and activation</a></li>
+      <li><a href="#s14">Installing the program</a></li>
+      <li><a href="#s15">FAQ</a></li>
+      <li><a href="#s16">Support</a></li>
+    </ol>
+    <a class="toc-cta" href="https://abni-bi-edak.pages.dev/programs/lab/app/" target="_blank" rel="noopener">Open the program</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span> Overview</h2>
+      <p class="lead">The Lab program walks with you from the moment a patient walks in until the result is printed: register the patient, order the tests, take the sample, enter the result, invoice and collect — plus a daily revenue report.</p>
+      <div class="tip"><span class="i">ℹ️</span><div><b>About this guide:</b> the program's interface is in Arabic. This guide is in English and follows the screens in the same order, so you can match each step to what you see. The screenshots are the real program.</div></div>
+      <h3>The screens</h3>
+      <ul class="dots">
+        <li><b>Dashboard:</b> today's orders, samples waiting, results ready, and today's revenue.</li>
+        <li><b>Patients:</b> a file per patient with their visits and tests.</li>
+        <li><b>Test orders:</b> every order with its state — waiting for sample, sampled, in progress, ready, cancelled.</li>
+        <li><b>Sample collection:</b> the work queue, urgent first.</li>
+        <li><b>Test catalogue:</b> the tests, their prices and turnaround times.</li>
+        <li><b>Referring doctors:</b> commission percentage for each doctor.</li>
+        <li><b>Invoices:</b> what is paid and what is outstanding.</li>
+        <li><b>Reports:</b> the daily report, ready to print.</li>
+        <li><b>Users, licence and settings.</b></li>
+      </ul>
+      <h3>Three things to know before you start</h3>
+      <ul class="dots">
+        <li><b>7-day trial</b> with every feature, loaded with sample patients and orders.</li>
+        <li><b>Your data is on the device</b>, and the backup is a file you download from Settings.</li>
+        <li><b>The licence is tied to one device</b>: the device identifier is sent with the code and checked against the licence server.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Start with Settings:</b> lab name, phone, address, logo letter and currency. The name and the logo letter print on the result report you hand to the patient.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span> Dashboard</h2>
+      <p class="lead">The program opens on today's work in one screen, with the latest orders underneath.</p>
+      <figure><img src="images/01-dashboard.jpg" alt="Dashboard"><figcaption>Dashboard — today's work</figcaption></figure>
+      <table class="ref">
+        <tr><th>Figure</th><th>What it means</th></tr>
+        <tr><td>Registered patients</td><td>Patient files in the lab</td></tr>
+        <tr><td>Today's orders</td><td>Test orders taken today</td></tr>
+        <tr><td>Samples waiting</td><td>Orders whose sample has not been taken yet</td></tr>
+        <tr><td>Results ready today</td><td>Results handed to patients</td></tr>
+        <tr><td>Today's revenue</td><td>Money actually collected today</td></tr>
+      </table>
+      <p><b>New test order</b> at the top opens an order straight away, and the latest orders table shows the order number, the patient, the tests, the state and the total.</p>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span> Patients and the patient file</h2>
+      <p class="lead">Every patient gets a code and a file: name, sex, age, phone, referring doctor, and the last visit.</p>
+      <figure><img src="images/02-patients.jpg" alt="Patients"><figcaption>Patients — a file per patient</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>New patient</b> and type the name, age and phone.</li>
+        <li>Choose the <b>referring doctor</b> if the patient came on a referral — the commission is calculated against that doctor.</li>
+        <li>Save. The patient gets a code (P-0001) and a file.</li>
+      </ol>
+      <p>From the table, <b>File</b> opens the patient's history and <b>Order</b> starts a new test order for them immediately.</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span> Test orders</h2>
+      <p class="lead">The order is the centre of the work: you put the requested tests in it, and the program works out the total and raises the invoice.</p>
+      <figure><img src="images/03-orders.jpg" alt="Test orders"><figcaption>Test orders — state and payment</figcaption></figure>
+      <p>Filters: all, waiting, sampled, in progress, ready, cancelled — so you can see the queue at any moment.</p>
+      <ol class="steps">
+        <li>Press <b>New order</b> and choose the patient (or create a new file on the spot).</li>
+        <li>Choose the tests from the catalogue — each with its price.</li>
+        <li>Mark it <b>urgent</b> if it is — urgent orders come first in the collection queue.</li>
+        <li>Save — the order takes a number (ORD-0006) and an invoice is raised for it.</li>
+      </ol>
+      <p>Each order has a <b>Details</b> and a <b>Results</b> button, and the invoice column tells you paid, unpaid or partial.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">5</span> Sample collection and tracking</h2>
+      <p class="lead">The collection screen is the lab's work queue: who is waiting, who is in the lab, and who finished today.</p>
+      <figure><img src="images/04-samples.jpg" alt="Sample collection"><figcaption>Sample collection — urgent first</figcaption></figure>
+      <ul class="dots">
+        <li><b>Samples waiting:</b> each with a <b>Take sample</b> button — the order moves to "sample taken".</li>
+        <li><b>Samples in the lab:</b> with <b>Start analysis</b> and <b>Results</b> buttons.</li>
+        <li><b>Recently cancelled orders:</b> kept visible for review.</li>
+        <li>The list is sorted urgent first, so the technician knows which sample to start with.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">6</span> Entering results</h2>
+      <p class="lead">From the Results button beside any order you enter the result of each test, and the program marks the order ready.</p>
+      <ul class="dots">
+        <li>The catalogue records the <b>number of parameters</b> per test — you enter one result per parameter (a complete blood count has 5, for example).</li>
+        <li>When you finish, the order becomes <b>ready</b> and appears in today's results.</li>
+        <li>The result prints on a report carrying the lab name, the logo letter, the patient's details and the referring doctor.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Enter results as the analyser finishes, not at the end of the day.</b> A patient waiting at the counter is a patient who may not come back.</div></div>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">7</span> Test catalogue and prices</h2>
+      <p class="lead">The catalogue is the list of tests you offer: code, name, section, number of parameters, price and turnaround time.</p>
+      <figure><img src="images/05-catalog.jpg" alt="Catalogue"><figcaption>Test catalogue — prices and turnaround times</figcaption></figure>
+      <table class="ref">
+        <tr><th>Column</th><th>What it means</th></tr>
+        <tr><td>Code</td><td>The test's abbreviation (CBC, FBS, HBA1C…)</td></tr>
+        <tr><td>Section</td><td>Haematology, chemistry, hormones, other</td></tr>
+        <tr><td>Parameters</td><td>How many results you enter for this test</td></tr>
+        <tr><td>Price</td><td>The patient price</td></tr>
+        <tr><td>Turnaround</td><td>Same day, within one day, within two days</td></tr>
+        <tr><td>Used in</td><td>How many orders used this test</td></tr>
+      </table>
+      <p><b>New test</b> adds one, <b>Edit</b> changes the price or the turnaround, and <b>Delete</b> removes it from the catalogue.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">8</span> Referring doctors and commissions</h2>
+      <p class="lead">Every doctor who refers patients has a commission percentage on the total of their patients' tests.</p>
+      <figure><img src="images/06-doctors.jpg" alt="Referring doctors"><figcaption>Referring doctors — percentage and commission due</figcaption></figure>
+      <ul class="dots">
+        <li><b>Doctor, speciality and phone.</b></li>
+        <li><b>Percentage:</b> the commission rate (10%, 15%…).</li>
+        <li><b>Orders and total tests:</b> what the doctor brought in.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">9</span> Invoices and collection</h2>
+      <p class="lead">Every order has an invoice, and the invoice screen shows what is paid and what is still owed.</p>
+      <figure><img src="images/07-invoices.jpg" alt="Invoices"><figcaption>Invoices — paid and outstanding</figcaption></figure>
+      <p>An invoice is created with the order and marked paid, unpaid or partial from the order screen. Outstanding balances stay visible here so nothing is forgotten at the end of the month.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">10</span> Daily report</h2>
+      <p class="lead">A daily report ready to print: orders, revenue, collections and the work done.</p>
+      <figure><img src="images/08-reports.jpg" alt="Reports"><figcaption>The daily report</figcaption></figure>
+      <p>Use it at the end of the shift to close the day with the cash box, and to see how much of the day is still unpaid.</p>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">11</span> Users and permissions</h2>
+      <p class="lead">Add the receptionist, the technician and the doctor, each with a role.</p>
+      <figure><img src="images/09-users.jpg" alt="Users"><figcaption>Users and permissions</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">12</span> Settings and backup</h2>
+      <p class="lead">Settings holds the lab's identity and the backup file.</p>
+      <figure><img src="images/10-settings.jpg" alt="Settings"><figcaption>Settings — lab details and backup</figcaption></figure>
+      <ul class="dots">
+        <li><b>Lab name, phone, address, logo letter and currency</b> — the name and logo letter print on the result report.</li>
+        <li><b>Backup:</b> download a copy of the data as a file and restore from it when needed.</li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>Your data is on the device.</b> Download a backup file regularly and keep it somewhere else — a lab's patient history is not something you want to lose.</div></div>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">13</span> Licence and activation</h2>
+      <p class="lead">The licence is tied to one device, and the device identifier travels with your code.</p>
+      <figure><img src="images/11-license.jpg" alt="Licence"><figcaption>The licence screen</figcaption></figure>
+      <ol class="steps">
+        <li>Open the licence screen and copy the <b>device identifier</b>.</li>
+        <li>Send it on WhatsApp to <b>+20 100 821 9417</b> or <b>+20 122 290 3071</b>.</li>
+        <li>Type the code you receive and activate.</li>
+      </ol>
+      <p>The trial runs 7 days with every feature; after that the program locks until activation, and your data stays as it is.</p>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">14</span> Installing the program</h2>
+      <p class="lead">The program runs in the browser and installs to the home screen or the desktop so it opens in its own window.</p>
+      <ul class="dots">
+        <li><b>Android (Chrome):</b> three dots → <b>Add to Home screen</b>.</li>
+        <li><b>iPhone (Safari):</b> <b>Share</b> → <b>Add to Home Screen</b>.</li>
+        <li><b>Computer (Chrome / Edge):</b> the install icon in the address bar, or the browser menu → <b>Install</b>.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">15</span> FAQ</h2>
+      <div class="faq">
+        <div class="q">Where do I start on the first day?</div>
+        <div class="a">Settings first (lab name, phone, logo letter, currency), then the test catalogue with your prices and turnaround times, then register patients and take orders.</div>
+        <div class="q">How does an order move through the lab?</div>
+        <div class="a">Waiting for sample → sample taken → in progress → ready. The collection screen moves it forward with one button per step.</div>
+        <div class="q">How do doctor commissions work?</div>
+        <div class="a">Each referring doctor has a percentage, and the program totals the tests of that doctor's patients to show the commission due.</div>
+        <div class="q">Can I print a result for the patient?</div>
+        <div class="a">Yes — the result prints on a report with the lab name, logo letter, patient details and referring doctor.</div>
+        <div class="q">What if a test has several parameters?</div>
+        <div class="a">The catalogue records how many parameters each test has, and you enter a result for each one.</div>
+        <div class="q">Can I move the licence to another computer?</div>
+        <div class="a">The licence is tied to one device. Talk to us before changing the computer so the licence is moved properly.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s16">
+      <h2><span class="n">16</span> Support</h2>
+      <p class="lead">Any question about setup, activation or a feature you need, message us on WhatsApp.</p>
+      <p><b>WhatsApp and phone:</b> +20 100 821 9417 · +20 122 290 3071<br><b>Eng. Hany Bakr</b> — business apps and systems.</p>
+      <p class="lead">This guide covers the Lab program version 1.0. The screens and figures in the pictures come from the sample data in the program.</p>
+    </section>
+
+    <footer class="doc">Medical Lab — <b>Eng. Hany Bakr</b> · +20 100 821 9417 · +20 122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+/* Light theme for abni-bi-edak public pages.
+   Dark is the default design; light is applied with html[data-theme="light"]. */
+html[data-theme="light"]{
+  --bg:#f4f7fc;
+  --ink:#0b1524;
+  --muted:#54637a;
+  --line:rgba(12,23,42,.13);
+  color-scheme:light;
+  background:var(--bg);
+}
+html[data-theme="light"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,
+html[data-theme="light"] h4,html[data-theme="light"] b,html[data-theme="light"] strong{color:var(--ink)}
+html[data-theme="light"] p,html[data-theme="light"] li,html[data-theme="light"] .lead{color:#26374d}
+html[data-theme="light"] .muted,html[data-theme="light"] .small,html[data-theme="light"] .tiny{color:var(--muted)}
+
+/* soft surfaces that were translucent white on dark */
+html[data-theme="light"] .nav nav a:hover,
+html[data-theme="light"] .menu-btn,
+html[data-theme="light"] .drawer a,
+html[data-theme="light"] .btn.ghost,
+html[data-theme="light"] .stat,
+html[data-theme="light"] .ring2,
+html[data-theme="light"] .photo,
+html[data-theme="light"] .chip,
+html[data-theme="light"] .step,
+html[data-theme="light"] .copy,
+html[data-theme="light"] .q,
+html[data-theme="light"] .navdd .dd-btn,
+html[data-theme="light"] .dd,
+html[data-theme="light"] .dd-car,
+html[data-theme="light"] .bundle .names span,
+html[data-theme="light"] .card .meta{
+  background:rgba(12,23,42,.045);
+  border-color:var(--line);
+}
+html[data-theme="light"] .navdd .dd-btn:hover,
+html[data-theme="light"] .navdd--nav .dd-btn:hover,
+html[data-theme="light"] .btn.ghost:hover,
+html[data-theme="light"] .chip:hover,
+html[data-theme="light"] .copy:hover{background:rgba(12,23,42,.09)}
+
+/* solid cards and panels */
+html[data-theme="light"] .card,
+html[data-theme="light"] .app,
+html[data-theme="light"] .price,
+html[data-theme="light"] .solo,
+html[data-theme="light"] .once,
+html[data-theme="light"] .app-trial,
+html[data-theme="light"] .app-note,
+html[data-theme="light"] .bundle,
+html[data-theme="light"] .faq,
+html[data-theme="light"] .pcard,
+html[data-theme="light"] .pbody{
+  background:#fff;
+  border-color:var(--line);
+  box-shadow:0 2px 12px rgba(12,23,42,.06);
+}
+html[data-theme="light"] .card::after{opacity:.35}
+html[data-theme="light"] .ico{background:rgba(34,197,94,.14)}
+html[data-theme="light"] footer a{color:#26374d}
+html[data-theme="light"] footer{border-top-color:var(--line)}
+
+/* form controls */
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+  background:#fff;color:var(--ink);border-color:var(--line)
+}
+
+/* the fixed switcher */
+.ui-switch{position:fixed;inset-inline-start:12px;top:12px;z-index:99999;display:flex;gap:6px;
+  font-family:Cairo,Tahoma,Arial,sans-serif;direction:ltr}
+.ui-switch button{width:auto;min-width:40px;height:36px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(10,16,28,.72);color:#eaf1ff;font:800 12.5px/1 Cairo,Tahoma,Arial,sans-serif;cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+html[data-theme="light"] .ui-switch button{background:#fff;color:#0b1524;border-color:rgba(12,23,42,.16);
+  box-shadow:0 4px 14px rgba(12,23,42,.10)}
+.ui-switch button:active{transform:scale(.96)}
+@media(max-width:520px){.ui-switch{top:8px;inset-inline-start:8px}.ui-switch button{height:34px;min-width:36px;font-size:13.8px}}
+
+/* contrast fixes found on a real screen */
+html[data-theme="light"] .nav a,
+html[data-theme="light"] .nav nav a,
+html[data-theme="light"] .dd-btn,
+html[data-theme="light"] .dd-sub,
+html[data-theme="light"] .app-tag,
+html[data-theme="light"] .app-note,
+html[data-theme="light"] .chip,
+html[data-theme="light"] .copy,
+html[data-theme="light"] .q .a{color:#2b3b52 !important}
+html[data-theme="light"] .btn.ghost,
+html[data-theme="light"] .btn.ghost *{color:#1b2a3f !important}
+html[data-theme="light"] .hero-badge,
+html[data-theme="light"] .badge,
+html[data-theme="light"] .pill{background:rgba(12,23,42,.06) !important;color:#1b2a3f !important}
+html[data-theme="light"] .stat .v,html[data-theme="light"] .stat b{color:#0b1524 !important}
+html[data-theme="light"] .ticker,html[data-theme="light"] .marquee{background:#eef3fa !important;color:#3a4b63 !important}
+html[data-theme="light"] .grad-text{filter:none}
+
+/* brand block: credit line + WhatsApp */
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.brand-credit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.brand-credit .bc-line{font:800 12px/1.5 Cairo,Tahoma,Arial,sans-serif;color:var(--muted)}
+.brand-credit .bc-wa{display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.35);border-radius:999px;
+  padding:3px 9px;font:800 11.5px/1.4 Cairo,Tahoma,Arial,sans-serif;color:var(--ink);direction:ltr}
+.brand-credit .bc-num{font-weight:900;letter-spacing:.2px}
+.brand-credit .bc-sep{opacity:.5}
+html[data-theme="light"] .brand-credit .bc-wa{background:rgba(37,211,102,.14);border-color:rgba(37,150,90,.35);color:#0b1524}
+html[data-theme="light"] .brand-credit .bc-line{color:#4a5a72}
+.bc-logo{height:44px;width:auto;display:block;margin-bottom:4px}
+html[lang="en"] .brand-credit .l-ar{display:none}
+html:not([lang="en"]) .brand-credit .l-en{display:none}
+@media(max-width:520px){
+  .brand-credit .bc-line{font-size:12.6px}
+  .brand-credit .bc-wa{font-size:12.1px;padding:2px 7px;gap:4px}
+}
+
+/* header breathing room + phone stacking (brand → credit → whatsapp) */
+.nav{padding-top:8px}
+.nav .brand{gap:6px;line-height:1.25}
+.nav .brand small{display:block;margin-top:2px}
+.brand-credit{row-gap:4px}
+.ui-switch{top:10px}
+@media(max-width:760px){
+  .nav{padding-top:44px}          /* clear the fixed theme button */
+  .nav .w.in{gap:8px}
+  .brand-credit{flex-direction:column;align-items:flex-start;gap:5px}
+  .brand-credit .bc-wa{width:100%;justify-content:center;padding:5px 10px;font-size:12.6px}
+}
+@media(max-width:430px){
+  .brand-credit .bc-line{font-size:12.1px}
+  .brand-credit .bc-num{font-size:12.1px}
+  .nav .brand span{font-size:17.2px}
+}
+
+/* let the header grow so the brand block never clips */
+.nav{height:auto!important;min-height:92px;padding-top:12px;padding-bottom:8px}
+.nav .w.in{height:auto!important;align-items:center}
+@media(max-width:760px){
+  .nav{min-height:0;padding-top:46px;padding-bottom:10px}
+  .hero{padding-top:150px}
+}
+@media(max-width:430px){ .hero{padding-top:165px} }
+
+/* header brand block: one row on desktop (credit + WhatsApp beside), stacked on phone */
+.brand{display:flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:1.25}
+.brand-credit{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 10px;margin-top:2px}
+@media(max-width:760px){
+  .brand-credit{flex-direction:column;align-items:flex-end;gap:4px}
+}
+/* keep page content clear of the (now taller) fixed header */
+.hero{padding-top:calc(var(--navh, 96px) + 70px)!important}
+
+/* phone: keep the floating switch off the news strip */
+@media(max-width:760px){ .ticker{margin-top:48px!important} }
+
+/* phone: no floating program pill over the brand (the hero already has its own CTA) */
+@media(max-width:760px){ .navprog{display:none!important} }
+/* phone: news strip gets breathing room and soft edges instead of a hard chop */
+@media(max-width:760px){
+  .ticker{padding-inline:0!important;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+  .ticker .ticker-track{gap:26px!important;padding:15px 18px!important}
+  .ticker .ticker-track > span{font-size:14.9px!important}
+  .ticker .wa-pair{display:inline-flex;align-items:center;gap:10px}
+  .ticker .wa-pair a{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px}
+}
+
+/* phone: the news strip stops scrolling and becomes a tidy wrapped line with real side padding */
+@media(max-width:760px){
+  .ticker{overflow:visible!important;border-block:1px solid var(--line);
+    -webkit-mask-image:none!important;mask-image:none!important}
+  .ticker .ticker-track{animation:none!important;width:auto!important;display:block!important;
+    padding:12px 18px!important;text-align:center}
+  .ticker .ticker-track > span{white-space:normal!important;font-size:14.9px!important;line-height:1.8;display:block}
+  .ticker .ticker-track > span[aria-hidden="true"]{display:none!important}
+  .ticker .ticker-track > span::before{display:none}
+  .ticker .wa-pair{display:flex!important;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
+  .ticker .wa-pair a{margin:0!important;font-size:14.9px!important}
+}
+@media(max-width:760px){
+  .ticker{margin-top:0!important}
+  .ticker .ticker-track span::before{display:none!important}
+}
+@media(max-width:760px){ .ticker .ticker-track *::before,.ticker .ticker-track *::after{content:none!important} }
+
+/* header small mark slot (46px) + hero medallion slot */
+.brand .logo.has-mark{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;
+  width:46px;height:46px;display:grid;place-items:center;overflow:visible}
+.brand .logo.has-mark img.brand-mark{width:46px;height:46px;object-fit:contain;display:block}
+.hero-medallion{display:block;width:190px;height:190px;object-fit:contain;margin:0 auto 18px}
+@media(max-width:760px){
+  .brand .logo.has-mark,.brand .logo.has-mark img.brand-mark{width:44px;height:44px}
+  .hero-medallion{width:150px;height:150px;margin-bottom:14px}
+}
+
+/* designer medallion in the hero text column */
+.hero-medallion{width:120px;height:120px;object-fit:contain;display:block;margin:0 0 14px}
+@media(max-width:760px){ .hero-medallion{width:96px;height:96px;margin-bottom:10px} }
+
+/* fix: الدواير العائمة فوق صورة الهيرو — النص كان غامق على خلفية غامقة في الثيم الفاتح */
+[data-theme="light"] .float,
+[data-theme="light"] .float span,
+[data-theme="light"] .float b,
+[data-theme="light"] .float strong{color:#F7FAFF!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+[data-theme="light"] .float{background:rgba(9,15,26,.92)!important;border:1px solid rgba(255,255,255,.14)!important}

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/alum/guide-en/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aluminium &amp; Kitchen Workshop — User Guide — Guide | Eng. Hany Bakr</title>
+<meta name="description" content="Complete illustrated guide to the Aluminium and Kitchen Workshop program: job orders, measurement sheet, materials and waste, quotes, stock, customers, accounts, reports and activation.">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">A</div>
+    <div>
+      <h1>Aluminium &amp; Kitchen Workshop — User Guide</h1>
+      <p class="sub">Job orders, measurements and quotes — step by step from the customer call to installation</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="Eng. Hany Bakr"><span>Guide by Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071</span></div>
+      <div><a class="pdfbtn" href="alum-guide-en.pdf" download="aluminium-workshop-guide-en.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Download the PDF guide</span></a></div>
+    </div>
+    <div class="meta">Guide version<b>1.0</b>December 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">Setting up the workshop</a></li>
+      <li><a href="#s3">Home</a></li>
+      <li><a href="#s4">A new job order</a></li>
+      <li><a href="#s5">The measurement sheet</a></li>
+      <li><a href="#s6">Job orders and stages</a></li>
+      <li><a href="#s7">Customers</a></li>
+      <li><a href="#s8">Stock</a></li>
+      <li><a href="#s9">Accounts</a></li>
+      <li><a href="#s10">Reports</a></li>
+      <li><a href="#s11">On a phone</a></li>
+      <li><a href="#s12">Trial and activation</a></li>
+      <li><a href="#s13">FAQ</a></li>
+      <li><a href="#s14">Support</a></li>
+    </ol>
+    <a class="toc-cta" href="https://alum-765.pages.dev" target="_blank" rel="noopener">Open the program</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span> Overview</h2>
+      <p class="lead">Aluminium &amp; Kitchen Workshop takes a job order from the customer's first phone call to the day the window is installed: the measurement, the materials and profile lengths the job needs, the cost, the price, the payments, and the stage the job has reached.</p>
+      <p>The point of the program is the measurement sheet. Instead of pricing a window from memory, you enter the opening's width and height and the program works out the profile metres, the mesh area, the glass, and the accessories (lock, hinges, silicone, rivets) — with waste included — and turns that into a cost and a quote.</p>
+      <div class="tip"><span class="i">ℹ️</span><div><b>About this guide:</b> the program's interface is in Arabic. This guide is in English and follows the screens in the same order, so you can match each step to what you see. The screenshots are the real program.</div></div>
+      <h3>What is inside</h3>
+      <ul class="dots">
+        <li><b>Home:</b> jobs in progress, deliveries this month, sales, what customers owe, and anything that needs attention.</li>
+        <li><b>Job orders:</b> every order with its stage, area, total and balance.</li>
+        <li><b>Customers:</b> the customer and their orders.</li>
+        <li><b>Stock:</b> profiles, mesh, glass and accessories with prices and quantities.</li>
+        <li><b>Accounts:</b> payments collected, workshop expenses, and what is still owed.</li>
+        <li><b>Reports:</b> sales, cost (materials + labour + waste), expected profit and net.</li>
+        <li><b>Settings:</b> workshop name and phone, quote terms, waste %, profit %, labour rate.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Set the workshop up before the first order:</b> name, phone, address, your quote terms, and the prices of the materials in Stock. The quote that goes to the customer carries that name and those terms, and the price comes from those material prices.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span> Setting up the workshop</h2>
+      <p class="lead">Settings is short and everything depends on it: the identity on the quote, and the three numbers the costing runs on.</p>
+      <figure><img src="images/08-settings.jpg" alt="Settings"><figcaption>Settings — workshop details, quote terms and costing figures</figcaption></figure>
+      <table class="ref">
+        <tr><th>Setting</th><th>What it does</th></tr>
+        <tr><td>Workshop name / owner / phone / address</td><td>Prints on the quote you hand or send to the customer</td></tr>
+        <tr><td>Quote terms</td><td>Free text under the quote — price validity, deposit, installation range</td></tr>
+        <tr><td>Waste %</td><td>Extra material added to every order (7% by default)</td></tr>
+        <tr><td>Profit %</td><td>Mark-up on the material cost (25% by default)</td></tr>
+        <tr><td>Labour rate</td><td>Manufacturing cost per square metre (180 by default)</td></tr>
+      </table>
+      <p>The stock screen already comes loaded with profiles, mesh, glass, locks, hinges, silicone, rivets, motors and powder coating, with prices and quantities — change the prices to yours.</p>
+      <p>Under Settings you also find the <b>backup</b>: the data sits on this device only, so download a copy every week and keep it on WhatsApp or Google Drive. Restoring from the file brings everything back if the browser is cleared or you change device.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>Check the prices in Stock before the first quote.</b> The order total is built from those material prices. If they are left at zero or at someone else's prices, the quote comes out wrong — or at zero.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span> Home</h2>
+      <p class="lead">The home screen is the workshop in one look: what is running, what is being delivered, and what you are owed.</p>
+      <figure><img src="images/02-order.jpg" alt="Order sheet"><figcaption>The saved order — measurement breakdown, cost and payment</figcaption></figure>
+      <ul class="dots">
+        <li><b>Jobs in progress</b> and <b>deliveries this month</b>.</li>
+        <li><b>Sales this month</b> and <b>due from customers</b>.</li>
+        <li><b>Latest job orders</b> with the customer, stage and balance — tap one to open it.</li>
+        <li><b>Needs your attention:</b> late jobs or short stock, when there are any.</li>
+        <li><b>The month in two lines:</b> sales, cost, expected profit, collected, workshop expenses, and the net after expenses.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span> A new job order</h2>
+      <p class="lead">One window, one order line: the customer, the opening, and what goes into it. The program does the arithmetic.</p>
+      <figure><img src="images/01-neworder.jpg" alt="New job order"><figcaption>A new job order — customer, opening and item details</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ Job order</b> in the top bar.</li>
+        <li>Choose an existing customer, or type a new name and address.</li>
+        <li>Set the order date and the promised delivery date.</li>
+        <li>Type the item: for example <b>bedroom window</b>.</li>
+        <li>Enter the <b>width and height</b> of the opening.</li>
+        <li>Choose the colour, the mesh type and the glass type.</li>
+        <li>Add the notes that matter on site ("customer wants grey, install after painting").</li>
+        <li>Save — the order is created and its measurement sheet opens.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>Measure twice, enter once.</b> The width and height you type here drive the profile metres, the mesh area and the glass — a wrong number here is a wrong quote and a wrong cut list.</div></div>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">5</span> The measurement sheet</h2>
+      <p class="lead">This is the heart of the program: the order turned into quantities of material, with waste, cost and price.</p>
+      <figure><img src="images/02-order.jpg" alt="Measurement sheet"><figcaption>The measurement sheet — quantities per material and the total</figcaption></figure>
+      <table class="ref">
+        <tr><th>Column</th><th>What it means</th></tr>
+        <tr><td>Material</td><td>Profile, mesh, lock, hinges, silicone, rivets — from your stock list</td></tr>
+        <tr><td>Unit</td><td>Metre, m², piece</td></tr>
+        <tr><td>Required quantity</td><td>Worked out from the opening's size, plus the waste percentage</td></tr>
+        <tr><td>Available in stock</td><td>What you have — so you know before you promise a delivery date</td></tr>
+      </table>
+      <p>Under the sheet: <b>Print the quote</b>, <b>Send a summary on WhatsApp</b>, <b>Edit</b> and <b>Delete the order</b>, and a payments section with <b>+ Record a payment</b>.</p>
+      <div class="tip"><span class="i">💡</span><div><b>Send the quote on WhatsApp from the order.</b> The customer gets the same numbers you have, and the price discussion happens before the workshop starts cutting.</div></div>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">6</span> Job orders and stages</h2>
+      <p class="lead">Every order with its stage, area, total and remaining balance — and filters for what you need to see today.</p>
+      <figure><img src="images/03-orders.jpg" alt="Job orders"><figcaption>Job orders — stage, area, total and balance</figcaption></figure>
+      <ul class="dots">
+        <li><b>Filters:</b> running, still has a balance, delivered, and all.</li>
+        <li><b>Columns:</b> order number, customer, date, area in m², total, balance and stage.</li>
+        <li><b>Stage:</b> the order starts at measurement and moves forward as the work moves — measurement, manufacturing, ready, installed, delivered.</li>
+        <li><b>Open</b> any order to see its sheet, print it again or record a payment.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Move the stage on the day it changes.</b> A workshop that knows exactly which jobs are still at measurement is a workshop that does not miss a delivery date.</div></div>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">7</span> Customers</h2>
+      <p class="lead">Every customer with their orders, their total and what they still owe.</p>
+      <figure><img src="images/04-customers.jpg" alt="Customers"><figcaption>Customers and their orders</figcaption></figure>
+      <p>When you take a new order you can type a new customer straight into the order, and they appear here with their address and phone.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">8</span> Stock</h2>
+      <p class="lead">Profiles, mesh, glass and accessories with price and quantity — the numbers the costing runs on.</p>
+      <figure><img src="images/05-stock.jpg" alt="Stock"><figcaption>Stock — profiles, glass and accessories with prices and quantities</figcaption></figure>
+      <ul class="dots">
+        <li><b>Categories:</b> aluminium profiles, mesh, glass, accessories, paint.</li>
+        <li><b>Price and quantity</b> per item, with the unit (metre, m², piece).</li>
+        <li><b>Receive</b> adds quantity when a delivery arrives; <b>Edit</b> changes the price.</li>
+        <li>The order sheet reads these prices and quantities, so keeping them right keeps quotes right.</li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>Update the price when the supplier raises it.</b> Old material prices mean every new quote is under-priced, and you only find out when the job is finished.</div></div>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">9</span> Accounts</h2>
+      <p class="lead">What came in, what the workshop spent, and what is still owed to you.</p>
+      <figure><img src="images/06-accounts.jpg" alt="Accounts"><figcaption>Accounts — collections, expenses and what customers owe</figcaption></figure>
+      <ul class="dots">
+        <li><b>Sales, collected, expenses</b> for the month.</li>
+        <li><b>Expected net</b> after expenses.</li>
+        <li><b>Workshop expenses:</b> <b>+ Expense</b> for electricity, rent, paint, transport — anything you pay out.</li>
+        <li><b>Collections this month:</b> the payments received, with the date and the order.</li>
+        <li><b>Due from customers:</b> the balances still open.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Record the deposit the day you take it.</b> Then "due from customers" is real money you can chase, not a guess.</div></div>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">10</span> Reports</h2>
+      <p class="lead">The month in numbers: what you sold, what it cost, and what you actually made.</p>
+      <figure><img src="images/07-reports.jpg" alt="Reports"><figcaption>Reports — sales, cost and expected profit</figcaption></figure>
+      <table class="ref">
+        <tr><th>Figure</th><th>What it means</th></tr>
+        <tr><td>Total sales</td><td>All orders in the period</td></tr>
+        <tr><td>Total cost</td><td>Materials + labour + waste</td></tr>
+        <tr><td>Expected profit</td><td>Sales minus cost</td></tr>
+        <tr><td>Collected from customers</td><td>Payments received</td></tr>
+        <tr><td>Workshop expenses</td><td>Rent, electricity, paint, transport…</td></tr>
+        <tr><td>Net after expenses</td><td>What the workshop actually keeps</td></tr>
+      </table>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">11</span> On a phone</h2>
+      <p class="lead">The program runs on a phone in the workshop or at the customer's door, which is where you take the measurement anyway.</p>
+      <figure><img src="images/09-mobile.jpg" alt="On a phone"><figcaption>The program on a phone</figcaption></figure>
+      <p>You can install it on the home screen so it opens in its own window: on Android use <b>Add to Home screen</b> from the Chrome menu, on iPhone use <b>Share → Add to Home Screen</b>.</p>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">12</span> Trial and activation</h2>
+      <p class="lead">The program runs a 7-day trial with every feature. After that, saving and printing stop and your data stays as it is.</p>
+      <ul class="dots">
+        <li><b>Trial:</b> 7 days from the first run.</li>
+        <li><b>Activation:</b> a code from Eng. Hany Bakr on WhatsApp — +20 100 821 9417 · +20 122 290 3071.</li>
+        <li><b>Your data:</b> stays on your device; activation does not touch it.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">13</span> FAQ</h2>
+      <div class="faq">
+        <div class="q">The order total came out zero or very low. Why?</div>
+        <div class="a">The total is built from the material prices in Stock and the profit percentage in Settings. Set your prices first, then check the total on the order before you send the quote. If a discount is larger than the order, the program shows a red warning and the total drops to zero — that is a warning, not a fault.</div>
+        <div class="q">What are the width and height in?</div>
+        <div class="a">Centimetres, as you measure the opening on site: a window 240 wide and 260 high gives 6.24 m². Check the first order's result against a window you have already priced by hand — that is the fastest way to confirm the program matches how you work.</div>
+        <div class="q">Can I put more than one window in an order?</div>
+        <div class="a">Each order line carries one opening with its own colour, mesh and glass. For a flat with several windows, create an order per opening for the same customer, or add lines in the same order.</div>
+        <div class="q">How do I send the quote to the customer?</div>
+        <div class="a">Open the order and use <b>Send a summary on WhatsApp</b>, or <b>Print the quote</b> for a paper copy.</div>
+        <div class="q">Does it tell me if I have enough material?</div>
+        <div class="a">Yes — the measurement sheet shows the available quantity in stock beside each required quantity, so you see a shortage before you promise a date.</div>
+        <div class="q">Does it work without internet?</div>
+        <div class="a">Yes, and the data stays on your device. Keep a copy of your data regularly.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">14</span> Support</h2>
+      <p class="lead">Any question, or a change to fit the way your workshop works, message us on WhatsApp.</p>
+      <p><b>WhatsApp and phone:</b> +20 100 821 9417 · +20 122 290 3071<br><b>Eng. Hany Bakr</b> — business apps and systems.</p>
+      <p class="lead">This guide covers Aluminium &amp; Kitchen Workshop version 1.0. The screens and figures in the pictures come from a test order in the program.</p>
+    </section>
+
+    <footer class="doc">Aluminium &amp; Kitchen Workshop — <b>Eng. Hany Bakr</b> · +20 100 821 9417 · +20 122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

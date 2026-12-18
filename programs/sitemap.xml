@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/voice-invoice/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-voice.jpg</image:loc>
+      <image:title>الفاتورة بالصوت — شاشة التطبيق</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/erp/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/kasir/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-kasir.jpg</image:loc>
+      <image:title>كاشير ومخزن — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/eyada/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-eyada.jpg</image:loc>
+      <image:title>برنامج العيادة — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/gym/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-gym.jpg</image:loc>
+      <image:title>برنامج الجيم — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/santer/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-santer.jpg</image:loc>
+      <image:title>برنامج السنتر التعليمي — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/pharmacy/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-pharmacy.jpg</image:loc>
+      <image:title>برنامج الصيدلية — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/hadana/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-hadana.jpg</image:loc>
+      <image:title>برنامج الحضانة — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/warsha/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-warsha.jpg</image:loc>
+      <image:title>برنامج الورشة — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/resto/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-resto.jpg</image:loc>
+      <image:title>برنامج المطعم/الكافيه — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/laundry/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-laundry.jpg</image:loc>
+      <image:title>برنامج المغسلة — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/aqar/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-aqar.jpg</image:loc>
+      <image:title>برنامج مكتب العقارات — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/asnan/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-asnan.jpg</image:loc>
+      <image:title>برنامج عيادة الأسنان — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/mobile/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-mobile.jpg</image:loc>
+      <image:title>برنامج محل الموبايلات — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/hardware/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-hardware.jpg</image:loc>
+      <image:title>برنامج محل الحدايد — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/optics/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-optics.jpg</image:loc>
+      <image:title>برنامج محل النظارات — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/smarket/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-smarket.jpg</image:loc>
+      <image:title>برنامج السوبر ماركت — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/clothing/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-clothing.jpg</image:loc>
+      <image:title>برنامج محل الملابس — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/maktaba/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-maktaba.jpg</image:loc>
+      <image:title>برنامج المكتبة — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/pitch/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-pitch.jpg</image:loc>
+      <image:title>برنامج حجز الملاعب — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/siyana/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-siyana.jpg</image:loc>
+      <image:title>برنامج مركز الصيانة — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/travel/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-travel.jpg</image:loc>
+      <image:title>برنامج مكتب السفريات — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/bosma/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-bosma.jpg</image:loc>
+      <image:title>نظام الحضور والانصراف بالـQR — بصمة الموبايل — شاشة البرنامج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/hr/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/shot-hr.jpg</image:loc>
+      <image:title>برنامج إدارة الموارد البشرية HR على Excel — لوحة التحكم</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/makhzan/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/makhzan-cover.svg</image:loc>
+      <image:title>نظام المخزون — أصناف واستلام وصرف وتحويل وجرد وتقارير</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://abni-bi-edak.pages.dev/programs/professor/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://abni-bi-edak.pages.dev/professor-cover.svg</image:loc>
+      <image:title>نظام البروفسير — محاسبة: قيود وميزان مراجعة وميزانية وضرائب وتقارير</image:title>
+    </image:image>
+  </url>
+</urlset>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d6b5f">
+<title>نظام إدارة المبيعات والمشتريات والمخزون + النظام الذكي | م. هاني بكر</title>
+<meta name="description" content="نظام واحد لإدارة المبيعات والمشتريات والمخزون مع طبقة ذكية للتنبيهات والتحليلات وتوقع المبيعات — عرض تجريبي ببيانات حقيقية من م. هاني بكر.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--b:#0d6b5f;--b2:#14a08c;--ink:#0f2b26;--muted:#5b6b66;--bg:#f2f6f5;--line:#e4ebe9;--warn:#c98a1b;--bad:#b3261e;--ok:#12633a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:linear-gradient(170deg,#0b3b34,#0d6b5f 55%,#0f7a6c);color:#eaf6f3;padding:18px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 6px 12px;border-bottom:1px solid rgba(255,255,255,.16)}
+.brand .mark{width:42px;height:42px;border-radius:13px;background:#14a08c;display:grid;place-items:center;font-weight:900;font-size:20px;color:#04231d}
+.brand b{display:block;font-size:15px;line-height:1.3}
+.brand span{display:block;font-size:11.5px;opacity:.8}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:12px;font-size:14.5px;font-weight:800;color:#d6ece7;transition:.15s}
+.nav a:hover{background:rgba(255,255,255,.08)}
+.nav a.on{background:#fff;color:var(--b)}
+.side .foot{margin-top:auto;font-size:11.5px;line-height:1.8;opacity:.85;padding:10px 6px 0;border-top:1px solid rgba(255,255,255,.16)}
+.side .foot b{display:block;font-size:12.5px}
+.main{padding:16px 16px 90px;max-width:1180px;width:100%;min-width:0}
+.page-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 0 14px}
+.page-h h1{font-size:22px;margin:0;font-weight:900}
+.page-h p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.card{background:#fff;border-radius:18px;padding:15px;box-shadow:0 6px 18px rgba(15,43,38,.06);margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.card-h h2{font-size:15.5px;margin:0;font-weight:900}
+.grid.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border-radius:16px;padding:13px 14px;box-shadow:0 6px 18px rgba(15,43,38,.06);border-right:4px solid #cfe0dc}
+.kpi.ok{border-right-color:#2fa37a}.kpi.warn{border-right-color:#e0a92c}.kpi.bad{border-right-color:#d5524a}
+.k-l{font-size:12.5px;color:var(--muted);font-weight:800}
+.k-v{font-size:20px;font-weight:900;margin-top:4px;letter-spacing:-.2px}
+.k-s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rowline:last-child{border-bottom:0}
+.rowline b{font-weight:900}
+.muted{color:var(--muted)}.tiny{font-size:11.5px}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:900;background:#eef4f2;color:var(--b);white-space:nowrap}
+.chip.ok{background:#e7f6ee;color:var(--ok)}.chip.warn{background:#fdf3e0;color:#8a5c0a}.chip.bad{background:#fdeceb;color:var(--bad)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:right;font-size:12px;color:var(--muted);font-weight:800;padding:8px 6px;border-bottom:2px solid #eef2f1;white-space:nowrap}
+.tbl td{padding:10px 6px;border-bottom:1px solid #eef2f1;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{padding:9px 15px;border-radius:999px;border:1.5px solid #cfe0dc;background:#f2f8f7;font:inherit;font-size:14px;font-weight:800;color:var(--b);cursor:pointer}
+.tab.on{background:var(--b);border-color:var(--b);color:#fff}
+.ml{margin-inline-start:auto}
+.btn{padding:11px 18px;border-radius:999px;border:0;font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;background:#eef4f2;color:var(--b)}
+.btn.primary{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;box-shadow:0 8px 20px rgba(13,107,95,.25)}
+.btn.ghost{background:#f2f8f7;border:1.5px solid #cfe0dc}
+.mini{padding:6px 11px;border-radius:999px;border:1.5px solid #cfe0dc;background:#f2f8f7;font:inherit;font-size:12px;font-weight:800;color:var(--b);cursor:pointer}
+.mini.danger{border-color:#f0c3bf;background:#fdeceb;color:var(--bad)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters input,.filters select{padding:11px 13px;border-radius:12px;border:1.5px solid #d7e0dd;background:#f8fbfa;font:inherit;font-size:14px;color:var(--ink)}
+.filters input{flex:1;min-width:160px}
+.whcell{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border-radius:8px;background:#f2f8f7;font-size:11.5px;color:var(--muted)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:13.5px}
+.link{color:var(--b);font-weight:800;font-size:12.5px}
+
+.topbar2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:9px 12px;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(15,43,38,.06)}
+.topbar2 .who{font-size:12.5px;font-weight:800;color:var(--muted)}
+.topbar2 .acts{display:flex;gap:8px}
+.auth{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+.auth-card{background:#fff;border-radius:22px;padding:22px;max-width:420px;width:100%;box-shadow:0 18px 44px rgba(15,43,38,.12)}
+.auth-logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#0d6b5f,#14a08c);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900;margin:0 auto 10px}
+.auth-card h1{font-size:20px;margin:0 0 6px;text-align:center;font-weight:900}
+.auth-p{font-size:13.5px;color:var(--muted);line-height:1.85;margin:0 0 6px;text-align:center}
+.auth-card label{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin:12px 0 6px}
+.auth-card input,.auth-card select{width:100%;padding:12px;border-radius:12px;border:1.5px solid #d7e0dd;background:#f8fbfa;font:inherit;font-size:15px;color:var(--ink)}
+.auth-btn{width:100%;margin-top:16px}
+.auth-err{color:#b3261e;font-size:13px;font-weight:800;margin-top:10px;min-height:18px;text-align:center}
+.auth-foot{font-size:11.5px;color:var(--muted);margin-top:14px;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:88px;background:#0f2b26;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:800;z-index:99999;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.help{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eef4f2;color:var(--b);font-weight:900;font-size:15px;text-decoration:none;margin-inline-start:8px}
+.gsec{background:#f7fbfa;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.gsec summary{font-weight:900;font-size:14px;cursor:pointer}
+.gsec ol{margin:8px 0 0;padding-inline-start:20px;font-size:13.5px;line-height:1.9}
+.prog{height:7px;border-radius:99px;background:#e8efee;overflow:hidden;min-width:60px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#0d6b5f,#14a08c)}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-top:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9fd6cb;margin-inline-end:5px}
+.dot.g{background:#0d6b5f}
+.overlay{position:fixed;inset:0;background:rgba(6,26,22,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9999;padding:0}
+@media(min-width:700px){.overlay{align-items:center;padding:20px}}
+.sheet{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:620px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:700px){.sheet{border-radius:20px}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet-h h3{margin:0;font-size:16px;font-weight:900}
+.sheet-h .x{border:0;background:#f2f8f7;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;color:var(--b);cursor:pointer}
+.sheet-b{padding:14px 16px;overflow:auto}
+.sheet-b label{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin:12px 0 6px}
+.sheet-b input,.sheet-b select{width:100%;padding:12px;border-radius:12px;border:1.5px solid #d7e0dd;background:#f8fbfa;font:inherit;font-size:15px;color:var(--ink)}
+.sheet-f{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.sheet-f .btn{flex:1}
+.line{display:grid;grid-template-columns:1.6fr .7fr .8fr .6fr auto;gap:6px;align-items:center;margin-bottom:6px}
+.line input,.line select{padding:9px;font-size:13.5px;border-radius:10px}
+.totals{margin:12px 0;padding:11px 13px;border-radius:12px;background:#f2f8f7;font-size:14px;font-weight:800;color:var(--b)}
+.ro{padding:11px 13px;border-radius:12px;background:#f2f8f7;font-size:14px;font-weight:800}
+.bottomnav{display:none}
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .main{padding:12px 12px 84px}
+  .page-h h1{font-size:19px}
+  .k-v{font-size:18px}
+  .tbl{font-size:12.5px}
+  .card .tbl{min-width:520px}
+  .bottomnav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64px,1fr);overflow-x:auto;scrollbar-width:none;position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -6px 20px rgba(15,43,38,.07)}
+  .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--muted);padding:4px 0;border-radius:12px}
+  .bottomnav a.on{color:var(--b);background:#f2f8f7}
+  .bottomnav svg{width:20px;height:20px}
+  .bottomnav::-webkit-scrollbar{display:none}
+}
+
+@media(max-width:760px){
+  /* شارة الترخيص تطلع فوق شريط التابات ومتغطّيهوش */
+  #licChip{bottom:calc(66px + env(safe-area-inset-bottom)) !important;z-index:40 !important}
+}
+.nav a svg{width:18px;height:18px;vertical-align:middle;margin-inline-end:6px}
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head><body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="mark">ذ</span><span><b>المبيعات والمخزون</b><span>+ النظام الذكي</span></span></div>
+    <nav class="nav">
+      <a href="#/dash" data-r="dash">لوحة التحكم</a>
+      <a href="#/sales" data-r="sales">المبيعات والمرتجعات</a>
+      <a href="#/purch" data-r="purch">المشتريات والموردين</a>
+      <a href="#/stock" data-r="stock">المخزون والأرصدة</a>
+      <a href="#/mkt" data-r="mkt">التسويق</a>
+      <a href="#/qual" data-r="qual">الجودة</a>
+      <a href="#/prod" data-r="prod">الإنتاج</a>
+      <a href="#/mkt" data-r="mkt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l12-6v14L3 13z"/><path d="M15 8h3a3 3 0 0 1 0 6h-3"/></svg>التسويق</a>
+  <a href="#/qual" data-r="qual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>الجودة</a>
+  <a href="#/prod" data-r="prod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20V9l5 3V9l5 3V9l5 3v8z"/><path d="M3 20h18"/></svg>الإنتاج</a>
+  <a href="#/guide" data-r="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg>دليل التشغيل</a>
+  <a href="#/smart" data-r="smart">النظام الذكي</a>
+    </nav>
+    <div class="foot"><b>م. هاني بكر</b>واتساب <bdi dir="ltr">0100 821 9417</bdi><br><bdi dir="ltr">0122 290 3071</bdi></div>
+  </aside>
+  <main class="main">
+    <div class="topbar2"><span class="who" id="whoami"></span><span class="acts"><button class="mini" id="logout" type="button">خروج</button></span></div>
+    <div id="app"></div>
+    <div class="hint" style="text-align:center;margin-top:18px">عرض تجريبي ببيانات مولّدة — كل الأرقام حقيقية الحساب وليست بيانات عميل. إعداد وبرمجة م. هاني بكر.</div>
+  </main>
+</div>
+<nav class="bottomnav">
+  <a href="#/dash" data-r="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>الرئيسية</a>
+  <a href="#/sales" data-r="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg>المبيعات</a>
+  <a href="#/purch" data-r="purch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h2l2 12h11"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M7 9h13l-1.5 7H8"/></svg>المشتريات</a>
+  <a href="#/stock" data-r="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/></svg>المخزون</a>
+  <a href="#/mkt" data-r="mkt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l12-6v14L3 13z"/><path d="M15 8h3a3 3 0 0 1 0 6h-3"/></svg>التسويق</a>
+  <a href="#/qual" data-r="qual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>الجودة</a>
+  <a href="#/prod" data-r="prod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20V9l5 3V9l5 3V9l5 3v8z"/><path d="M3 20h18"/></svg>الإنتاج</a>
+  <a href="#/guide" data-r="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg>الدليل</a>
+  <a href="#/smart" data-r="smart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>الذكي</a>
+</nav>
+<script src="assets/data.js?v=3"></script>
+<script src="/assets/licence/codes-smart.js?v=1"></script>
+<script>window.LIC={program:"smart",name:"نظام المبيعات والمخزون الذكي",noChip:false,autoTrial:true,trialDays:7};</script>
+<script src="/assets/licence/licence.js?v=9"></script>
+<script src="/assets/sw-refresh.js?v=2"></script>
+<script src="assets/guide.js?v=2"></script>
+<script src="assets/app.js?v=9"></script>
+<script id="demoQuiet">
+/* demo mode: no backup prompts, no restore offers, no download toasts, no trial reset */
+(function(){
+  var demo = window.SITE_SAMPLE;
+  if(!demo){
+    try{ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i); if(k.indexOf('demo2')>=0){var d=JSON.parse(localStorage.getItem(k)||'null'); if(d){demo=true;break}}} }catch(e){}
+  }
+  if(!demo) return;
+  var names=['backup','doBackup','doAutoBackup','dailyBackup','maybeAutoBackup','showBackupTip','backupBar','backupNotice','backupDownload','backupJSON','backupFile','backupName','openRestore','importBackup','restoreMirror','autoExport','openBackup','downloadBackup','backupNow','backupTips','openBackupSheet','showBackupSheet','resetTrial','trialReset','resetDemo','resetAll','factoryReset','resetData'];
+  names.forEach(function(n){ try{ if(typeof window[n]==='function'){ window[n]=function(){ return ''; }; } }catch(e){} });
+  var st=document.createElement('style');
+  st.textContent='.backbar,#backupBar,[id*="backup" i],[id*="restore" i],.bkbar,.backupbar,[class*="backbar" i]{display:none!important}';
+  (document.head||document.documentElement).appendChild(st);
+  var RX=/نسخة احتياطية|استرجاع|استعادة|احتياطي|بياناتك على الجهاز/;
+  var RXR=/إعادة ضبط التجربة|اعادة ضبط التجربة|إعادة ضبط|اعادة ضبط|تصفير التجربة|ابدأ من جديد/;
+  function kill(){
+    try{
+      var els=document.querySelectorAll('.modal.open,.sheet.open,[class*="open"]');
+      for(var i=0;i<els.length;i++){
+        var el=els[i];
+        if(RX.test((el.textContent||'').slice(0,300))){ el.classList.remove('open'); el.style.display='none'; }
+      }
+      var cand=document.querySelectorAll('button,a,[role="button"]');
+      for(var j=0;j<cand.length;j++){
+        var c=cand[j];
+        var t=(c.textContent||'').trim();
+        if(t.length&&t.length<40&&RXR.test(t)){ c.style.display='none'; c.setAttribute('aria-hidden','true'); }
+      }
+    }catch(e){}
+  }
+  [0,150,400,700,1200,2000,3000,4500].forEach(function(ms){ setTimeout(kill,ms); });
+  document.addEventListener('DOMContentLoaded',kill);
+  window.addEventListener('load',kill);
+  try{
+    new MutationObserver(function(){ kill(); }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+  }catch(e){}
+})();
+</script>
+</body></html>

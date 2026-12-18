@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/professor/guide-en/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professor — Accounting System User Guide — Guide | Eng. Hany Bakr</title>
+<meta name="description" content="Complete illustrated guide to the Professor accounting system: chart of accounts, journal entries, ledger, trial balance, balance sheet, income statement, invoices, returns, stock, e-invoice, customers, suppliers, cash boxes, tax, reports, backup and activation.">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">P</div>
+    <div>
+      <h1>Professor — Accounting System User Guide</h1>
+      <p class="sub">Books, invoices and tax — step by step from the opening entry to the reports</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="Eng. Hany Bakr"><span>Guide by Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071</span></div>
+      <div><a class="pdfbtn" href="professor-guide-en.pdf" download="professor-guide-en.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Download the PDF guide</span></a></div>
+    </div>
+    <div class="meta">Guide version<b>1.0</b>December 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">First open — the dashboard</a></li>
+      <li><a href="#s3">Navigation</a></li>
+      <li><a href="#s4">Chart of accounts</a></li>
+      <li><a href="#s5">Adding an account</a></li>
+      <li><a href="#s6">Journal entries</a></li>
+      <li><a href="#s7">A new journal entry</a></li>
+      <li><a href="#s8">Viewing an entry and reversing it</a></li>
+      <li><a href="#s9">General ledger</a></li>
+      <li><a href="#s10">Trial balance</a></li>
+      <li><a href="#s11">Balance sheet</a></li>
+      <li><a href="#s12">Income statement</a></li>
+      <li><a href="#s13">A new sales invoice</a></li>
+      <li><a href="#s14">Viewing and printing an invoice</a></li>
+      <li><a href="#s15">Purchase invoices</a></li>
+      <li><a href="#s16">Returns</a></li>
+      <li><a href="#s17">Items and stock</a></li>
+      <li><a href="#s18">E-invoice (ETA)</a></li>
+      <li><a href="#s19">Customers and statements</a></li>
+      <li><a href="#s20">Collecting from a customer</a></li>
+      <li><a href="#s21">Suppliers and payments</a></li>
+      <li><a href="#s22">Cash boxes and banks</a></li>
+      <li><a href="#s23">Tax and the VAT return</a></li>
+      <li><a href="#s24">Reports, printing and export</a></li>
+      <li><a href="#s25">Settings and company details</a></li>
+      <li><a href="#s26">Backup and restore</a></li>
+      <li><a href="#s27">The lock screen and the activation code</a></li>
+      <li><a href="#s28">Installing on a computer</a></li>
+      <li><a href="#s29">Installing on a phone</a></li>
+      <li><a href="#s30">Working without internet</a></li>
+      <li><a href="#s31">FAQ</a></li>
+      <li><a href="#s32">Support</a></li>
+    </ol>
+    <a class="toc-cta" href="https://abni-bi-edak.pages.dev/programs/professor/app/" target="_blank" rel="noopener">Open the program</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span> Overview</h2>
+      <p class="lead">Professor is a full accounting system that runs in the browser on a phone or a computer — no software to install and no server. Your books, entries and invoices are saved on your own device, and the program locks with an activation code after a 7-day trial.</p>
+      <div class="tip"><span class="i">ℹ️</span><div><b>About this guide:</b> the program's interface is in Arabic. This guide is in English and follows the screens in the same order, so you can match each step to what you see. The screenshots are the real program.</div></div>
+      <h3>What it does</h3>
+      <ul class="dots">
+        <li><b>Accounting:</b> chart of accounts, journal entries, general ledger, trial balance, balance sheet, income statement.</li>
+        <li><b>Operations:</b> sales and purchase invoices, returns, items and stock with valuation, minimum levels and count adjustments, customers and suppliers, cash boxes and banks, taxes, and an ETA-format e-invoice.</li>
+        <li><b>Administration:</b> twelve reports ready for A4 printing with CSV export, and a one-file backup.</li>
+      </ul>
+      <h3>Three things to know before you start</h3>
+      <ul class="dots">
+        <li><b>Your data lives in the browser</b> you open the program with, not on a server. If browser data is cleared or you change device it does not move by itself — so take a backup regularly (section 26).</li>
+        <li><b>Sample data:</b> the version you receive is loaded with a sample company ("Madar Trading &amp; Distribution") and three months of movement. You can clear it and start with your own numbers, or edit it.</li>
+        <li><b>Opening it:</b> the program opens from a link, and you can install it on your home screen so it runs in its own window (sections 28 and 29).</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Working with your real numbers,</b> go in this order: company details in Settings → the chart of accounts → an opening entry with the opening balances → after that, invoices and expenses day by day.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span> First open — the dashboard</h2>
+      <p class="lead">The dashboard is a quick picture of the company from the start of the period to the last date set in Settings.</p>
+      <figure><img src="images/01-dashboard.jpg" alt="Dashboard"><figcaption>The dashboard — figures, charts and the latest entries</figcaption></figure>
+      <table class="ref">
+        <tr><th>Figure</th><th>What it means</th></tr>
+        <tr><td>Total assets</td><td>Cash + banks + customers + stock + fixed assets at the balance sheet date</td></tr>
+        <tr><td>Net profit (period)</td><td>Revenue minus expenses from the start of the period to its end</td></tr>
+        <tr><td>Total revenue</td><td>Sales and service revenue after returns and allowed discounts</td></tr>
+        <tr><td>Cash and banks</td><td>The total of cash boxes and bank accounts</td></tr>
+        <tr><td>Customer balances</td><td>What customers owe you (account 1103)</td></tr>
+        <tr><td>Supplier balances</td><td>What you owe suppliers (account 2101)</td></tr>
+        <tr><td>VAT</td><td>Net output tax minus input tax, and what is still unpaid</td></tr>
+        <tr><td>Period entries</td><td>How many entries, invoices and returns are recorded</td></tr>
+      </table>
+      <p>Under the figures: revenue and expenses month by month (blue revenue, gold expenses), the expense split, the latest seven entries, and the largest customer balances with a <b>statement</b> button that opens the customer statement.</p>
+      <div class="tip"><span class="i">💡</span><div><b>New entry</b> at the top right opens a journal entry straight away, and <b>Reports</b> takes you to the reports page.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span> Navigation</h2>
+      <p class="lead">On a computer the menu is fixed on the right in four groups: Home, Accounting, Operations, Administration.</p>
+      <figure><img src="images/02-nav-mobile.jpg" alt="Mobile menu"><figcaption>The menu on a phone — opened from the ☰ button</figcaption></figure>
+      <ul class="dots">
+        <li><b>☰ on a phone</b> opens the menu.</li>
+        <li><b>Search:</b> type an invoice number or a customer name and press Enter — the program takes you to the invoice or the statement.</li>
+        <li><b>Trial / activation chip:</b> how many days are left, or when the licence runs to.</li>
+        <li><b>Install button:</b> appears when the browser is ready to install the program.</li>
+        <li><b>↻ button:</b> restores the sample data (it asks for confirmation).</li>
+        <li><b>Your name:</b> opens Settings.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span> Chart of accounts</h2>
+      <p class="lead">The chart of accounts is the base of the program: a tree of 48 ready accounts with standard codes, and each account shows its current balance.</p>
+      <figure><img src="images/03-accounts.jpg" alt="Chart of accounts"><figcaption>Chart of accounts — a tree with codes and balances</figcaption></figure>
+      <ul class="dots">
+        <li><b>Level 1:</b> assets, liabilities, equity, revenue, expenses.</li>
+        <li><b>Level 2:</b> groups (current assets, fixed assets, current liabilities, general expenses…).</li>
+        <li><b>Level 3:</b> the accounts themselves, each with its code and balance.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">5</span> Adding an account</h2>
+      <p class="lead">If you need an account that is not in the tree (advertising expense, for example), add it in seconds.</p>
+      <figure><img src="images/04-account-new.jpg" alt="New account"><figcaption>The new account window</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ New account</b>.</li>
+        <li>Choose the <b>parent account</b> from the list (52 general and administrative expenses, for example).</li>
+        <li>Type the account <b>code</b> in digits only (5112 for example) — it must be new and unused.</li>
+        <li>Type the account <b>name</b>, and notes if you like.</li>
+        <li>Save.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">6</span> Journal entries</h2>
+      <p class="lead">Every movement in the program appears here: the opening entry, invoices, returns, collections, expenses, depreciation, tax — all entries, on the same rules.</p>
+      <figure><img src="images/05-journal.jpg" alt="Journal"><figcaption>Journal entries — filters and columns</figcaption></figure>
+      <ul class="dots">
+        <li><b>From / to date:</b> sets the period shown.</li>
+        <li><b>Search:</b> by entry number (S-0012 for example) or a word in the description.</li>
+        <li><b>Reset:</b> returns the default period.</li>
+        <li><b>Columns:</b> number, date, description, reference, debit, credit.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">7</span> A new journal entry</h2>
+      <p class="lead">The manual entry is for expenses, collections, opening entries and any movement that does not come from an invoice.</p>
+      <figure><img src="images/06-entry-new.jpg" alt="New entry"><figcaption>The entry window — lines and the balance indicator</figcaption></figure>
+      <ol class="steps">
+        <li>From Journal entries press <b>+ New entry</b>.</li>
+        <li>Set the date and type the description (November rent expense, for example), and a reference if there is one.</li>
+        <li>On the first line choose the <b>debit</b> account (5103 head office rent) and type the amount in the debit column.</li>
+        <li>On the next line choose the <b>credit</b> account (1101 main cash) and the same amount in the credit column.</li>
+        <li>Add lines as needed — the balance indicator shows whether the entry is balanced.</li>
+        <li>Save.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>An entry is only saved when debits equal credits.</b> The indicator at the bottom of the window is your check before saving.</div></div>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">8</span> Viewing an entry and reversing it</h2>
+      <p class="lead">Tap any entry in the list to see it with all its lines and totals.</p>
+      <figure><img src="images/07-entry-view.jpg" alt="Entry detail"><figcaption>Entry detail — lines, debit and credit</figcaption></figure>
+      <ul class="dots">
+        <li><b>Delete entry:</b> only for manual entries, and it asks for confirmation. Use it only when the entry was entered completely wrong.</li>
+        <li><b>Reversing entry:</b> creates a new entry with the same lines reversed (debit where credit was), dated today. That is the right way when the entry was already posted.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Never delete a posted entry to fix it.</b> A reversing entry keeps the audit trail intact, which is exactly what an accountant or an inspector wants to see.</div></div>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">9</span> General ledger</h2>
+      <p class="lead">The movement of one account in detail: every line with its date, document and the balance after each movement.</p>
+      <figure><img src="images/08-ledger.jpg" alt="Ledger"><figcaption>The ledger — a running balance for every movement</figcaption></figure>
+      <ol class="steps">
+        <li>Choose the account from the list (1101 main cash, for example).</li>
+        <li>Set from and to dates for a specific period.</li>
+        <li>Four figures at the top: opening balance, total debit, total credit, closing balance.</li>
+      </ol>
+      <p><b>Print</b> produces a tidy A4 statement, and <b>CSV</b> exports the ledger for Excel.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">10</span> Trial balance</h2>
+      <p class="lead">The most important control report: every account with movement, with opening balances, movement and closing balances.</p>
+      <figure><img src="images/09-trial.jpg" alt="Trial balance"><figcaption>Trial balance — equal totals</figcaption></figure>
+      <ul class="dots">
+        <li><b>Opening:</b> the account's balance before the period.</li>
+        <li><b>Movement:</b> total debit and total credit during the period.</li>
+        <li><b>Closing:</b> the resulting balance — debit or credit.</li>
+        <li>The <b>total</b> row must show debit = credit in every column.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">11</span> Balance sheet</h2>
+      <p class="lead">The financial position at a given date: assets in one column, liabilities and equity in the other.</p>
+      <figure><img src="images/10-balance.jpg" alt="Balance sheet"><figcaption>Balance sheet — assets = liabilities + equity</figcaption></figure>
+      <p>Choose the balance sheet date at the top (the default is the last date of the financial period). Assets are grouped into current (cash, banks, customers, stock, notes receivable) and fixed (furniture, vehicles, accumulated depreciation).</p>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">12</span> Income statement</h2>
+      <p class="lead">Revenue, expenses and net profit, with each line's share of revenue beside it.</p>
+      <figure><img src="images/11-income.jpg" alt="Income statement"><figcaption>Income statement — from revenue to net profit</figcaption></figure>
+      <ul class="dots">
+        <li><b>Revenue:</b> sales + services − returns − allowed discount.</li>
+        <li><b>Cost of sales:</b> recorded automatically with every sales invoice.</li>
+        <li><b>Gross profit:</b> revenue minus cost, with the margin shown as a percentage.</li>
+        <li><b>Expenses:</b> general and administrative (salaries, rent…).</li>
+        <li><b>Net profit:</b> what is left.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">13</span> A new sales invoice</h2>
+      <p class="lead">The invoice does everything by itself: it calculates the tax, takes the cost of the goods out of stock, and posts a complete entry in the journal.</p>
+      <figure><img src="images/12-invoice-new.jpg" alt="New sales invoice"><figcaption>The new sales invoice window — items and totals</figcaption></figure>
+      <ol class="steps">
+        <li>From Sales and purchase invoices press <b>+ Sales invoice</b>.</li>
+        <li>Choose the customer and the date.</li>
+        <li>Choose the payment method: <b>credit</b> (on the customer's account), <b>cash</b> from a cash box, or <b>bank transfer</b>.</li>
+        <li>Add the items and quantities — the price comes from the item, and the tax from the rate in Settings.</li>
+        <li>Save the invoice.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">14</span> Viewing and printing an invoice</h2>
+      <p class="lead">Tap any invoice in the list (or its <b>View</b> button) to see the final invoice, ready to print or photograph.</p>
+      <figure><img src="images/13-invoice-doc.jpg" alt="Invoice"><figcaption>The final invoice — company, customer and totals</figcaption></figure>
+      <ul class="dots">
+        <li><b>Company details:</b> name, activity, address, commercial register, tax card.</li>
+        <li><b>Invoice number, date, payment method and customer name.</b></li>
+        <li><b>Items</b> with quantity, price, line total and tax.</li>
+        <li><b>Totals:</b> subtotal, discount, tax, grand total.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">15</span> Purchase invoices</h2>
+      <p class="lead">The same invoice screen on the <b>purchase invoices</b> tab — it records goods arriving from suppliers.</p>
+      <figure><img src="images/14-purchases.jpg" alt="Purchases"><figcaption>The purchase invoices tab — supplier and totals</figcaption></figure>
+      <ol class="steps">
+        <li>Press the <b>purchase invoices</b> tab.</li>
+        <li>Press <b>+ Purchase invoice</b> and choose the supplier, the date and the payment method.</li>
+        <li>Add the items with quantities — the default price is the item's cost.</li>
+        <li>Save the invoice.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s16">
+      <h2><span class="n">16</span> Returns</h2>
+      <p class="lead">A sales return or a purchase return — the program posts the reversing entry itself and corrects revenue, tax and stock.</p>
+      <figure><img src="images/15-returns.jpg" alt="Returns"><figcaption>The returns list</figcaption></figure>
+      <figure><img src="images/16-return-new.jpg" alt="New return"><figcaption>Recording a return</figcaption></figure>
+      <ol class="steps">
+        <li>Choose the tab: <b>sales return</b> or <b>purchase return</b>.</li>
+        <li>Press <b>+ New return</b>.</li>
+        <li>Choose the invoice the goods come back from (the last 40 invoices are offered).</li>
+        <li>Type the returned quantity, the date and the reason.</li>
+        <li>Press <b>Record the return</b>.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s17">
+      <h2><span class="n">17</span> Items and stock</h2>
+      <p class="lead">The items screen is your store: each item has a unit, a cost, a selling price and a minimum, and the program works out each item's balance from the actual movement — sales, purchases, returns and count adjustments. No quantities typed by hand into a separate stock sheet.</p>
+      <figure><img src="images/17-items.jpg" alt="Items"><figcaption>Items and stock — items and stock value at cost</figcaption></figure>
+      <ul class="dots">
+        <li><b>Item count, stock value at cost, shortages</b> on the cards above.</li>
+        <li><b>+ New item:</b> name, code, unit, cost, selling price, minimum, opening quantity.</li>
+        <li><b>Adjust:</b> a count adjustment with a reason, posted as an entry.</li>
+        <li><b>Item card:</b> the balance and every movement on that item.</li>
+      </ul>
+      <figure><img src="images/19-item-new.jpg" alt="New item"><figcaption>The new item window</figcaption></figure>
+      <figure><img src="images/21-item-card.jpg" alt="Item card"><figcaption>The item card — balance and movement</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s18">
+      <h2><span class="n">18</span> E-invoice (ETA)</h2>
+      <p class="lead">The program prepares an electronic document for every sales invoice and credit note in the Egyptian Tax Authority format (ETA 1.0), gives you JSON ready to send, and records a serial number and a fixed UUID for each document.</p>
+      <figure><img src="images/22-etax.jpg" alt="E-invoice"><figcaption>The e-invoice screen</figcaption></figure>
+      <div class="warn"><span class="i">⚠️</span><div><b>Read this first:</b> actual submission to the tax authority is not available yet. It needs credentials — (1) your tax registration number, (2) the ETA client id and secret, (3) the signing certificate. Without them the program produces the document and the JSON only. The screen tells you exactly what is missing.</div></div>
+      <figure><img src="images/23-etax-json.jpg" alt="E-invoice JSON"><figcaption>The generated JSON</figcaption></figure>
+      <figure><img src="images/24-invoice-eta.jpg" alt="Invoice with ETA"><figcaption>An invoice carrying its ETA document</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s19">
+      <h2><span class="n">19</span> Customers and statements</h2>
+      <p class="lead">Each customer with their current balance and a full statement of every movement.</p>
+      <figure><img src="images/25-customers.jpg" alt="Customers"><figcaption>Customers — balances, statement and collection</figcaption></figure>
+      <ol class="steps">
+        <li>From Customers and suppliers choose the <b>customers</b> tab.</li>
+        <li>Press <b>Statement</b> beside a customer — opening balance, every movement and the balance after it.</li>
+        <li>From the same window you can print the statement or record a collection.</li>
+        <li><b>+ New customer:</b> name, mobile and opening balance.</li>
+      </ol>
+      <figure><img src="images/26-statement.jpg" alt="Statement"><figcaption>A customer statement</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s20">
+      <h2><span class="n">20</span> Collecting from a customer</h2>
+      <p class="lead">When a customer pays, record the collection so their balance drops and your cash goes up.</p>
+      <figure><img src="images/27-receipt.jpg" alt="Collection"><figcaption>The collection window — amount and cash box</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>Collect</b> beside the customer (or from their statement).</li>
+        <li>Type the amount — the program suggests the customer's full balance.</li>
+        <li>Set the date and the <b>cash box or bank</b> that received it.</li>
+        <li>Press <b>Save</b> — the entry posts: cash/bank debit, customer credit.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>If a customer pays more than they owe,</b> the extra stays as a credit balance for them — do not force the amount to match.</div></div>
+    </section>
+
+    <section class="sec" id="s21">
+      <h2><span class="n">21</span> Suppliers and payments</h2>
+      <p class="lead">The same idea as customers, the other way round: the supplier balance you owe, and every payment posted with its entry.</p>
+      <figure><img src="images/28-suppliers.jpg" alt="Suppliers"><figcaption>The suppliers tab</figcaption></figure>
+      <ol class="steps">
+        <li>Press the <b>suppliers</b> tab.</li>
+        <li>Press <b>Pay</b> beside the supplier, type the amount and the date, and choose the bank or cash box.</li>
+        <li>Press <b>Save</b> — the entry posts: supplier debit, bank/cash credit.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s22">
+      <h2><span class="n">22</span> Cash boxes and banks</h2>
+      <p class="lead">Every cash and bank account on one screen: four cards with balances, the movement of each account, and transfers between them.</p>
+      <figure><img src="images/29-treasury.jpg" alt="Cash and banks"><figcaption>Cash boxes and banks — balances and movement</figcaption></figure>
+      <ul class="dots">
+        <li><b>Cards:</b> the balance of each cash box or bank (main cash, National Bank, branch cash, Banque Misr).</li>
+        <li><b>Movement:</b> press it on any account to see the ins and outs in detail.</li>
+        <li><b>Transfer:</b> move an amount between two accounts.</li>
+      </ul>
+      <figure><img src="images/30-transfer.jpg" alt="Transfer"><figcaption>A transfer between two accounts</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s23">
+      <h2><span class="n">23</span> Tax and the VAT return</h2>
+      <p class="lead">The program gathers output tax from sales invoices and input tax from purchase invoices, and gives you the net due each month.</p>
+      <figure><img src="images/31-taxes.jpg" alt="Tax"><figcaption>The tax screen — the monthly return</figcaption></figure>
+      <ul class="dots">
+        <li><b>Output tax:</b> the tax you collected from customers.</li>
+        <li><b>Input tax:</b> the tax you paid to suppliers.</li>
+        <li><b>Net due:</b> the difference — what goes to the tax authority.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s24">
+      <h2><span class="n">24</span> Reports, printing and export</h2>
+      <p class="lead">Twelve ready reports; for each one you set the period and print A4 or download CSV.</p>
+      <figure><img src="images/32-reports.jpg" alt="Reports"><figcaption>The reports page — choose the report and the period</figcaption></figure>
+      <table class="ref">
+        <tr><th>Report</th><th>What it shows</th></tr>
+        <tr><td>Trial balance</td><td>Every account's balances and movement</td></tr>
+        <tr><td>Balance sheet</td><td>Assets against liabilities and equity</td></tr>
+        <tr><td>Income statement</td><td>Revenue, expenses and net profit</td></tr>
+        <tr><td>General ledger</td><td>Every account's movement, grouped</td></tr>
+        <tr><td>Customer statements</td><td>Balances and movement per customer</td></tr>
+        <tr><td>Supplier statements</td><td>Balances and movement per supplier</td></tr>
+        <tr><td>Sales and purchases</td><td>Invoices over a period</td></tr>
+        <tr><td>Stock</td><td>Quantities and value at cost</td></tr>
+        <tr><td>VAT</td><td>Output, input and net due</td></tr>
+      </table>
+    </section>
+
+    <section class="sec" id="s25">
+      <h2><span class="n">25</span> Settings and company details</h2>
+      <p class="lead">Your company name, tax details, financial period and tax rate are set here — and everything shows on invoices and reports.</p>
+      <figure><img src="images/33-settings.jpg" alt="Settings"><figcaption>Settings — company details and backup</figcaption></figure>
+      <ol class="steps">
+        <li>From the menu choose <b>Settings and backup</b>.</li>
+        <li>Edit the company name, activity, address, phone, email, tax card, commercial register and currency.</li>
+        <li>Set the start and end of the financial period and the tax rate.</li>
+        <li>Save.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s26">
+      <h2><span class="n">26</span> Backup and restore</h2>
+      <p class="lead">Your data is on your device, so a backup is one file holding everything: accounts, entries, invoices, customers and settings.</p>
+      <ol class="steps">
+        <li>Press <b>Export a backup</b> — a file named professor-backup-date.json downloads.</li>
+        <li>Keep it on the phone, on Drive, or send it to yourself on WhatsApp.</li>
+        <li>To restore, press <b>Restore</b> and choose the file.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>Clearing the browser wipes the program.</b> A weekly backup takes a minute and saves you months of books.</div></div>
+    </section>
+
+    <section class="sec" id="s27">
+      <h2><span class="n">27</span> The lock screen and the activation code</h2>
+      <p class="lead">The program gives you a full 7-day trial from the first run on the device. After that it locks until you enter an activation code — and all your data stays exactly as it is.</p>
+      <figure><img src="images/37-lock.jpg" alt="Lock screen"><figcaption>The lock screen — device number and WhatsApp buttons</figcaption></figure>
+      <ol class="steps">
+        <li>On the lock screen take the <b>device number</b> shown underneath (eight characters like F198-4395-487E).</li>
+        <li>Press the WhatsApp button (<b>+20 100 821 9417</b> or <b>+20 122 290 3071</b>) and send it.</li>
+        <li>Type the code you receive and activate.</li>
+      </ol>
+      <p>Activation needs an internet connection once; after that the program works offline.</p>
+    </section>
+
+    <section class="sec" id="s28">
+      <h2><span class="n">28</span> Installing on a computer</h2>
+      <p class="lead">Installing makes the program open in its own window like any desktop program, with an icon on the desktop or the taskbar.</p>
+      <figure><img src="images/34-install.jpg" alt="Install"><figcaption>The install banner at the top of the dashboard</figcaption></figure>
+      <ol class="steps">
+        <li>Open the program link in Chrome or Edge.</li>
+        <li>If the gold banner appears at the top, press <b>Install the program</b> — or use the download icon ⤓ in the top bar.</li>
+        <li>Confirm the install; the icon appears on the desktop.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s29">
+      <h2><span class="n">29</span> Installing on a phone</h2>
+      <p class="lead">On a phone the program becomes an icon on the home screen and opens full screen like an app.</p>
+      <figure><img src="images/35-install-mobile.jpg" alt="Install on a phone"><figcaption>The install banner on a phone</figcaption></figure>
+      <ul class="dots">
+        <li><b>Android (Chrome):</b> press <b>Install the program</b> in the gold banner, or Chrome menu ⋮ → <b>Add to Home screen / Install app</b>, then confirm.</li>
+        <li><b>iPhone (Safari):</b> <b>Share</b> → <b>Add to Home Screen</b>.</li>
+      </ul>
+      <figure><img src="images/36-settings-pwa.jpg" alt="Installed"><figcaption>The program after installation</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s30">
+      <h2><span class="n">30</span> Working without internet</h2>
+      <p class="lead">After the first open the program stores its files on the device, so it opens and works normally with no connection. Every screen, entry, invoice and report works offline.</p>
+      <p>What does need a connection: opening the program the first time, and checking the activation code when you enter it. If the connection drops while activating, the program says activation needs internet — connect and try again.</p>
+    </section>
+
+    <section class="sec" id="s31">
+      <h2><span class="n">31</span> FAQ</h2>
+      <div class="faq">
+        <div class="q">Where is the data stored? Is there a server?</div>
+        <div class="a">All the data is stored inside the browser on your device — not on a server or in the cloud. That is why the backup matters, and why each device keeps its own data.</div>
+        <div class="q">Can I open the same data on a phone and a computer?</div>
+        <div class="a">Each device has its own data. To move the work, export a backup from one and import it on the other.</div>
+        <div class="q">Does the invoice really post an entry?</div>
+        <div class="a">Yes — a sales invoice calculates the tax, reduces stock at cost, and posts the full entry in the journal by itself.</div>
+        <div class="q">Can I send invoices to the tax authority?</div>
+        <div class="a">The program prepares the ETA-format document and the JSON, but actual submission needs credentials (tax registration number, client id and secret, signing certificate) and is not enabled yet.</div>
+        <div class="q">I posted a wrong entry — delete it?</div>
+        <div class="a">Use a reversing entry rather than deleting. Delete is only offered for manual entries, and reversing keeps the audit trail.</div>
+        <div class="q">Does it handle VAT?</div>
+        <div class="a">Yes — output tax from sales, input tax from purchases, and the net due each month on the tax screen.</div>
+        <div class="q">What happens after the trial?</div>
+        <div class="a">The program locks until you enter an activation code; your data stays as it is.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s32">
+      <h2><span class="n">32</span> Support</h2>
+      <p class="lead">Anything unclear or a problem, message us on WhatsApp — and have the device number ready if it is about activation.</p>
+      <table class="ref">
+        <tr><th>What you need</th><th>What to do</th></tr>
+        <tr><td>An activation code</td><td>Send the device number (from the lock screen) on WhatsApp</td></tr>
+        <tr><td>A problem in the program</td><td>Send a screenshot and a short description</td></tr>
+        <tr><td>A backup</td><td>Send the JSON file to yourself on WhatsApp</td></tr>
+      </table>
+      <p><b>WhatsApp and phone:</b> +20 100 821 9417 · +20 122 290 3071<br><b>Eng. Hany Bakr</b> — business apps and systems.</p>
+      <p class="lead">This guide covers the Professor accounting system version 1.0. The screens and figures in the pictures come from the sample company "Madar Trading &amp; Distribution".</p>
+    </section>
+
+    <footer class="doc">Professor Accounting System — <b>Eng. Hany Bakr</b> · +20 100 821 9417 · +20 122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/leave/app/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>نظام إجازات الموظفين — هاني بكر</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{
+  --gold:#d2af39; --gold-2:#f0d478; --gold-dim:#8a7326;
+  --bg:#0a0a0c; --surface:#121216; --surface-2:#17171d; --line:#2a2a33;
+  --text:#f6f2e6; --muted:#a6a6b2; --ok:#3ddc84; --bad:#ff6b6b; --warn:#f5c26b;
+  --r:16px; --shadow:0 10px 30px -18px rgba(0,0,0,.9);
+}
+html[data-theme="light"]{
+  --gold:#8a6d12; --gold-2:#a8862a; --gold-dim:#cbb463;
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --line:#e2e6ec;
+  --text:#12161c; --muted:#5d6672; --ok:#0f7b4f; --bad:#b3261e; --warn:#8a5a00;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding-bottom:84px}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 70%,transparent);
+  padding:10px 0 6px}
+.brandrow{display:flex;align-items:center;gap:10px}
+.brandmark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:20px;
+  background:linear-gradient(145deg,var(--gold),var(--gold-dim));color:#141005;flex:0 0 auto}
+.brandtxt b{display:block;font-size:16px;line-height:1.3}
+.brandtxt span{display:block;font-size:12px;color:var(--muted)}
+.hdr-actions{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.iconbtn{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:12px;
+  padding:8px 10px;font-size:13px;font-family:inherit;cursor:pointer}
+.iconbtn:active{transform:scale(.97)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+.pill.trial{color:var(--gold-2);border-color:var(--gold-dim);background:rgba(210,175,57,.09)}
+.pill.ok{color:var(--ok);border-color:rgba(61,220,132,.4);background:rgba(61,220,132,.08)}
+.pill.bad{color:var(--bad);border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.08)}
+.pill.warn{color:var(--warn);border-color:rgba(245,194,107,.4);background:rgba(245,194,107,.08)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:24px;color:var(--gold-2);line-height:1.2}
+.kpi span{font-size:12px;color:var(--muted)}
+label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea,button{font-family:inherit}
+input,select,textarea{width:100%;padding:11px 12px;font-size:15px;color:var(--text);background:var(--surface-2);
+  border:1px solid var(--line);border-radius:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold-dim)}
+textarea{min-height:74px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:13px;
+  border:1px solid transparent;background:linear-gradient(145deg,var(--gold),var(--gold-dim));color:#141005;
+  font-weight:800;font-size:15px;cursor:pointer}
+.btn.ghost{background:var(--surface-2);color:var(--text);border-color:var(--line);font-weight:700}
+.btn.danger{background:rgba(255,107,107,.12);color:var(--bad);border-color:rgba(255,107,107,.35)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:11px}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 180px}
+.row.tight>*{flex:0 0 auto}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.item .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item .t b{font-size:15px}
+.item .m{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.8}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tabs{position:fixed;bottom:0;inset-inline:0;z-index:30;display:flex;justify-content:space-around;
+  background:var(--surface);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.tabs button{background:none;border:0;color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px;cursor:pointer}
+.tabs button.on{color:var(--gold-2)}
+.tabs svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start}
+th{color:var(--muted);font-weight:700;font-size:12px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.hidden{display:none!important}
+.gate{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate .box{max-width:430px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
+.gate h1{font-size:20px;margin:12px 0 6px}
+.gate p{color:var(--muted);font-size:13.5px;line-height:1.9;margin:6px 0}
+.gate .code{font-size:22px;letter-spacing:3px;text-align:center;direction:ltr;font-weight:800}
+.gate .err{color:var(--bad);font-size:13px;min-height:20px;margin-top:8px}
+.brandfoot{text-align:center;font-size:12px;color:var(--muted);padding:16px 6px 8px;line-height:2}
+.brandfoot b{color:var(--gold-2)}
+.wa{display:inline-flex;align-items:center;gap:6px;background:rgba(61,220,132,.12);color:var(--ok);
+  border:1px solid rgba(61,220,132,.35);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:13px}
+.toast{position:fixed;inset-inline:0;bottom:96px;display:flex;justify-content:center;z-index:2000;pointer-events:none}
+.toast div{background:#000d;color:#fff;border:1px solid #333;border-radius:999px;padding:10px 18px;font-size:13.5px;max-width:88vw}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.stat:last-child{border:0}
+.bar{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+@media print{.tabs,.hdr-actions,.btn{display:none!important}body{padding:0}}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate hidden">
+  <div class="box">
+    <div class="brandmark" style="margin:0 auto">إ</div>
+    <h1 id="gateTitle">تفعيل نظام الإجازات</h1>
+    <p id="gateMsg">اكتب كود التفعيل اللي وصلك من م. هاني بكر.</p>
+    <label for="codeIn" style="text-align:start">كود التفعيل</label>
+    <input id="codeIn" class="code" inputmode="text" autocomplete="off" placeholder="XXXX-XXXX">
+    <div class="err" id="gateErr"></div>
+    <button class="btn" id="gateBtn" style="width:100%">تفعيل</button>
+    <p class="small" style="margin-top:14px">للتفعيل أو الشراء: <b style="direction:ltr;display:inline-block">01008219417</b></p>
+    <a class="wa" href="https://wa.me/201008219417" target="_blank" rel="noopener">كلّم على واتساب</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brandrow">
+      <div class="brandmark">إ</div>
+      <div class="brandtxt">
+        <b>نظام إجازات الموظفين</b>
+        <span id="companyName">شركتي</span>
+      </div>
+      <div class="hdr-actions">
+        <span class="pill" id="licPill">تجربة</span>
+        <button class="iconbtn" id="themeBtn" type="button" title="الوضع الليلي">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <div class="brandfoot">
+    البرامج هدية من المبرمج <b>هاني بكر</b><br>
+    <a class="wa" href="https://wa.me/201008219417" target="_blank" rel="noopener">واتساب 01008219417</a>
+    <span class="muted"> · </span>
+    <span style="direction:ltr;display:inline-block">01222903071</span>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>الرئيسية</button>
+  <button data-tab="requests"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg>الطلبات</button>
+  <button data-tab="employees"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 11a3 3 0 1 0 0-6"/><path d="M21 20c0-2.5-1.4-4.6-3.5-5.5"/></svg>الموظفون</button>
+  <button data-tab="reports"><svg viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5M13 16V7M18 16v-3"/></svg>التقارير</button>
+  <button data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 11.5 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 22 11a2 2 0 1 1 0 4z"/></svg>الإعدادات</button>
+</nav>
+
+<div id="toast" class="toast hidden"><div></div></div>
+
+<script>
+/* ============================================================
+   نظام إجازات الموظفين — نسخة ويب تعمل أوفلاين بعد أول فتح
+   إعداد وبرمجة: هاني بكر — 01008219417 / 01222903071
+   ============================================================ */
+(function(){
+'use strict';
+
+var CFG = {
+  api: 'https://lic-api.pages.dev',      // سيرفر التراخيص
+  program: 'leave',
+  trialDays: 7,
+  phone: '01008219417',
+  wa: 'https://wa.me/201008219417'
+};
+var K_DB='leave_web_db_v1', K_LIC='leave_web_lic_v1', K_TRIAL='leave_web_trial_v1', K_THEME='leave_web_theme';
+
+/* ---------- تخزين ---------- */
+function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+var db = lsGet(K_DB,null);
+function save(){ lsSet(K_DB,db); }
+function blankDb(){
+  return {
+    v:1, company:'شركتي', hrName:'', year:new Date().getFullYear(),
+    employees:[], requests:[], seq:100, createdAt:Date.now()
+  };
+}
+if(!db || !db.v){ db = blankDb(); save(); }
+
+/* ---------- أدوات ---------- */
+function $(s,r){ return (r||document).querySelector(s); }
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function toast(msg){ var t=$('#toast'); if(!t)return; t.firstElementChild.textContent=msg; t.classList.remove('hidden'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.add('hidden');},2600); }
+function today(){ var d=new Date(); d.setHours(0,0,0,0); return d; }
+function dstr(ts){ if(!ts)return '—'; var d=new Date(ts); return d.toLocaleDateString('ar-EG',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function isoDay(d){ var x=new Date(d); x.setHours(0,0,0,0); return x.toISOString().slice(0,10); }
+function parseDay(s){ if(!s) return null; var p=String(s).split('-'); return new Date(+p[0], (+p[1])-1, +p[2]); }
+function daysBetween(a,b){ if(!a||!b) return 0; var ms=parseDay(b)-parseDay(a); if(ms<0) return 0; return Math.round(ms/86400000)+1; }
+function uid(){ db.seq=(db.seq||100)+1; return 'R'+db.seq; }
+function empById(id){ for(var i=0;i<db.employees.length;i++){ if(db.employees[i].id===id) return db.employees[i]; } return null; }
+function empName(id){ var e=empById(id); return e?e.name:'—'; }
+function usedDays(empId,year){
+  var t=0;
+  db.requests.forEach(function(r){
+    if(r.empId!==empId || r.status!=='approved') return;
+    var y = r.from? (+r.from.slice(0,4)) : 0;
+    if(year && y && y!==+year) return;
+    t += (+r.days||0);
+  });
+  return t;
+}
+
+/* ---------- الترخيص ---------- */
+function licState(){ return lsGet(K_LIC,null); }
+function trialState(){
+  var t=lsGet(K_TRIAL,null);
+  if(!t){ t={startedAt:Date.now()}; lsSet(K_TRIAL,t); }
+  var left = CFG.trialDays - Math.floor((Date.now()-t.startedAt)/86400000);
+  return {left: Math.max(0,left), startedAt:t.startedAt};
+}
+function licenceActive(){
+  var L=licState();
+  if(!L) return false;
+  if(L.perp) return true;
+  return L.exp && Date.now() < L.exp;
+}
+/* تسوية رد السيرفر: بيرجّع expires_at وممكن مايرجعش type */
+function normaliseLicence(j){
+  if(!j || j.ok!==true) return null;
+  var exp = j.expires_at;
+  if(typeof exp === 'string') exp = Date.parse(exp);
+  if(!exp && j.exp) exp = (+j.exp) < 1e12 ? (+j.exp)*1000 : +j.exp;
+  if(!exp && j.expiresAt) exp = (typeof j.expiresAt==='string')?Date.parse(j.expiresAt):+j.expiresAt;
+  var perp = !!(j.perpetual || j.perp || j.lifetime || j.type==='life' || j.term==='life');
+  if(!perp && !exp) return null;                 // رد غير مفهوم = مرفوض
+  return {token:j.token||'', code:j.code||'', shop:j.shop||'', perp:perp, exp: perp?0:exp, at:Date.now()};
+}
+function activate(code){
+  var clean = String(code||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+  if(clean.length < 6) return Promise.resolve({ok:false,error:'bad_code'});
+  var device = 'web-'+btoa(unescape(encodeURIComponent((navigator.userAgent||'')+'|'+(screen.width||0)+'x'+(screen.height||0)))).replace(/[^A-Za-z0-9]/g,'').slice(0,24);
+  return fetch(CFG.api+'/api/activate',{
+    method:'POST', headers:{'content-type':'application/json'},
+    body: JSON.stringify({code:clean, shop:(db.company||''), device:device, ua:navigator.userAgent})
+  }).then(function(r){ return r.json().catch(function(){return null;}); }).then(function(j){
+    var L = normaliseLicence(j);
+    if(!L) return {ok:false, error:(j&&j.error)||'bad_code'};
+    lsSet(K_LIC,L);
+    return {ok:true, lic:L};
+  }).catch(function(){ return {ok:false, error:'offline'}; });
+}
+function recheckLicence(){
+  var L=licState();
+  if(!L || !L.token || L.perp) return Promise.resolve();
+  return fetch(CFG.api+'/api/verify-token?t='+encodeURIComponent(L.token),{cache:'no-store'})
+    .then(function(r){return r.json();}).then(function(j){
+      if(j && j.ok===true && !j.revoked){
+        var exp = j.perp ? 0 : (+j.exp||0);
+        if(j.perp) { L.perp=1; L.exp=0; }
+        else if(exp) { L.exp = exp<1e12?exp*1000:exp; }
+        lsSet(K_LIC,L);
+      } else if(j && j.revoked){ lsSet(K_LIC,null); }
+    }).catch(function(){ /* أوفلاين: نسيب الترخيص زي ما هو */ });
+}
+
+/* ---------- بوابة التفعيل ---------- */
+function showGate(msg){
+  var g=$('#gate');
+  g.classList.remove('hidden');
+  $('#gateMsg').textContent = msg || 'اكتب كود التفعيل اللي وصلك من م. هاني بكر.';
+  var btn=$('#gateBtn'), inp=$('#codeIn'), err=$('#gateErr');
+  btn.onclick=function(){
+    var v=inp.value;
+    if(!v || v.replace(/[^0-9A-Za-z]/g,'').length<6){ err.textContent='اكتب الكود كامل'; return; }
+    btn.disabled=true; btn.textContent='بيتفعّل…'; err.textContent='';
+    activate(v).then(function(res){
+      btn.disabled=false; btn.textContent='تفعيل';
+      if(res.ok){ g.classList.add('hidden'); boot(true); toast('اتفعّل — أهلاً بيك'); }
+      else {
+        var m={not_found:'الكود مش موجود — راجع الحروف أو كلّم هاني',revoked:'الكود ده ملغي — كلّم هاني',bad_code:'الكود ناقص أو مش مظبوط',used:'الكود ده اتفعّل قبل كده على جهاز تاني — كلّم هاني',invalid:'الكود مش مقبول على البرنامج ده — كلّم هاني',offline:'التفعيل محتاج نت — وصّل النت وجرب تاني'}[res.error]||'الكود مش مظبوط — جرب تاني';
+        err.textContent=m;
+      }
+    });
+  };
+  inp.onkeydown=function(e){ if(e.key==='Enter') btn.click(); };
+}
+function hideGate(){ $('#gate').classList.add('hidden'); }
+
+/* ---------- الواجهة ---------- */
+var tab='home', filter='all';
+
+function renderLicPill(){
+  var p=$('#licPill');
+  if(licenceActive()){
+    var L=licState();
+    p.className='pill ok';
+    p.textContent = L.perp ? 'مرخّص · دائم' : ('مرخّص · لحد '+dstr(L.exp));
+  } else {
+    var t=trialState();
+    p.className='pill trial';
+    p.textContent = t.left>0 ? ('تجربة · فاضل '+t.left+' يوم') : 'التجربة خلصت';
+  }
+  $('#companyName').textContent = db.company || 'شركتي';
+}
+
+function render(){
+  renderLicPill();
+  var v=$('#view'); v.innerHTML='';
+  if(tab==='home') v.appendChild(viewHome());
+  else if(tab==='requests') v.appendChild(viewRequests());
+  else if(tab==='employees') v.appendChild(viewEmployees());
+  else if(tab==='reports') v.appendChild(viewReports());
+  else v.appendChild(viewSettings());
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+    b.classList.toggle('on', b.getAttribute('data-tab')===tab);
+  });
+  window.scrollTo(0,0);
+}
+
+function viewHome(){
+  var wrap=el('div');
+  var pendM=db.requests.filter(function(r){return r.status==='manager';}).length;
+  var pendH=db.requests.filter(function(r){return r.status==='hr';}).length;
+  var approved=db.requests.filter(function(r){return r.status==='approved';}).length;
+  var onLeave=db.requests.filter(function(r){
+    if(r.status!=='approved') return false;
+    var d=isoDay(today()); return r.from<=d && d<=r.to;
+  }).length;
+
+  var k=el('div','kpis');
+  k.innerHTML =
+    '<div class="kpi"><b>'+db.employees.length+'</b><span>موظف</span></div>'+
+    '<div class="kpi"><b>'+pendM+'</b><span>بانتظار المدير</span></div>'+
+    '<div class="kpi"><b>'+pendH+'</b><span>بانتظار الموارد البشرية</span></div>'+
+    '<div class="kpi"><b>'+onLeave+'</b><span>مجاز اليوم</span></div>';
+  wrap.appendChild(k);
+
+  var c1=el('div','card');
+  c1.innerHTML='<h3>طلب إجازة جديد</h3>'+
+    '<div class="row tight"><button class="btn" id="newReq">+ طلب إجازة</button>'+
+    '<button class="btn ghost" id="goReports">تقرير الأرصدة</button></div>'+
+    '<p class="small muted" style="margin:10px 0 0">المسار: الموظف يطلب → المدير يعتمد → الموارد البشرية تعتمد، والأيام بتتخصم من الرصيد بعد الاعتماد النهائي.</p>';
+  wrap.appendChild(c1);
+
+  var c2=el('div','card');
+  var recent=db.requests.slice().sort(function(a,b){return b.createdAt-a.createdAt;}).slice(0,6);
+  c2.innerHTML='<h3>آخر الطلبات</h3>';
+  if(!recent.length){ c2.appendChild(el('p','muted small','مفيش طلبات لسه. ابدأ بطلب جديد.')); }
+  else{
+    var list=el('div','list');
+    recent.forEach(function(r){ list.appendChild(reqCard(r,true)); });
+    c2.appendChild(list);
+  }
+  wrap.appendChild(c2);
+
+  setTimeout(function(){
+    var a=$('#newReq'), b=$('#goReports');
+    if(a) a.onclick=function(){ tab='requests'; filter='new'; render(); };
+    if(b) b.onclick=function(){ tab='reports'; render(); };
+  },0);
+  return wrap;
+}
+
+function statusPill(s){
+  var m={manager:['warn','بانتظار المدير'],hr:['warn','بانتظار الموارد البشرية'],approved:['ok','معتمد'],rejected:['bad','مرفوض']};
+  var x=m[s]||['','—'];
+  return '<span class="pill '+x[0]+'">'+x[1]+'</span>';
+}
+
+function reqCard(r,compact){
+  var d=el('div','item');
+  var sub = r.subId ? (' · البديل: '+esc(empName(r.subId))) : '';
+  d.innerHTML='<div class="t"><b>'+esc(empName(r.empId))+'</b>'+statusPill(r.status)+
+    '<span class="small muted">'+esc(r.type||'')+'</span></div>'+
+    '<div class="m">من '+dstr(parseDay(r.from))+' إلى '+dstr(parseDay(r.to))+' · '+r.days+' يوم'+sub+
+    (r.reason?('<br>السبب: '+esc(r.reason)):'')+'</div>';
+  if(!compact){
+    var acts=el('div','acts');
+    if(r.status==='manager'){
+      acts.innerHTML='<button class="btn sm" data-act="ok" data-id="'+r.id+'">اعتماد المدير</button>'+
+        '<button class="btn sm danger" data-act="no" data-id="'+r.id+'">رفض</button>';
+    } else if(r.status==='hr'){
+      acts.innerHTML='<button class="btn sm" data-act="ok" data-id="'+r.id+'">اعتماد الموارد البشرية</button>'+
+        '<button class="btn sm danger" data-act="no" data-id="'+r.id+'">رفض</button>';
+    } else {
+      acts.innerHTML='<button class="btn sm ghost" data-act="del" data-id="'+r.id+'">حذف</button>';
+    }
+    d.appendChild(acts);
+  }
+  return d;
+}
+
+function viewRequests(){
+  var wrap=el('div');
+  var card=el('div','card');
+  card.innerHTML='<h3>الطلبات</h3>'+
+    '<div class="row tight" style="margin-bottom:10px">'+
+      '<select id="flt" style="max-width:220px">'+
+        '<option value="all">كل الطلبات</option>'+
+        '<option value="manager">بانتظار المدير</option>'+
+        '<option value="hr">بانتظار الموارد البشرية</option>'+
+        '<option value="approved">معتمدة</option>'+
+        '<option value="rejected">مرفوضة</option>'+
+      '</select>'+
+      '<button class="btn" id="addReq">+ طلب جديد</button>'+
+    '</div>';
+  wrap.appendChild(card);
+
+  if(filter==='new'){
+    wrap.appendChild(formRequest());
+  } else {
+    var list=el('div','list');
+    var rows=db.requests.slice().sort(function(a,b){return b.createdAt-a.createdAt;})
+      .filter(function(r){ return filter==='all' || r.status===filter; });
+    if(!rows.length) list.appendChild(el('p','muted small','مفيش طلبات في القسم ده.'));
+    rows.forEach(function(r){ list.appendChild(reqCard(r,false)); });
+    var c=el('div','card'); c.appendChild(list); wrap.appendChild(c);
+  }
+  setTimeout(function(){
+    var f=$('#flt'); if(f){ f.value=filter==='new'?'all':filter; f.onchange=function(){ filter=f.value; render(); }; }
+    var a=$('#addReq'); if(a) a.onclick=function(){ filter='new'; render(); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-act]'),function(b){
+      b.onclick=function(){ act(b.getAttribute('data-act'), b.getAttribute('data-id')); };
+    });
+  },0);
+  return wrap;
+}
+
+function formRequest(){
+  var c=el('div','card');
+  var opts=db.employees.map(function(e){ return '<option value="'+e.id+'">'+esc(e.name)+' — '+esc(e.job||'')+'</option>'; }).join('');
+  var subOpts='<option value="">بدون بديل</option>'+db.employees.map(function(e){ return '<option value="'+e.id+'">'+esc(e.name)+'</option>'; }).join('');
+  c.innerHTML='<h3>طلب إجازة جديد</h3>'+
+    '<div class="grid2">'+
+      '<div><label>الموظف</label><select id="fEmp">'+(opts||'<option value="">— أضف موظفين الأول —</option>')+'</select></div>'+
+      '<div><label>نوع الإجازة</label><select id="fType">'+
+        '<option>سنوية</option><option>عارضة</option><option>مرضية</option><option>بدون راتب</option><option>طارئة</option></select></div>'+
+      '<div><label>من تاريخ</label><input type="date" id="fFrom"></div>'+
+      '<div><label>إلى تاريخ</label><input type="date" id="fTo"></div>'+
+      '<div><label>البديل أثناء الإجازة</label><select id="fSub">'+subOpts+'</select></div>'+
+      '<div><label>عدد الأيام</label><input id="fDays" readonly value="0"></div>'+
+    '</div>'+
+    '<label>السبب / ملاحظات</label><textarea id="fReason" placeholder="اكتب سبب الإجازة (اختياري)"></textarea>'+
+    '<div class="row tight" style="margin-top:12px"><button class="btn" id="fSave">إرسال الطلب للمدير</button>'+
+    '<button class="btn ghost" id="fCancel">إلغاء</button></div>';
+  setTimeout(function(){
+    var from=$('#fFrom'), to=$('#fTo'), days=$('#fDays');
+    function calc(){ days.value = (from.value&&to.value)? daysBetween(from.value,to.value) : 0; }
+    from.onchange=calc; to.onchange=calc;
+    $('#fCancel').onclick=function(){ filter='all'; render(); };
+    $('#fSave').onclick=function(){
+      var empId=$('#fEmp').value;
+      if(!empId){ toast('أضف موظفين الأول'); return; }
+      if(!from.value || !to.value){ toast('اختار التواريخ'); return; }
+      var d=daysBetween(from.value,to.value);
+      if(d<=0){ toast('التاريخ مش مظبوط'); return; }
+      var emp=empById(empId);
+      var bal=(+emp.balance||0)-usedDays(empId, db.year);
+      if(d>bal){ toast('الأيام المطلوبة أكبر من الرصيد ('+bal+' يوم)'); return; }
+      var r={ id:uid(), empId:empId, type:$('#fType').value, from:from.value, to:to.value, days:d,
+        subId:$('#fSub').value||'', reason:$('#fReason').value.trim(), status:'manager',
+        createdAt:Date.now(), history:[{stage:'manager',at:Date.now()}] };
+      db.requests.push(r); save(); filter='all'; render(); toast('اترسل للمدير');
+    };
+  },0);
+  return c;
+}
+
+function act(a,id){
+  var r=null; db.requests.forEach(function(x){ if(x.id===id) r=x; });
+  if(!r) return;
+  if(a==='del'){
+    if(!confirm('تحذف الطلب؟')) return;
+    db.requests=db.requests.filter(function(x){return x.id!==id;});
+    save(); render(); return;
+  }
+  if(a==='no'){
+    var why=prompt('سبب الرفض (اختياري):','');
+    if(why===null) return;
+    r.status='rejected'; r.rejectNote=why||''; r.history.push({stage:'reject',at:Date.now(),note:why||''});
+    save(); render(); toast('اترفض'); return;
+  }
+  if(a==='ok'){
+    if(r.status==='manager'){ r.status='hr'; r.history.push({stage:'manager-ok',at:Date.now()}); save(); render(); toast('اعتماد المدير — راح للموارد البشرية'); }
+    else if(r.status==='hr'){
+      var emp=empById(r.empId);
+      var bal=(+emp.balance||0)-usedDays(r.empId, db.year);
+      if(r.days>bal){ if(!confirm('الأيام أكبر من الرصيد ('+bal+' يوم). تعتمد برضه؟')) return; }
+      r.status='approved'; r.history.push({stage:'hr-ok',at:Date.now()}); save(); render(); toast('اتعمد — الأيام اتخصمت من الرصيد');
+    }
+  }
+}
+
+function viewEmployees(){
+  var wrap=el('div');
+  var c=el('div','card');
+  c.innerHTML='<h3>الموظفون <span class="small muted">('+db.employees.length+')</span></h3>'+
+    '<p class="small muted" style="margin:0 0 10px">الرصيد السنوي بيتحدد من الموارد البشرية لكل عامل.</p>'+
+    '<button class="btn sm" id="addEmp">+ إضافة موظف</button>';
+  wrap.appendChild(c);
+
+  var t=el('div','card');
+  if(!db.employees.length){ t.appendChild(el('p','muted small','مفيش موظفين. اضغط «إضافة موظف».')); }
+  else{
+    var html='<table><thead><tr><th>#</th><th>الاسم</th><th>الوظيفة</th><th>القسم</th><th>الرصيد</th><th>استخدم</th><th></th></tr></thead><tbody>';
+    db.employees.forEach(function(e,i){
+      var u=usedDays(e.id,db.year);
+      html+='<tr><td>'+(i+1)+'</td><td>'+esc(e.name)+'</td><td>'+esc(e.job||'—')+'</td><td>'+esc(e.dept||'—')+'</td>'+
+        '<td>'+((+e.balance||0))+'</td><td>'+u+'</td>'+
+        '<td><button class="btn sm ghost" data-edit="'+e.id+'">تعديل</button></td></tr>';
+    });
+    html+='</tbody></table>';
+    t.innerHTML=html;
+  }
+  wrap.appendChild(t);
+
+  setTimeout(function(){
+    var a=$('#addEmp'); if(a) a.onclick=function(){ empForm(null); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-edit]'),function(b){
+      b.onclick=function(){ empForm(empById(b.getAttribute('data-edit'))); };
+    });
+  },0);
+  return wrap;
+}
+
+function empForm(e){
+  var isNew=!e;
+  var m=el('div','card');
+  m.style.position='fixed'; m.style.inset='auto 12px 96px 12px'; m.style.zIndex=500; m.style.maxHeight='70vh'; m.style.overflow='auto';
+  m.style.margin='0 auto'; m.style.maxWidth='520px';
+  m.innerHTML='<h3>'+(isNew?'موظف جديد':'تعديل موظف')+'</h3>'+
+    '<label>الاسم</label><input id="eName" value="'+esc(e?e.name:'')+'">'+
+    '<div class="grid2"><div><label>الوظيفة</label><input id="eJob" value="'+esc(e?e.job:'')+'"></div>'+
+    '<div><label>القسم</label><input id="eDept" value="'+esc(e?e.dept:'')+'"></div></div>'+
+    '<label>رصيد الإجازات السنوي (يوم)</label><input id="eBal" type="number" min="0" value="'+(e?(+e.balance||0):21)+'">'+
+    '<div class="row tight" style="margin-top:12px"><button class="btn" id="eSave">حفظ</button>'+
+    '<button class="btn ghost" id="eCancel">إلغاء</button>'+
+    (isNew?'':'<button class="btn danger" id="eDel">حذف</button>')+'</div>';
+  document.body.appendChild(m);
+  $('#eCancel').onclick=function(){ m.remove(); };
+  $('#eSave').onclick=function(){
+    var name=$('#eName').value.trim();
+    if(!name){ toast('اكتب الاسم'); return; }
+    var rec={ id: e?e.id:('E'+(db.employees.length+1)+Date.now().toString(36).slice(-3)),
+      name:name, job:$('#eJob').value.trim(), dept:$('#eDept').value.trim(), balance:Math.max(0,+$('#eBal').value||0) };
+    if(isNew) db.employees.push(rec);
+    else { e.name=rec.name; e.job=rec.job; e.dept=rec.dept; e.balance=rec.balance; }
+    save(); m.remove(); render(); toast('اتحفظ');
+  };
+  if(!isNew){
+    $('#eDel').onclick=function(){
+      if(!confirm('تحذف الموظف؟')) return;
+      db.employees=db.employees.filter(function(x){return x.id!==e.id;});
+      db.requests=db.requests.filter(function(r){return r.empId!==e.id;});
+      save(); m.remove(); render();
+    };
+  }
+}
+
+function viewReports(){
+  var wrap=el('div');
+  var c=el('div','card');
+  c.innerHTML='<h3>تقرير أرصدة الإجازات — '+db.year+'</h3>'+
+    '<div class="row tight"><button class="btn sm ghost" id="csv">تنزيل Excel/CSV</button>'+
+    '<button class="btn sm ghost" id="prt">طباعة</button></div>';
+  var html='<table><thead><tr><th>الموظف</th><th>القسم</th><th>الرصيد</th><th>استخدم</th><th>الباقي</th></tr></thead><tbody>';
+  var tot=0,totu=0;
+  db.employees.forEach(function(e){
+    var u=usedDays(e.id,db.year), b=(+e.balance||0);
+    tot+=b; totu+=u;
+    var pct = b>0 ? Math.min(100, Math.round(u*100/b)) : 0;
+    html+='<tr><td>'+esc(e.name)+'</td><td>'+esc(e.dept||'—')+'</td><td>'+b+'</td><td>'+u+'</td>'+
+      '<td>'+(b-u)+'<div class="bar"><i style="width:'+pct+'%"></i></div></td></tr>';
+  });
+  html+='</tbody></table>';
+  c.innerHTML+= (db.employees.length? html : '<p class="muted small">أضف موظفين عشان يظهر التقرير.</p>');
+  wrap.appendChild(c);
+
+  var c2=el('div','card');
+  c2.innerHTML='<h3>ملخص</h3>'+
+    '<div class="stat"><span>إجمالي الأرصدة</span><b>'+tot+' يوم</b></div>'+
+    '<div class="stat"><span>المستخدم</span><b>'+totu+' يوم</b></div>'+
+    '<div class="stat"><span>الباقي</span><b>'+(tot-totu)+' يوم</b></div>';
+  wrap.appendChild(c2);
+
+  setTimeout(function(){
+    var b=$('#csv'); if(b) b.onclick=exportCsv;
+    var p=$('#prt'); if(p) p.onclick=function(){ window.print(); };
+  },0);
+  return wrap;
+}
+
+function exportCsv(){
+  var rows=[['الموظف','الوظيفة','القسم','الرصيد','المستخدم','الباقي']];
+  db.employees.forEach(function(e){
+    var u=usedDays(e.id,db.year), b=(+e.balance||0);
+    rows.push([e.name,e.job||'',e.dept||'',b,u,b-u]);
+  });
+  var csv='\ufeff'+rows.map(function(r){ return r.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(','); }).join('\r\n');
+  var a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='leave-balances-'+db.year+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function viewSettings(){
+  var wrap=el('div');
+  var c=el('div','card');
+  c.innerHTML='<h3>بيانات الشركة</h3>'+
+    '<label>اسم الشركة</label><input id="sComp" value="'+esc(db.company||'')+'">'+
+    '<label>اسم مسؤول الموارد البشرية</label><input id="sHr" value="'+esc(db.hrName||'')+'">'+
+    '<label>السنة</label><input id="sYear" type="number" value="'+(db.year||new Date().getFullYear())+'">'+
+    '<div class="row tight" style="margin-top:12px"><button class="btn" id="sSave">حفظ</button></div>';
+  wrap.appendChild(c);
+
+  var c2=el('div','card');
+  c2.innerHTML='<h3>الترخيص</h3>'+
+    '<div class="stat"><span>الحالة</span><b>'+(licenceActive()?'مفعّل':'تجربة')+'</b></div>'+
+    (licenceActive()?('<div class="stat"><span>ينتهي</span><b>'+(licState().perp?'دائم':dstr(licState().exp))+'</b></div>'):'')+
+    '<p class="small muted">للتفعيل أو التجديد: <b style="direction:ltr;display:inline-block">'+CFG.phone+'</b></p>'+
+    '<div class="row tight"><a class="wa" href="'+CFG.wa+'" target="_blank" rel="noopener">واتساب</a>'+
+    '<button class="btn ghost sm" id="enterCode">عندي كود تفعيل</button></div>';
+  wrap.appendChild(c2);
+
+  var c3=el('div','card');
+  c3.innerHTML='<h3>نسخة احتياطية</h3>'+
+    '<p class="small muted">البيانات محفوظة على الجهاز ده. نزّل نسخة كل فترة.</p>'+
+    '<div class="row tight"><button class="btn sm ghost" id="bk">تنزيل نسخة</button>'+
+    '<button class="btn sm ghost" id="rs">استرجاع نسخة</button></div>'+
+    '<input type="file" id="bkFile" accept="application/json" class="hidden">';
+  wrap.appendChild(c3);
+
+  setTimeout(function(){
+    $('#sSave').onclick=function(){
+      db.company=$('#sComp').value.trim()||'شركتي';
+      db.hrName=$('#sHr').value.trim();
+      db.year=+$('#sYear').value||db.year;
+      save(); render(); toast('اتحفظ');
+    };
+    $('#enterCode').onclick=function(){ showGate('اكتب كود التفعيل'); };
+    $('#bk').onclick=function(){
+      var a=document.createElement('a');
+      a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(db));
+      a.download='leave-backup-'+isoDay(today())+'.json';
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    $('#rs').onclick=function(){ $('#bkFile').click(); };
+    $('#bkFile').onchange=function(ev){
+      var f=ev.target.files[0]; if(!f) return;
+      var rd=new FileReader();
+      rd.onload=function(){
+        try{ var d=JSON.parse(rd.result); if(!d || !d.employees) throw 0; db=d; save(); render(); toast('اتسترجع'); }
+        catch(e){ toast('الملف مش مظبوط'); }
+      };
+      rd.readAsText(f);
+    };
+  },0);
+  return wrap;
+}
+
+/* ---------- الإقلاع ---------- */
+function applyTheme(){
+  var t=lsGet(K_THEME,'dark');
+  document.documentElement.setAttribute('data-theme', t==='light'?'light':'dark');
+}
+function boot(force){
+  applyTheme();
+  var active = licenceActive();
+  if(!active){
+    var t=trialState();
+    if(t.left<=0 && !force){ showGate('فترة التجربة ('+CFG.trialDays+' أيام) خلصت على الجهاز ده. اكتب كود التفعيل عشان تكمّل.'); renderLicPill(); return; }
+  }
+  hideGate();
+  render();
+  if(!db.employees.length && !lsGet('leave_web_seeded',false)){
+    seedDemo();
+  }
+  recheckLicence();
+}
+function seedDemo(){
+  // بيانات تجريبية بسيطة أول مرة — تتشال من الإعدادات
+  db.employees=[
+    {id:'E1',name:'محمد أحمد',job:'محاسب',dept:'الحسابات',balance:21},
+    {id:'E2',name:'سارة علي',job:'أخصائي موارد بشرية',dept:'الموارد البشرية',balance:21},
+    {id:'E3',name:'مصطفى سعيد',job:'عامل إنتاج',dept:'الإنتاج',balance:21}
+  ];
+  db.company='شركتي';
+  save(); lsSet('leave_web_seeded',true);
+  render();
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  boot(false);
+  $('#themeBtn').onclick=function(){
+    var cur=lsGet(K_THEME,'dark');
+    lsSet(K_THEME, cur==='light'?'dark':'light');
+    applyTheme();
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+    b.onclick=function(){ tab=b.getAttribute('data-tab'); filter='all'; render(); };
+  });
+  if('serviceWorker' in navigator){
+    try{ navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(e){}
+  }
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+{
+ "python": {
+  "ar": "ابني برنامجك بايثون بإيدك",
+  "en": "Build Your Python Program Yourself",
+  "course_ar": "كورس بايثون",
+  "price": 300,
+  "pages": 52,
+  "file": "كتاب كورس بايثون بالكود - ابني برنامجك بايثون بإيدك.pdf"
+ },
+ "cs-basics": {
+  "ar": "أساسيات علوم الحاسب من الصفر",
+  "en": "Computer Science Basics from Zero",
+  "course_ar": "مسار مطور البرمجيات",
+  "price": 750,
+  "pages": 113,
+  "file": "كتاب الكورس - أساسيات علوم الحاسب من الصفر.pdf"
+ },
+ "english": {
+  "ar": "الإنجليزي من الصفر للاحتراف",
+  "en": "English from Zero to Professional",
+  "course_ar": "كورس الإنجليزي",
+  "price": 750,
+  "pages": 31,
+  "file": "كتاب كورس الإنجليزي - من الصفر للاحتراف.pdf"
+ },
+ "ml": {
+  "ar": "ابني نموذج ذكائك بإيدك",
+  "en": "Build Your Own AI Model",
+  "course_ar": "كورس تدريب الذكاء الاصطناعي",
+  "price": 600,
+  "pages": 295,
+  "file": "كتاب كورس تدريب الذكاء الاصطناعي - ابني نموذج ذكائك بإيدك.pdf"
+ },
+ "ai-agents": {
+  "ar": "بناء الـ AI Agents بإيدك",
+  "en": "Building AI Agents Yourself",
+  "course_ar": "كورس AI Agents",
+  "price": 600,
+  "pages": 37,
+  "file": "كتاب كورس الذكاء الاصطناعي Agents.pdf"
+ },
+ "ai-engineer": {
+  "ar": "مهندس ذكاء صناعي",
+  "en": "AI Engineer",
+  "course_ar": "كورس مهندس الذكاء الصناعي",
+  "price": 900,
+  "pages": 189,
+  "file": "كتاب مهندس ذكاء صناعي - الكتاب المرافق للكورس.pdf"
+ },
+ "ai-full": {
+  "ar": "الذكاء الاصطناعي الشامل من الصفر للاحتراف",
+  "en": "Complete AI from Zero to Professional",
+  "course_ar": "كورس الذكاء الاصطناعي الشامل",
+  "price": 900,
+  "pages": 338,
+  "file": "01 - كتاب الكورس الكامل - الذكاء الاصطناعي الشامل من الصفر للاحتراف.pdf"
+ },
+ "n8n": {
+  "ar": "ابني أتمتتك بإيدك مع n8n",
+  "en": "Build Your Automation with n8n",
+  "course_ar": "كورس n8n",
+  "price": 450,
+  "pages": 35,
+  "file": "كتاب كورس n8n - ابني أتمتتك بإيدك.pdf"
+ },
+ "seo": {
+  "ar": "السيو من الصفر للاحتراف",
+  "en": "SEO from Zero to Professional",
+  "course_ar": "كورس السيو",
+  "price": 450,
+  "pages": 28,
+  "file": "كتاب كورس السيو - من الصفر للاحتراف.pdf"
+ },
+ "ads": {
+  "ar": "ابني حملتك الإعلانية بإيدك",
+  "en": "Build Your Ad Campaign Yourself",
+  "course_ar": "كورس الإعلانات الممولة",
+  "price": 450,
+  "pages": 171,
+  "file": "كتاب كورس الإعلانات الممولة - ابني حملتك الإعلانية بإيدك.pdf"
+ },
+ "flutter": {
+  "ar": "ابني تطبيقك بإيدك: دارت وفلاتر",
+  "en": "Build Your App: Dart and Flutter",
+  "course_ar": "كورس دارت وفلاتر",
+  "price": 600,
+  "pages": 34,
+  "file": "كتاب كورس دارت وفلاتر - ابني تطبيقك بإيدك.pdf"
+ },
+ "csharp": {
+  "ar": "ابني برنامجك بـ C# بإيدك",
+  "en": "Build Your Program in C#",
+  "course_ar": "كورس C#",
+  "price": 300,
+  "pages": 35,
+  "file": "كتاب كورس C# - ابني برنامجك بـ C# بإيدك.pdf"
+ },
+ "odoo": {
+  "ar": "أودو من الصفر للتشغيل",
+  "en": "Odoo from Zero to Running",
+  "course_ar": "كورس أودو",
+  "price": 600,
+  "pages": 18,
+  "file": "كتاب كورس أودو - من الصفر للتشغيل.pdf"
+ },
+ "kali": {
+  "ar": "أمن المعلومات بكالي لينكس",
+  "en": "Information Security with Kali Linux",
+  "course_ar": "كورس كالي لينكس",
+  "price": 450,
+  "pages": 26,
+  "file": "كتاب كورس كالي لينكس - أمن المعلومات.pdf"
+ },
+ "cyber": {
+  "ar": "الأمن السيبراني الدفاعي",
+  "en": "Defensive Cybersecurity",
+  "course_ar": "كورس الأمن السيبراني",
+  "price": 550,
+  "pages": 120,
+  "file": "كتاب الأمن السيبراني الدفاعي - الكتاب المرافق للكورس.pdf"
+ },
+ "hacking": {
+  "ar": "الاختراق الأخلاقي واختبار الاختراق",
+  "en": "Ethical Hacking and Penetration Testing",
+  "course_ar": "كورس الأمن السيبراني",
+  "price": 550,
+  "pages": 103,
+  "file": "كتاب الاختراق الأخلاقي - الكتاب المرافق للكورس.pdf"
+ },
+ "quality": {
+  "ar": "كورس الجودة العامة للمصانع",
+  "en": "General Quality Course for Factories",
+  "course_ar": "كورس الجودة العامة",
+  "price": 450,
+  "pages": 260,
+  "file": "كتاب كورس الجودة العامة للمصانع - الكتاب المرافق للكورس.pdf"
+ },
+ "store": {
+  "ar": "ابني متجرك بإيدك",
+  "en": "Build Your Store Yourself",
+  "course_ar": "كورس ابني متجرك",
+  "price": 450,
+  "pages": 54,
+  "file": "كتاب كورس ابني متجرك بإيدك.pdf"
+ },
+ "platform": {
+  "ar": "ابني منصتك",
+  "en": "Build Your Platform",
+  "course_ar": "كورس ابني منصتك",
+  "price": 300,
+  "pages": 27,
+  "file": "كتاب ابني منصتك.pdf"
+ },
+ "fingerprint": {
+  "ar": "كتاب البصمة",
+  "en": "The Attendance Book",
+  "course_ar": "كورس البصمة",
+  "price": 600,
+  "pages": 13,
+  "file": "كتاب-البصمة.pdf"
+ },
+ "analysis": {
+  "ar": "ابني تحليل بياناتك بإيدك",
+  "en": "Build Your Data Analysis Yourself",
+  "course_ar": "كورس تحليل البيانات",
+  "price": 450,
+  "pages": 68,
+  "file": "analysis-book.pdf"
+ }
+}

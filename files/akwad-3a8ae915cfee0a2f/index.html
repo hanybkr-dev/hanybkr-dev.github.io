@@ -1,0 +1,175 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/files/akwad-3a8ae915cfee0a2f/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أكواد التفعيل — كل البرامج | م. هاني بكر</title>
+<style>
+:root{--b:#0d6b5f;--b2:#14a08c;--g:#c98a1b;--ink:#0f2b26;--muted:#5b6b66}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);
+background:linear-gradient(160deg,#0b3b34 0%,#0d6b5f 45%,#14a08c 100%);min-height:100vh}
+.wrap{max-width:760px;margin:0 auto}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.22);margin-bottom:14px}
+h1{font-size:21px;margin:0 0 6px;font-weight:900}
+p.sub{margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.7}
+label{display:block;font-size:14px;font-weight:800;margin:14px 0 6px}
+select{width:100%;text-overflow:ellipsis;padding:14px;border-radius:14px;border:1.5px solid #d7e0dd;background:#f8fbfa;font-size:16.5px;font-family:inherit;color:var(--ink);appearance:none;
+background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d6b5f' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+background-repeat:no-repeat;background-position:left 12px center;background-size:20px;padding-left:40px}
+select:focus{outline:none;border-color:var(--b2);background-color:#fff}
+.state{margin-top:14px;padding:14px;border-radius:16px;font-size:15px;font-weight:800;line-height:1.7}
+.state.ok{background:#eaf7ef;border:1.5px solid #b7e2c6;color:#12633a}
+.state.none{background:#fdf0ef;border:1.5px solid #f3b6b1;color:#8f1d16}
+.state.page{background:#fdf6e6;border:1.5px solid #efd79a;color:#7d5a08}
+.state a{color:#0d6b5f}
+.tbl{width:100%;border-collapse:collapse;margin-top:8px}
+.tbl th{font-size:13px;color:var(--muted);font-weight:800;text-align:right;padding:8px 6px;border-bottom:2px solid #eef2f1}
+.tbl td{padding:10px 6px;border-bottom:1px solid #eef2f1;vertical-align:middle}
+.tbl td.n{width:44px;color:var(--muted);font-weight:800;font-size:14px}
+.tbl td.c{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:800;letter-spacing:.06em;color:#0b4f46;word-break:break-all}
+.tbl td.a{width:74px;text-align:left}
+.copy{border:0;border-radius:999px;padding:9px 14px;background:#e2efec;color:#0d6b5f;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.copy:active{background:#cfe6e1}
+button.go{width:100%;margin-top:14px;padding:15px;border:0;border-radius:999px;color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;
+background:linear-gradient(135deg,var(--b),var(--b2));box-shadow:0 10px 24px rgba(13,107,95,.28)}
+button.go:disabled{opacity:.5;box-shadow:none}
+.hint{font-size:12.8px;color:#7a8a86;margin-top:10px;line-height:1.7}
+.count{display:inline-block;background:#f2f8f7;border:1px solid #dceae7;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;color:#0d6b5f;margin-top:10px}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<div id="gate" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#0b3b34 0%,#0d6b5f 45%,#14a08c 100%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Cairo,'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl">
+  <div style="background:#fff;border-radius:22px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:center;color:#0f2b26">
+    <h1 style="font-size:21px;margin:0 0 8px;font-weight:900">أكواد التفعيل — كل البرامج</h1>
+    <p style="font-size:14px;color:#5b6b66;line-height:1.85;margin:0 0 14px">الصفحة مقفولة بباسورد. اكتب الباسورد عشان تشوف الأكواد.</p>
+    <input id="gpw" type="password" autocomplete="current-password" spellcheck="false" placeholder="الباسورد" style="width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1.5px solid #d7e0dd;background:#f8fbfa;font-size:17px;text-align:center;color:#0f2b26;font-family:inherit">
+    <button id="ggo" type="button" style="width:100%;margin-top:14px;padding:15px;border:0;border-radius:999px;color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#0d6b5f,#14a08c)">دخول</button>
+    <div id="gerr" style="color:#b3261e;font-size:14px;font-weight:800;margin-top:10px;min-height:18px"></div>
+    <div style="font-size:12.5px;color:#7a8a86;margin-top:8px;line-height:1.7">الجهاز بيفضل مفتوح ٣٠ يوم بعد أول دخول.</div>
+  </div>
+</div>
+
+
+<div class="card">
+  <h1>أكواد التفعيل — كل البرامج</h1>
+  <p class="sub">اختار البرنامج، وبعدها نوع الكود. الأكواد دي حقيقية وشغالة على البرامج اللي فيها تفعيل. البرامج اللي لسه مفيهاش تفعيل مكتوب عليها كده بصراحة.</p>
+
+  <label for="prog">البرنامج</label>
+  <select id="prog"></select>
+
+  <label for="type">نوع الكود</label>
+  <select id="type"></select>
+
+  <div class="state" id="state"></div>
+  <div class="count" id="count" hidden></div>
+  <button class="go" id="copyAll" type="button" hidden>انسخ كل الأكواد</button>
+</div>
+
+<div class="card" id="tableCard" hidden>
+  <table class="tbl">
+    <thead><tr><th>#</th><th>الكود</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <div class="hint">للتفعيل أو كود جديد: واتساب <bdi dir="ltr">0100 821 9417</bdi> — <bdi dir="ltr">0122 290 3071</bdi><br>
+  الملف ده شغال من غير نت — كل الأكواد جواه.</div>
+</div>
+
+</div>
+<script>
+var DATA = [];
+var TYPES=[{k:"trial",label:"تجربة (يومين)"},{k:"m",label:"شهري (30 يوم)"},{k:"y",label:"سنوي (365 يوم)"},{k:"life",label:"مدى الحياة"}];
+
+function el(id){return document.getElementById(id);}
+var progSel=el('prog'), typeSel=el('type');
+
+function shortName(n){
+  var t=String(n||'').replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s+/g,' ').trim();
+  if(t.length>26) t=t.slice(0,26).replace(/[\s—-]+$/,'')+'…';
+  return t;
+}
+function fillProgs(){
+  progSel.innerHTML='';
+  DATA.forEach(function(p,i){
+    var o=document.createElement('option'); o.value=i;
+    o.textContent=shortName(p.name) + (p.status==='ready' ? '  ✓' : '');
+    progSel.appendChild(o);
+  });
+  if(DATA.length){ progSel.selectedIndex=0; }
+}
+
+function codesOf(p,t){ return (p.codes && p.codes[t]) ? p.codes[t] : []; }
+
+function paintTypes(){
+  var p=DATA[+progSel.value];
+  if(!p){ typeSel.innerHTML=''; return; }
+  typeSel.innerHTML='';
+  var avail=TYPES.filter(function(t){ return codesOf(p,t.k).length>0; });
+  if(!avail.length){ typeSel.disabled=true; var o=document.createElement('option'); o.textContent='مفيش أنواع متاحة'; typeSel.appendChild(o); return; }
+  typeSel.disabled=false;
+  avail.forEach(function(t){ var o=document.createElement('option'); o.value=t.k; o.textContent=t.label+' — '+codesOf(p,t.k).length+' كود'; typeSel.appendChild(o); });
+}
+
+function paint(){
+  var p=DATA[+progSel.value];
+  if(!p){ return; }
+  var st=el('state'), card=el('tableCard'), rows=el('rows'), cnt=el('count'), all=el('copyAll');
+  rows.innerHTML=''; card.hidden=true; cnt.hidden=true; all.hidden=true;
+  st.className='state '+(p.status==='ready'?'ok':(p.status==='page'?'page':'none'));
+  if(p.status==='none'){ st.innerHTML=p.note; return; }
+  if(p.status==='page'){ st.innerHTML=p.note + (p.url? ' <a href="'+p.url+'" target="_blank" rel="noopener">افتح الصفحة</a>' : ''); return; }
+  st.innerHTML='<b>'+p.name+'</b><br>'+p.note;
+  var list=codesOf(p,typeSel.value);
+  if(!list.length){ st.className='state none'; st.innerHTML='مفيش أكواد للنوع ده في البرنامج ده.'; return; }
+  card.hidden=false;
+  list.forEach(function(c,i){
+    var tr=document.createElement('tr');
+    var td1=document.createElement('td'); td1.className='n'; td1.textContent=(i+1);
+    var td2=document.createElement('td'); td2.className='c'; td2.textContent=c;
+    var td3=document.createElement('td'); td3.className='a';
+    var b=document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='نسخ';
+    b.addEventListener('click',function(){ copyText(c).then(function(){ b.textContent='اتنسخ ✓'; setTimeout(function(){b.textContent='نسخ';},1400); }); });
+    td3.appendChild(b);
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); rows.appendChild(tr);
+  });
+  cnt.hidden=false; cnt.textContent='عدد الأكواد: '+list.length;
+  all.hidden=false; all.onclick=function(){ copyText(list.join('\n')).then(function(){ all.textContent='اتنسخ الكل ✓'; setTimeout(function(){ all.textContent='انسخ كل الأكواد'; },1600); }); };
+}
+
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  return new Promise(function(res){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); res(); });
+}
+
+progSel.addEventListener('change',function(){ paintTypes(); paint(); });
+typeSel.addEventListener('change',paint);
+
+/* ---------- البوابة ---------- */
+function unlock(){
+  var g=document.getElementById('gate'); if(g) g.remove();
+  document.body.style.overflow='';
+}
+function boot(){
+  fetch('/api/cat/data',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){ DATA=j.data||[]; unlock(); fillProgs(); paintTypes(); paint(); })
+    .catch(function(){ document.body.style.overflow='hidden'; });
+}
+document.getElementById('ggo').addEventListener('click',function(){
+  var pw=document.getElementById('gpw').value, e=document.getElementById('gerr'), b=document.getElementById('ggo');
+  e.textContent='';
+  if(!pw){ e.textContent='اكتب الباسورد'; return; }
+  b.disabled=true; b.textContent='بيتأكد…';
+  fetch('/api/cat/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw})})
+    .then(function(r){ return r.json().then(function(j){ return {s:r.status,j:j}; }); })
+    .then(function(o){
+      b.disabled=false; b.textContent='دخول';
+      if(o.s===200&&o.j&&o.j.ok){ document.getElementById('gpw').value=''; boot(); }
+      else if(o.s===401){ e.textContent='الباسورد غلط'; }
+      else { e.textContent='مش قادر أتأكد دلوقتي — جرّب تاني'; }
+    })
+    .catch(function(){ b.disabled=false; b.textContent='دخول'; e.textContent='محتاج نت مرة واحدة'; });
+});
+document.getElementById('gpw').addEventListener('keydown',function(ev){ if(ev.key==='Enter') document.getElementById('ggo').click(); });
+boot();
+</script></body></html>

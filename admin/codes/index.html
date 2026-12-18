@@ -1,0 +1,466 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/admin/codes/"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d6b5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>مولّد أكواد البرامج — م. هاني بكر</title>
+<style>
+:root{--b:#0d6b5f;--b2:#14a08c;--g:#c98a1b;--ink:#0f2b26}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);
+background:linear-gradient(160deg,#0b3b34 0%,#0d6b5f 45%,#14a08c 100%);min-height:100vh}
+.wrap{max-width:760px;margin:0 auto}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.22);margin-bottom:14px}
+h1{font-size:21px;margin:0 0 6px;font-weight:900}
+h2{font-size:17px;margin:0 0 8px;font-weight:900}
+p.sub{margin:0 0 14px;font-size:14px;color:#5b6b66;line-height:1.7}
+label{display:block;font-size:14px;font-weight:800;margin:14px 0 6px}
+input[type=password],select{width:100%;padding:14px;border-radius:14px;border:1.5px solid #d7e0dd;background:#f8fbfa;font-size:16.5px;font-family:inherit;color:var(--ink)}
+select{appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d6b5f' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:20px;padding-left:40px}
+input:focus,select:focus{outline:none;border-color:var(--b2);background-color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1.5px solid #cfe0dc;background:#f2f8f7;font:inherit;font-size:14.5px;font-weight:800;color:#0d6b5f;cursor:pointer}
+.pill.on{background:var(--b);border-color:var(--b);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button.go{width:100%;margin-top:16px;padding:15px;border:0;border-radius:999px;color:#fff;font:inherit;font-size:18px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,var(--b),var(--b2));box-shadow:0 10px 24px rgba(13,107,95,.28)}
+button.go:disabled{opacity:.55;box-shadow:none}
+button.alt{width:100%;margin-top:10px;padding:14px;border:1.5px solid #cfe0dc;border-radius:999px;background:#f2f8f7;color:#0d6b5f;font:inherit;font-size:15.5px;font-weight:900;cursor:pointer}
+.err{color:#b3261e;font-size:14.5px;font-weight:800;margin-top:10px;min-height:18px}
+.hint{font-size:13px;color:#7a8a86;margin-top:10px;line-height:1.65}
+.warn{margin-top:14px;padding:14px;border-radius:16px;background:#fdeaea;border:1.5px solid #f3b6b1;color:#8f1d16;font-size:14px;font-weight:800;line-height:1.7}
+.info{margin-top:12px;padding:12px 14px;border-radius:14px;background:#f2f8f7;border:1px solid #dceae7;font-size:13.8px;line-height:1.7}
+.state{margin-top:12px;padding:13px;border-radius:14px;font-size:14.5px;font-weight:800;line-height:1.7}
+.state.ok{background:#eaf7ef;border:1.5px solid #b7e2c6;color:#12633a}
+.state.none{background:#fdf0ef;border:1.5px solid #f3b6b1;color:#8f1d16}
+.state.page{background:#fdf6e6;border:1.5px solid #efd79a;color:#7d5a08}
+.state a{color:#0d6b5f}
+.tbl{width:100%;border-collapse:collapse;margin-top:6px}
+.tbl th{font-size:12.5px;color:#5b6b66;font-weight:800;text-align:right;padding:7px 5px;border-bottom:2px solid #eef2f1}
+.tbl td{padding:9px 5px;border-bottom:1px solid #eef2f1;vertical-align:middle}
+.tbl td.n{width:40px;color:#5b6b66;font-weight:800;font-size:13.5px}
+.tbl td.c{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15.5px;font-weight:800;letter-spacing:.05em;color:#0b4f46;word-break:break-all}
+.tbl td.a{width:70px;text-align:left}
+.copy{border:0;border-radius:999px;padding:8px 12px;background:#e2efec;color:#0d6b5f;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.badge{display:inline-block;background:#fdf3e0;color:#8a5c0a;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
+[hidden]{display:none!important}
+</style><link rel="stylesheet" href="/assets/scale.css?v=4">
+</head><body><div class="wrap">
+
+<div class="card" id="gate">
+  <h1>مولّد أكواد البرامج</h1>
+  <p class="sub">الصفحة مقفولة بباسورد المولّد بتاعك. الباسورد بيتأكد منه على السيرفر وقت الدخول، ومش بيتحفظ ولا بيتسجل في أي مكان.</p>
+  <label for="pw">باسورد المولّد</label>
+  <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الباسورد">
+  <button class="go" id="enter" type="button">دخول</button>
+  <div class="err" id="gateErr"></div>
+  <div class="hint">محتاج نت مرة واحدة عشان يتأكد من الباسورد. التوليد بيتم على سيرفر الترخيص.</div>
+</div>
+
+<div id="app" hidden>
+
+  <div class="card">
+    <h2>توليد أكواد جديدة</h2>
+    <div class="info" id="srcInfo">…</div>
+
+    <label>البرنامج</label>
+    <select id="genProg"></select>
+
+    <label>نوع الكود</label>
+    <div class="chips" id="types">
+      <button class="pill" data-t="trial" type="button">تجربة (يومين)</button>
+      <button class="pill on" data-t="m" type="button">شهري (30 يوم)</button>
+      <button class="pill" data-t="y" type="button">سنوي (365 يوم)</button>
+      <button class="pill" data-t="life" type="button">مدى الحياة</button>
+    </div>
+
+    <label>العدد</label>
+    <div class="chips" id="counts">
+      <button class="pill" data-n="1" type="button">1</button>
+      <button class="pill" data-n="5" type="button">5</button>
+      <button class="pill on" data-n="10" type="button">10</button>
+      <button class="pill" data-n="25" type="button">25</button>
+      <button class="pill" data-n="50" type="button">50</button>
+    </div>
+
+    <button class="go" id="gen" type="button">طلّع الأكواد</button>
+    <div class="err" id="genErr"></div>
+    <div class="warn">الأكواد بتتخزن على سيرفر الترخيص (هاش بس) — مفيش أي طريقة تسترجع كود بعد ما تقفل الصفحة. نزّل ملف الأكواد واحفظه قبل ما تخرج.</div>
+  </div>
+
+  <div class="card" id="outCard" hidden>
+    <div class="info" id="outInfo"></div>
+    <div id="list"></div>
+    <button class="alt" id="copyAll" type="button">انسخ كل الأكواد</button>
+    <button class="alt" id="dlTxt" type="button">نزّل الأكواد (txt)</button>
+    <div class="hint">الأكواد بتتسجل على السيرفر أول ما تتولد — مفيش ملفات ترفعها. البرامج بتتحقق من السيرفر وقت التفعيل وكل ٢٤ ساعة.</div>
+  </div>
+
+
+  <div class="card">
+    <h2>الأكواد الصادرة</h2>
+    <p class="sub">كل كود اتصدّر من هنا: مدته، آخر يوم لتفعيله، وآخر يوم للترخيص على جهاز العميل. اختار برنامج أو «كل البرامج».</p>
+    <label for="lsProg">البرنامج</label>
+    <select id="lsProg"></select>
+    <button class="go" id="lsBtn" type="button">اعرض الأكواد</button>
+    <div class="err" id="lsErr"></div>
+    <div class="info" id="lsInfo"></div>
+    <div id="lsWrap" hidden style="overflow:auto">
+      <table class="tbl" id="lsTbl">
+        <thead><tr><th>البرنامج</th><th>الكود</th><th>المدة</th><th>ينتهي الكود</th><th>الترخيص لحد</th><th>الحالة</th><th>تاريخ الإصدار</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="hint">«ينتهي الكود» = آخر يوم ينفع فيه تفعيل الكود. «الترخيص لحد» = آخر يوم للترخيص على جهاز العميل بعد التفعيل (مدى الحياة = مفيش تاريخ). الأكواد اللي اتولّدت قبل التحديث ده الكود نفسه ما كانش متخزّن، فبتظهر منها أول ٤٠ كود بالهاش بس — كل الأكواد اللي هتتولّد من دلوقتي بتظهر كاملة بمدتها وتاريخها.</div>
+  </div>
+
+  <div class="card">
+    <h2>إلغاء كود عميل</h2>
+    <p class="sub">لو عميل وقف الاشتراك: اختار البرنامج من فوق، اكتب كوده هنا، واضغط «ألغي الكود». البرنامج بتاعه هيقفل أول ما يتصل بالسيرفر (خلال ٢٤ ساعة كحد أقصى، أو فورًا لو كان متصل).</p>
+    <label for="rvCode">كود التفعيل</label>
+    <input id="rvCode" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="XXX-M-XXXX-XXXX" style="width:100%;padding:14px;border-radius:14px;border:1.5px solid #d7e0dd;background:#f8fbfa;font-size:16px;font-family:ui-monospace,monospace;text-align:center;letter-spacing:.08em">
+    <button class="go" id="rvBtn" type="button">ألغي الكود</button>
+    <div class="err" id="rvErr"></div>
+    <div class="state ok" id="rvInfo" hidden></div>
+    <button class="alt" id="refreshInfo" type="button">حدّث حالة البرنامج المختار</button>
+  </div>
+
+  <div class="card">
+    <h2>أكواد المقاولات القديمة (النسخ اللي قبل السيرفر)</h2>
+    <p class="sub">برنامج المقاولات بيشتغل بأكواد موقّعة بتتحقق أوفلاين جوه البرنامج نفسه، مش من السيرفر — عشان كده ليه القسم ده. الأكواد بتتولّد من هنا بنفس الباسورد.</p>
+    <label for="mqDays">مدة الكود (بالأيام)</label>
+    <select id="mqDays">
+      <option value="30">شهر (30 يوم)</option>
+      <option value="365" selected>سنة (365 يوم)</option>
+      <option value="1825">٥ سنين</option>
+      <option value="3650">١٠ سنين</option>
+    </select>
+    <label for="mqCount">العدد</label>
+    <select id="mqCount">
+      <option value="1">1</option><option value="5">5</option><option value="10" selected>10</option><option value="25">25</option><option value="50">50</option>
+    </select>
+    <button class="go" id="mqGen" type="button">طلّع أكواد المقاولات</button>
+    <div class="err" id="mqErr"></div>
+    <div class="info" id="mqInfo" hidden></div>
+    <div id="mqList"></div>
+    <button class="alt" id="mqCopy" type="button" hidden>انسخ أكواد المقاولات</button>
+  </div>
+  <div class="card">
+    <h2>مكتبة الأكواد</h2>
+    <p class="sub">افتح ملف الأكواد اللي عندك (erp-codes-all.json) عشان تشوف أكواد أي برنامج وأي نوع. الأكواد مش متخزنة على الموقع عشان محدش يقدر يقراها من صفحة عامة.</p>
+    <input type="file" id="libFile" accept=".json,application/json" style="width:100%;padding:12px;border-radius:14px;border:1.5px solid #d7e0dd;background:#f8fbfa;font-family:inherit;font-size:14px">
+    <div class="err" id="libErr"></div>
+    <div id="libBody" hidden>
+      <label for="libProg">البرنامج</label>
+      <select id="libProg"></select>
+      <label for="libType">نوع الكود</label>
+      <select id="libType"></select>
+      <div class="state" id="libState"></div>
+      <button class="alt" id="libCopy" type="button" hidden>انسخ كل أكواد الاختيار ده</button>
+      <table class="tbl" id="libTbl" hidden><thead><tr><th>#</th><th>الكود</th><th></th></tr></thead><tbody id="libRows"></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <button class="alt" id="installBtn" type="button" hidden>تسطيب المولّد على الجهاز</button>
+    <div class="hint">بعد أول زيارة، المولّد بيفتح من غير نت (باسورد الدخول محتاج نت أول مرة في كل جهاز).</div>
+  </div>
+
+</div>
+</div>
+<script>
+var API='/api/lic';
+var PROGRAMS=[
+  {id:"clnc",name:"مساعد العيادة الذكي",prefix:"CLNC",status:"ready"},
+  {id:"taqsit",name:"نظام تقسيط الموبايلات",prefix:"TQ",status:"ready"},
+  {id:"erp-lms-crm",name:"نظام الإدارة المتكامل — ERP + LMS + CRM (الديمو)",prefix:"NILE",status:"ready"},
+  {id:"alum",name:"ورشة الألومنيوم والمطابخ",prefix:"ALUM",status:"ready"},
+  {id:"aqar",name:"برنامج مكتب العقارات",prefix:"AQAR",status:"ready"},
+  {id:"asnan",name:"برنامج عيادة الأسنان",prefix:"ASNA",status:"ready"},
+  {id:"clothing",name:"برنامج محل الملابس",prefix:"CLOT",status:"ready"},
+  {id:"eyada",name:"برنامج العيادة",prefix:"EYAD",status:"ready"},
+  {id:"gym",name:"برنامج الجيم",prefix:"GYM",status:"ready"},
+  {id:"hadana",name:"برنامج الحضانة",prefix:"HADA",status:"ready"},
+  {id:"hardware",name:"برنامج محل الحدايد",prefix:"HARD",status:"ready"},
+  {id:"kasir",name:"كاشير ومخزن",prefix:"KSR",status:"ready"},
+  {id:"laundry",name:"برنامج المغسلة",prefix:"LAUN",status:"ready"},
+  {id:"maktaba",name:"برنامج المكتبة",prefix:"MAKT",status:"ready"},
+  {id:"mobile",name:"برنامج محل الموبايلات",prefix:"MOBI",status:"ready"},
+  {id:"optics",name:"برنامج محل النظارات",prefix:"OPTI",status:"ready"},
+  {id:"pharmacy",name:"برنامج الصيدلية",prefix:"PHAR",status:"ready"},
+  {id:"pitch",name:"برنامج حجز الملاعب",prefix:"PITC",status:"ready"},
+  {id:"resto",name:"برنامج المطعم/الكافيه",prefix:"REST",status:"ready"},
+  {id:"santer",name:"برنامج السنتر التعليمي",prefix:"SANT",status:"ready"},
+  {id:"siyana",name:"برنامج مركز الصيانة",prefix:"SIYA",status:"ready"},
+  {id:"smarket",name:"برنامج السوبر ماركت",prefix:"SMAR",status:"ready"},
+  {id:"travel",name:"برنامج مكتب السفريات",prefix:"TRAV",status:"ready"},
+  {id:"warsha",name:"برنامج الورشة",prefix:"WARS",status:"ready"},
+  {id:"hr",name:"برنامج إدارة الموارد البشرية HR على Excel",prefix:"HR",status:"ready"},
+  {id:"moqawalat",name:"برنامج المقاولات",prefix:"MOQA",status:"page"},
+  {id:"einvoice",name:"نظام الفاتورة الإلكترونية: فاتورة بضريبة ١٤٪ ومستند جاهز لمنظومة الضرائب",prefix:"EINV",status:"ready"},
+  {id:"hospital",name:"برنامج المستشفيات",prefix:"HOSP",status:"ready"},
+  {id:"lab",name:"برنامج معمل التحاليل",prefix:"LAB",status:"ready"},
+  {id:"makhzan",name:"نظام المخزون — أصناف ومخازن واستلام وصرف وجرد",prefix:"MKHZ",status:"ready"},
+  {id:"professor",name:"نظام البروفسير — محاسبة كاملة من دليل الحسابات للميزانية",prefix:"PROF",status:"ready"},
+  {id:"smart",name:"نظام إدارة المبيعات والمشتريات والمخزون + النظام الذكي",prefix:"SMRT",status:"ready"},
+  {id:"bosma",name:"نظام الحضور والانصراف بالـQR — بصمة الموبايل",prefix:"BOSM",status:"ready"},
+  {id:"erp",name:"نظام ERP متكامل لإدارة التجارة والمخزون والحسابات",prefix:"ERP",status:"ready"},
+  {id:"delivery",name:"نظام شركات التوصيل وترتيب المسار",prefix:"DLVR",status:"page"},
+  {id:"voice-invoice",name:"الفاتورة بالصوت",prefix:"VOIC",status:"none"}
+];
+var TYPE={trial:{label:'تجربة',days:2},m:{label:'شهري',days:30},y:{label:'سنوي',days:365},life:{label:'مدى الحياة',days:0}};
+var picked='m', count=10, made=[], genProg=PROGRAMS[0].id, PW='';
+
+function el(id){return document.getElementById(id);}
+function prog(){for(var i=0;i<PROGRAMS.length;i++)if(PROGRAMS[i].id===genProg)return PROGRAMS[i];return PROGRAMS[0];}
+function api(path,body){
+  return fetch(API+'/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})})
+    .then(function(r){return r.json().catch(function(){return {ok:false,error:'server'};});})
+    .catch(function(){return {ok:false,error:'offline'};});
+}
+var ERRT={bad_password:'الباسورد غلط',offline:'محتاج نت عشان تكلّم السيرفر',server:'سيرفر الترخيص مش متاح دلوقتي',unknown_program:'البرنامج مش متسجل على السيرفر',bad_count:'العدد مش مظبوط',bad_type:'النوع مش مظبوط',no_kv:'السيرفر مش جاهز',not_found:'مفيش حاجة بالكود ده'};
+function errTxt(e){return ERRT[e]||('خطأ: '+e);}
+
+/* ---------- الباسورد ---------- */
+el('enter').addEventListener('click',function(){
+  var pw=el('pw').value.trim(),e=el('gateErr'),btn=el('enter');
+  e.textContent='';
+  if(!pw){e.textContent='اكتب الباسورد';return;}
+  btn.disabled=true;btn.textContent='بيتأكد…';
+  api('admin/ping',{password:pw}).then(function(j){
+    btn.disabled=false;btn.textContent='دخول';
+    el('pw').value='';
+    if(j&&j.ok){PW=pw;el('gate').hidden=true;el('app').hidden=false;infoLoad();loadIssued();}
+    else if(j&&j.error==='bad_password'){e.textContent='الباسورد غلط';}
+    else{e.textContent=errTxt(j&&j.error);}
+  });
+});
+
+/* ---------- حالة البرنامج على السيرفر ---------- */
+function infoLoad(){
+  var p=prog();
+  el('srcInfo').innerHTML='بيقرأ حالة <b>'+p.name+'</b> من السيرفر…';
+  api('admin/info',{password:PW,program:genProg}).then(function(j){
+    if(!j||!j.ok){el('srcInfo').innerHTML=errTxt(j&&j.error);return;}
+    var c=j.codes||{};
+    el('srcInfo').innerHTML='<b>'+p.name+'</b><br>على السيرفر: <b>'+(c.total||0)+'</b> كود · مستخدم <b>'+(c.used||0)+'</b> · ملغي <b>'+(c.revoked||0)+'</b> · أجهزة مفعّلة <b>'+((j.devices||[]).length)+'</b>';
+  });
+}
+
+(function(){
+  var s=el('genProg');
+  PROGRAMS.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name;s.appendChild(o);});
+  s.addEventListener('change',function(){genProg=s.value;made=[];el('outCard').hidden=true;infoLoad();});
+  var l=el('lsProg');
+  var all=document.createElement('option');all.value='all';all.textContent='كل البرامج';l.appendChild(all);
+  PROGRAMS.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name;l.appendChild(o);});
+})();
+
+/* ---------- الأكواد الصادرة: المدة وتاريخ الانتهاء ---------- */
+function durLabel(t){
+  if(t==='life')return 'مدى الحياة';
+  if(t==='y')return 'سنوي · 365 يوم';
+  if(t==='m')return 'شهري · 30 يوم';
+  if(t==='trial')return 'تجربة · 2 يوم';
+  return t||'—';
+}
+function progName(id){for(var i=0;i<PROGRAMS.length;i++)if(PROGRAMS[i].id===id)return PROGRAMS[i].name;return id;}
+function escH(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function dayStr(ms){
+  if(ms===null||ms===undefined||ms==='')return '—';
+  if(ms===0)return 'مدى الحياة';
+  var d=new Date(ms);
+  if(isNaN(d.getTime()))return '—';
+  return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');
+}
+function daysLeft(ms){
+  if(!ms)return '';
+  var n=Math.ceil((ms-Date.now())/86400000);
+  if(n<0)return ' (منتهي)';
+  return ' (باقي '+n+' يوم)';
+}
+function loadIssued(){
+  if(!PW){el('lsErr').textContent='ادخل الباسورد الأول';return;}
+  var btn=el('lsBtn');btn.disabled=true;btn.textContent='بيجيب…';
+  el('lsErr').textContent='';el('lsInfo').textContent='';
+  api('admin/list',{password:PW,program:el('lsProg').value}).then(function(j){
+    btn.disabled=false;btn.textContent='اعرض الأكواد';
+    if(!j||!j.ok){el('lsErr').textContent=errTxt(j&&j.error);return;}
+    var rows=j.codes||[];
+    el('lsInfo').innerHTML='<b>'+rows.length+'</b> كود'+(j.program==='all'?' في كل البرامج':'');
+    var tb=el('lsTbl').querySelector('tbody');tb.innerHTML='';
+    if(!rows.length){el('lsWrap').hidden=true;el('lsInfo').innerHTML+=' — مفيش أكواد لسه';return;}
+    rows.forEach(function(r){
+      var tr=document.createElement('tr');
+      var state = r.rev ? 'ملغي' : (r.used_by ? 'مستخدم' : 'متاح');
+      var codeTxt = r.code ? r.code : ('…'+r.h);
+      tr.innerHTML='<td>'+escH(progName(r.program))+'</td>'+
+        '<td dir="ltr" style="font-family:ui-monospace,monospace;white-space:nowrap">'+escH(codeTxt)+'</td>'+
+        '<td>'+escH(durLabel(r.t))+'</td>'+
+        '<td dir="ltr">'+escH(r.exp||'—')+'</td>'+
+        '<td dir="ltr">'+escH(dayStr(r.until)+daysLeft(r.until))+'</td>'+
+        '<td>'+escH(state)+'</td>'+
+        '<td dir="ltr">'+escH(dayStr(r.made))+'</td>';
+      tb.appendChild(tr);
+    });
+    el('lsWrap').hidden=false;
+  });
+}
+el('lsBtn').addEventListener('click',loadIssued);
+
+el('types').addEventListener('click',function(ev){
+  var b=ev.target.closest('.pill');if(!b)return;
+  [].forEach.call(el('types').children,function(x){x.classList.remove('on');});
+  b.classList.add('on');picked=b.getAttribute('data-t');
+});
+el('counts').addEventListener('click',function(ev){
+  var b=ev.target.closest('.pill');if(!b)return;
+  [].forEach.call(el('counts').children,function(x){x.classList.remove('on');});
+  b.classList.add('on');count=+b.getAttribute('data-n');
+});
+
+/* ---------- توليد على السيرفر ---------- */
+el('gen').addEventListener('click',function(){
+  var err=el('genErr'),btn=el('gen');
+  err.textContent='';
+  if(!PW){err.textContent='ادخل الباسورد الأول';return;}
+  btn.disabled=true;btn.textContent='بيولّد على السيرفر…';
+  api('admin/generate',{password:PW,program:genProg,type:picked,count:count}).then(function(j){
+    btn.disabled=false;btn.textContent='طلّع الأكواد';
+    if(!j||!j.ok){err.textContent=errTxt(j&&j.error);return;}
+    made=j.codes||[];
+    el('outInfo').innerHTML='<span class="badge">'+prog().name+' · '+TYPE[picked].label+'</span> · <b>'+made.length+'</b> كود · متخزنة على السيرفر · صالحة للتفعيل لحد <b>'+j.exp+'</b>';
+    var list=el('list');list.innerHTML='';
+    made.forEach(function(code,i){
+      var d=document.createElement('div');d.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:14px;background:#f3f8f7;border:1px solid #dceae7;margin-bottom:8px;flex-wrap:wrap';
+      var b=document.createElement('b');b.style.cssText='direction:ltr;font-family:ui-monospace,monospace;font-size:18px;letter-spacing:1.5px;color:#0b4f46';b.textContent=(i+1)+'. '+code;
+      var cp=document.createElement('button');cp.className='copy';cp.type='button';cp.textContent='نسخ';
+      cp.addEventListener('click',function(){navigator.clipboard.writeText(code).then(function(){cp.textContent='اتنسخ ✓';setTimeout(function(){cp.textContent='نسخ';},1400);});});
+      d.appendChild(b);d.appendChild(cp);list.appendChild(d);
+    });
+    el('outCard').hidden=false;el('outCard').scrollIntoView({behavior:'smooth',block:'start'});
+    infoLoad();
+  });
+});
+el('copyAll').addEventListener('click',function(){
+  navigator.clipboard.writeText(made.join('\n')).then(function(){el('copyAll').textContent='اتنسخ الكل ✓';setTimeout(function(){el('copyAll').textContent='انسخ كل الأكواد';},1500);});
+});
+function download(name,text,type){
+  var blob=new Blob([text],{type:type||'text/plain;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+el('dlTxt').addEventListener('click',function(){
+  var lines=['أكواد '+TYPE[picked].label+' — '+prog().name,'عدد: '+made.length,'متخزنة على سيرفر الترخيص',''];
+  made.forEach(function(c,i){lines.push((i+1)+'. '+c);});
+  lines.push('','للتفعيل أو كود جديد: واتساب 01008219417 — 01222903071');
+  download('codes-'+prog().id+'-'+picked+'-'+made.length+'.txt',lines.join('\n'));
+});
+
+
+/* ---------- إلغاء كود ---------- */
+el('rvBtn').addEventListener('click',function(){
+  var code=el('rvCode').value.trim().toUpperCase(),err=el('rvErr'),inf=el('rvInfo');
+  err.textContent='';inf.hidden=true;
+  if(!code){err.textContent='اكتب الكود الأول';return;}
+  el('rvBtn').disabled=true;el('rvBtn').textContent='بيلغي…';
+  api('admin/revoke',{password:PW,program:genProg,code:code}).then(function(j){
+    el('rvBtn').disabled=false;el('rvBtn').textContent='ألغي الكود';
+    if(j&&j.ok){inf.hidden=false;inf.textContent='اتلغى '+code+' — البرنامج بتاعه هيقفل أول اتصال بالسيرفر.';el('rvCode').value='';infoLoad();}
+    else if(j&&j.error==='not_found'){err.textContent='مفيش كود بالشكل ده في البرنامج المختار — اتأكد إنك مختار البرنامج الصح من فوق.';}
+    else err.textContent=errTxt(j&&j.error);
+  });
+});
+el('refreshInfo').addEventListener('click',infoLoad);
+
+
+/* ---------- المقاولات (نظامه الخاص) ---------- */
+var mqMade=[];
+el('mqGen').addEventListener('click',function(){
+  var err=el('mqErr'),btn=el('mqGen'),inf=el('mqInfo');
+  err.textContent='';inf.hidden=true;el('mqList').innerHTML='';el('mqCopy').hidden=true;
+  if(!PW){err.textContent='ادخل الباسورد الأول';return;}
+  btn.disabled=true;btn.textContent='بيولّد…';
+  fetch('/api/mq/gen',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({password:PW,program:'contractor',days:+el('mqDays').value,count:+el('mqCount').value})})
+   .then(function(r){return r.json();})
+   .then(function(j){
+     btn.disabled=false;btn.textContent='طلّع أكواد المقاولات';
+     if(!j||!j.ok){err.textContent=errTxt(j&&j.error);return;}
+     mqMade=j.codes||[];
+     inf.hidden=false;inf.innerHTML='المقاولات · <b>'+mqMade.length+'</b> كود · صالحة لحد <b>'+(j.exp_iso||'')+'</b>';
+     var box=el('mqList');
+     mqMade.forEach(function(c,i){
+       var d=document.createElement('div');d.style.cssText='padding:11px 14px;border-radius:14px;background:#f3f8f7;border:1px solid #dceae7;margin-top:8px;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:17px;letter-spacing:1px;color:#0b4f46';
+       d.textContent=(i+1)+'. '+c;box.appendChild(d);
+     });
+     el('mqCopy').hidden=false;
+   })
+   .catch(function(){btn.disabled=false;btn.textContent='طلّع أكواد المقاولات';err.textContent='محتاج نت عشان تكلّم السيرفر';});
+});
+el('mqCopy').addEventListener('click',function(){
+  navigator.clipboard.writeText(mqMade.join('\n')).then(function(){el('mqCopy').textContent='اتنسخ ✓';setTimeout(function(){el('mqCopy').textContent='انسخ أكواد المقاولات';},1500);});
+});
+
+/* ---------- مكتبة الأكواد ---------- */
+var LIB=null;
+var TYPES=[{k:'trial',label:'تجربة (يومين)'},{k:'m',label:'شهري (30 يوم)'},{k:'y',label:'سنوي (365 يوم)'},{k:'life',label:'مدى الحياة'}];
+function libCodes(p,t){return (p.codes&&p.codes[t])?p.codes[t]:[];}
+function libTypes(){
+  var p=LIB[+el('libProg').value],s=el('libType');
+  s.innerHTML='';
+  var avail=TYPES.filter(function(t){return libCodes(p,t.k).length>0;});
+  if(!avail.length){s.disabled=true;var o=document.createElement('option');o.textContent='مفيش أنواع متاحة';s.appendChild(o);return;}
+  s.disabled=false;
+  avail.forEach(function(t){var o=document.createElement('option');o.value=t.k;o.textContent=t.label+' — '+libCodes(p,t.k).length+' كود';s.appendChild(o);});
+}
+function libPaint(){
+  var p=LIB[+el('libProg').value],st=el('libState'),tbl=el('libTbl'),rows=el('libRows'),cp=el('libCopy');
+  rows.innerHTML='';tbl.hidden=true;cp.hidden=true;
+  st.className='state '+(p.status==='ready'?'ok':(p.status==='page'?'page':'none'));
+  if(p.status==='none'){st.innerHTML=p.note;return;}
+  if(p.status==='page'){st.innerHTML=p.note+(p.url?' <a href="'+p.url+'" target="_blank" rel="noopener">افتح الصفحة</a>':'');return;}
+  st.innerHTML='<b>'+p.name+'</b><br>'+p.note;
+  var list=libCodes(p,el('libType').value);
+  if(!list.length){st.className='state none';st.innerHTML='مفيش أكواد للنوع ده.';return;}
+  tbl.hidden=false;
+  list.forEach(function(c,i){
+    var tr=document.createElement('tr');
+    var td1=document.createElement('td');td1.className='n';td1.textContent=(i+1);
+    var td2=document.createElement('td');td2.className='c';td2.textContent=c;
+    var td3=document.createElement('td');td3.className='a';
+    var b=document.createElement('button');b.className='copy';b.type='button';b.textContent='نسخ';
+    b.addEventListener('click',function(){navigator.clipboard.writeText(c).then(function(){b.textContent='✓';setTimeout(function(){b.textContent='نسخ';},1200);});});
+    td3.appendChild(b);tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);rows.appendChild(tr);
+  });
+  cp.hidden=false;
+  cp.onclick=function(){navigator.clipboard.writeText(list.join('\n')).then(function(){cp.textContent='اتنسخ الكل ✓';setTimeout(function(){cp.textContent='انسخ كل أكواد الاختيار ده';},1500);});};
+}
+el('libFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0],err=el('libErr');
+  err.textContent='';
+  if(!f)return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      var d=JSON.parse(String(fr.result));
+      if(!Array.isArray(d)||!d.length)throw new Error('bad');
+      LIB=d;el('libBody').hidden=false;
+      var s=el('libProg');s.innerHTML='';
+      d.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=p.name+(p.status==='ready'?' ✓':'');s.appendChild(o);});
+      libTypes();libPaint();
+    }catch(e){err.textContent='الملف مش مقروء — لازم يكون ملف الأكواد (json) اللي معاك';}
+  };
+  fr.readAsText(f);
+});
+el('libProg').addEventListener('change',function(){libTypes();libPaint();});
+el('libType').addEventListener('change',libPaint);
+
+/* ---------- PWA ---------- */
+var installEvt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvt=e;var b=el('installBtn');if(b)b.hidden=false;});
+window.addEventListener('appinstalled',function(){installEvt=null;var b=el('installBtn');if(b)b.hidden=true;});
+el('installBtn').addEventListener('click',function(){if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(function(){installEvt=null;});});
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+</script></body></html>

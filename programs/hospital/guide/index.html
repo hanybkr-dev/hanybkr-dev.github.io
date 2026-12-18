@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/hospital/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام نظام المستشفيات — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لنظام المستشفيات: الأقسام والأسرّة، دخول المرضى، المواعيد، الأوامر الطبية، التمريض والعلامات الحيوية، غرف العمليات، الصيدلية، الفواتير والتأمين والتقارير.">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">م</div>
+    <div>
+      <h1>دليل استخدام نظام المستشفيات</h1>
+      <p class="sub">أسِرّة ومواعيد وعمليات وفواتير وتأمين — دليل التشغيل خطوة بخطوة</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="hospital-guide.pdf" download="دليل-نظام-المستشفيات.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">لوحة التحكم</a></li>
+      <li><a href="#s3">الأقسام والأسرّة</a></li>
+      <li><a href="#s4">دخول مريض</a></li>
+      <li><a href="#s5">المرضى والملف</a></li>
+      <li><a href="#s6">المواعيد والعيادات الخارجية</a></li>
+      <li><a href="#s7">الأوامر الطبية</a></li>
+      <li><a href="#s8">التمريض والعلامات الحيوية</a></li>
+      <li><a href="#s9">غرف العمليات</a></li>
+      <li><a href="#s10">الأطباء</a></li>
+      <li><a href="#s11">الصيدلية والمخزن</a></li>
+      <li><a href="#s12">الفواتير والتأمين</a></li>
+      <li><a href="#s13">التقارير</a></li>
+      <li><a href="#s14">أسئلة شائعة</a></li>
+      <li><a href="#s15">الدعم والتواصل</a></li>
+    </ol>
+    <a class="toc-cta" href="https://abni-bi-edak.pages.dev/programs/hospital/app/" target="_blank" rel="noopener">افتح البرنامج</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">نظام المستشفيات بيغطي يوم المستشفى من أوله لآخره: أسِرّة وأقسام، دخول مريض، مواعيد عيادات خارجية، أوامر طبية، ملاحظات تمريض وعلامات حيوية، غرف عمليات، صيدلية ومخزن، وفواتير بتأمين.</p>
+      <h3>الشاشات</h3>
+      <ul class="dots">
+        <li><b>لوحة التحكم:</b> الإشغال، المنومين، مواعيد وعمليات النهاردة، وإيراد اليوم.</li>
+        <li><b>الأقسام والأسرّة:</b> حالة كل سرير: مشغول، فاضي، تحت التنظيف.</li>
+        <li><b>المرضى:</b> ملفات المرضى وحالة كل واحد (منوم / خرج).</li>
+        <li><b>المواعيد:</b> عيادات خارجية — حضر، محجوز، لم يحضر.</li>
+        <li><b>الأوامر الطبية:</b> تحاليل، أشعة، أدوية، إجراءات.</li>
+        <li><b>التمريض:</b> الورديات والعلامات الحيوية.</li>
+        <li><b>غرف العمليات:</b> العمليات المجدولة والجارية وتكلفتها.</li>
+        <li><b>الأطباء:</b> التخصصات والمواعيد ورسوم الكشف.</li>
+        <li><b>الصيدلية والمخزن:</b> الأصناف والكميات وحد الطلب والصلاحية.</li>
+        <li><b>الفواتير والتأمين:</b> حصة المريض وحصة شركة التأمين.</li>
+        <li><b>التقارير:</b> التقرير المالي الشهري.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>ابدأ منين؟</b> الأقسام والأسرّة ← الأطباء ← التأمين ← بعد كده سجّل الدخول والمواعيد يوم بيوم. لو دخلت على البيانات التجريبية، هتلاقي مستشفى شغال بـ٩ مرضى منومين و٤ مواعيد و٥ عمليات.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> لوحة التحكم</h2>
+      <p class="lead">أول ما تفتح البرنامج بتشوف حالة المستشفى النهاردة في شاشة واحدة.</p>
+      <figure><img src="images/01-dashboard.jpg" alt="لوحة التحكم"><figcaption>لوحة التحكم — الإشغال والمواعيد والإيراد</figcaption></figure>
+      <table class="ref">
+        <tr><th>الرقم</th><th>معناه</th></tr>
+        <tr><td>نسبة الإشغال</td><td>عدد الأسرّة المشغولة من إجمالي الأسرّة</td></tr>
+        <tr><td>المرضى المنومين</td><td>عدد المرضى جوه المستشفى دلوقتي</td></tr>
+        <tr><td>مواعيد اليوم</td><td>مواعيد العيادات الخارجية</td></tr>
+        <tr><td>عمليات اليوم</td><td>العمليات في غرف العمليات</td></tr>
+        <tr><td>إيراد اليوم</td><td>المحصّل فعلياً النهاردة</td></tr>
+      </table>
+      <p>زرار <b>دخول مريض</b> فوق بيفتح شاشة الدخول على طول، وجدول <b>مواعيد اليوم</b> بيوريك الوقت والمريض والطبيب والحالة مع زرار <b>الملف</b>.</p>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> الأقسام والأسرّة</h2>
+      <p class="lead">خريطة المستشفى: كل قسم وأسرّته، وحالة كل سرير لحظة بلحظة.</p>
+      <figure><img src="images/02-beds.jpg" alt="الأقسام والأسرّة"><figcaption>الأقسام والأسرّة — حالة كل سرير</figcaption></figure>
+      <table class="ref">
+        <tr><th>حالة السرير</th><th>معناها</th></tr>
+        <tr><td>مشغول</td><td>فيه مريض منوم — اضغط تشوف اسمه وتشخيصه وتفتح ملفه</td></tr>
+        <tr><td>فاضي</td><td>جاهز لاستقبال مريض</td></tr>
+        <tr><td>تحت التنظيف</td><td>محتاج تعقيم قبل ما يتحط فيه مريض</td></tr>
+      </table>
+      <p>فوق بتلاقي إجمالي الأسرّة وعدد الأقسام، والمشغول والفاضي وتحت التنظيف، ونسبة الإشغال. اضغط على أي سرير تغيّر حالته أو تفتح ملف المريض اللي فيه.</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> دخول مريض</h2>
+      <p class="lead">الدخول هو اللي بيربط المريض بقسم وسرير وطبيب — ومنه بتبدأ الإقامة والفاتورة.</p>
+      <ol class="steps">
+        <li>دوس <b>دخول مريض</b> من لوحة التحكم أو من شاشة الأسرّة.</li>
+        <li>اختار المريض (أو سجّل مريض جديد) واكتب السن والتليفون.</li>
+        <li>اختار <b>القسم</b> و<b>السرير</b> الفاضي.</li>
+        <li>اختار <b>الطبيب</b> المعالج و<b>شركة التأمين</b> (أو نقدي).</li>
+        <li>احفظ — السرير بيتحول «مشغول»، والمريض بيظهر في المنومين.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>ملاحظة:</b> اختيار التأمين وقت الدخول مهم — عليه بيتحسب في الفاتورة حصة الشركة وحصة المريض.</div></div>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> المرضى والملف</h2>
+      <p class="lead">كل مريض ليه ملف: الكود، السن، القسم والسرير، الطبيب، التأمين، والحالة.</p>
+      <figure><img src="images/03-patients.jpg" alt="المرضى"><figcaption>المرضى — ملفات وحالة كل مريض</figcaption></figure>
+      <p>من الجدول دوس <b>الملف</b> تشوف تاريخ المريض: الدخول، الأوامر الطبية، الملاحظات، والفواتير. والحالة بتوريك مين منوم دلوقتي ومين خرج.</p>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> المواعيد والعيادات الخارجية</h2>
+      <p class="lead">مواعيد العيادات في يوم واحد: مين حجز، مين حضر، مين اتكشف، ومين ما جاش.</p>
+      <figure><img src="images/04-appointments.jpg" alt="المواعيد"><figcaption>المواعيد — حجز وحضور وكشف</figcaption></figure>
+      <ul class="dots">
+        <li><b>حجز موعد:</b> المريض والطبيب وسبب الزيارة والوقت.</li>
+        <li><b>حضر:</b> بيعلّم إن المريض وصل.</li>
+        <li><b>تم الكشف:</b> بعد ما الطبيب يخلص.</li>
+        <li><b>لم يحضر:</b> بيفضل مسجل عشان تتابعه.</li>
+      </ul>
+      <p>فوق ٤ أرقام: إجمالي اليوم، حضر، لسه محجوز، ولم يحضر.</p>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> الأوامر الطبية</h2>
+      <p class="lead">كل طلب الطبيب بيعمله للمريض بيتسجل في مكان واحد: تحاليل، أشعة، أدوية، إجراءات.</p>
+      <figure><img src="images/05-orders.jpg" alt="الأوامر الطبية"><figcaption>الأوامر الطبية — مطلوب وتم التنفيذ</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>أمر طبي</b> واختار المريض.</li>
+        <li>اختار النوع: تحليل، أشعة، دواء، إجراء.</li>
+        <li>اكتب التفاصيل والطبيب والتاريخ.</li>
+        <li>الأمر بيفضل «مطلوب» لحد ما حد يدوس <b>تنفيذ</b> — وبعدها بيبقى «تم التنفيذ».</li>
+      </ol>
+      <p>الفلاتر فوق بتخليك تشوف نوع واحد بس (كل التحاليل المطلوبة مثلاً) — مفيد للتمريض والصيدلية.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> التمريض والعلامات الحيوية</h2>
+      <p class="lead">كل ملاحظة تمريض بتتسجل بوردية وصاحبها، ومعاها العلامات الحيوية.</p>
+      <figure><img src="images/06-nursing.jpg" alt="التمريض"><figcaption>التمريض — العلامات الحيوية بالوردية</figcaption></figure>
+      <ul class="dots">
+        <li><b>الوردية:</b> صباحي / مسائي.</li>
+        <li><b>الملاحظة:</b> نص حر (ألم بالصدر، تحسن في التنفس...).</li>
+        <li><b>العلامات:</b> ضغط، حرارة، نبض، تنفس، سكر.</li>
+        <li><b>بواسطة:</b> اسم الممرض/الممرضة.</li>
+      </ul>
+      <p>فوق بتختار مريض واحد تشوف ملاحظاته كلها، أو <b>كل المرضى</b> في جدول واحد. زرار <b>ملاحظة جديدة</b> بيضيف ملاحظة في ثواني.</p>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> غرف العمليات</h2>
+      <p class="lead">جدول العمليات: المجدولة، اللي جوه الغرفة دلوقتي، واللي خلصت — بتكلفتها وفريقها.</p>
+      <figure><img src="images/07-or.jpg" alt="غرف العمليات"><figcaption>غرف العمليات — مجدولة وجارية وخلصت</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>عملية جديدة</b>.</li>
+        <li>اختار المريض والطبيب والغرفة والتاريخ والوقت.</li>
+        <li>اكتب فريق العملية والتكلفة.</li>
+        <li>دوس <b>بدء</b> لما العملية تبدأ، وبعدها علّمها «خلصت».</li>
+      </ol>
+      <p>فوق: عدد المجدولة، الجارية، اللي خلصت، وإجمالي قيمة العمليات.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> الأطباء</h2>
+      <p class="lead">قايمة الأطباء بتخصصاتهم ومواعيد عياداتهم ورسوم الكشف.</p>
+      <figure><img src="images/08-doctors.jpg" alt="الأطباء"><figcaption>الأطباء — التخصص والمواعيد والرسوم</figcaption></figure>
+      <p>كل طبيب: التخصص، التليفون، أيام ومواعيد العيادة، رسوم الكشف، عدد مرضاه، وعدد عملياته. زرار <b>طبيب جديد</b> بيضيف طبيب، و<b>تعديل</b> بيغيّر المواعيد أو الرسوم.</p>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> الصيدلية والمخزن</h2>
+      <p class="lead">مخزن أدوية المستشفى: كل صنف بشكله وسعره وكميته وحد الطلب وصلاحيته.</p>
+      <figure><img src="images/09-pharmacy.jpg" alt="الصيدلية والمخزن"><figcaption>الصيدلية والمخزن — الكميات وحد الطلب</figcaption></figure>
+      <table class="ref">
+        <tr><th>العمود</th><th>معناه</th></tr>
+        <tr><td>الصنف / الشكل</td><td>اسم الدواء وشكله (أقراص، كبسولات، محلول)</td></tr>
+        <tr><td>السعر</td><td>سعر الصرف للمريض</td></tr>
+        <tr><td>الكمية</td><td>المتاح في المخزن</td></tr>
+        <tr><td>حد الطلب</td><td>لو الكمية نزلت تحته، الصنف يبقى «ناقص»</td></tr>
+        <tr><td>الصلاحية</td><td>تاريخ انتهاء التشغيلة</td></tr>
+      </table>
+      <p>فوق: عدد الأصناف، النواقص، إجمالي الكميات، وقيمة المخزون. وزرار <b>صرف</b> جنب كل صنف بيخصم الكمية، و<b>تعديل</b> بيغيّر السعر أو الحد.</p>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">١٢</span> الفواتير والتأمين</h2>
+      <p class="lead">الفاتورة بتتقسم تلقائي على حصة التأمين وحصة المريض، والبرنامج بيحسب المتأخرات.</p>
+      <figure><img src="images/10-invoices.jpg" alt="الفواتير"><figcaption>الفواتير — حصة التأمين وحصة المريض</figcaption></figure>
+      <table class="ref">
+        <tr><th>الرقم</th><th>معناه</th></tr>
+        <tr><td>إجمالي المفوتر</td><td>قيمة كل الفواتير قبل التأمين</td></tr>
+        <tr><td>حصة التأمين</td><td>اللي على شركات التأمين</td></tr>
+        <tr><td>المحصّل</td><td>اللي اتدفع من المرضى</td></tr>
+        <tr><td>المتأخرات</td><td>اللي لسه على المرضى</td></tr>
+      </table>
+      <h3>شركات التأمين</h3>
+      <figure><img src="images/11-insurance.jpg" alt="التأمين"><figcaption>شركات التأمين — نسبة التغطية وحصة كل شركة</figcaption></figure>
+      <p>كل شركة ليها نسبة تغطية (٨٠٪، ٧٠٪، ٩٠٪) وعدد مرضى وإجمالي فواتير وحصة. و«نقدي» بتغطية ٠٪ للمرضى اللي بيدفعوا بنفسهم. تحت بتلاقي قايمة مرضى التأمين بالبوليصة والحالة.</p>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">١٣</span> التقارير</h2>
+      <p class="lead">التقرير المالي الشهري: المفوتر، حصة التأمين، حصة المرضى، المحصّل، والمتأخرات — مع الإيراد حسب القسم.</p>
+      <figure><img src="images/12-reports.jpg" alt="التقارير"><figcaption>التقرير المالي — الإيراد حسب القسم</figcaption></figure>
+      <ul class="dots">
+        <li><b>التحصيل اليومي:</b> أرقام لكل يوم في الشهر — تعرف أفضل وأضعف يوم.</li>
+        <li><b>الإيراد حسب القسم:</b> عمليات، إقامة، كشف، تحليل، صيدلية.</li>
+        <li><b>ملخص التأمين:</b> حصة كل شركة مستحقة.</li>
+      </ul>
+      <p>زرار <b>طباعة</b> بيطلع التقرير على A4 — جاهز للمدير أو المحاسب.</p>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">١٤</span> أسئلة شائعة</h2>
+      <div class="faq"><b>مريض خرج والسرير لسه مشغول؟</b><p>من شاشة الأقسام والأسرّة اضغط على السرير وغيّر حالته لـ«تحت التنظيف» وبعدها «فاضي».</p></div>
+      <div class="faq"><b>إزاي أعرف فاضي كام سرير في قسم معين؟</b><p>كل قسم في شاشة الأسرّة مكتوب فوقه المشغول من الإجمالي (١ / ١٢)، والأسرّة الفاضية واضحة بلونها.</p></div>
+      <div class="faq"><b>الفاتورة فيها حصة تأمين غلط؟</b><p>راجع شركة التأمين المسجلة على المريض ونسبة التغطية في شاشة التأمين — الحساب بيتعمل عليهم.</p></div>
+      <div class="faq"><b>إزاي أتابع أوامر طبية لسه ما اتنفذتش؟</b><p>من الأوامر الطبية، الفلتر بيفصل النوع، والحالة «مطلوب» معناها لسه محتاج تنفيذ.</p></div>
+      <div class="faq"><b>الملاحظات التمريضية بتتسجل إزاي؟</b><p>من شاشة التمريض دوس <b>ملاحظة جديدة</b>، اختار المريض والوردية واكتب العلامات الحيوية.</p></div>
+      <div class="faq"><b>ينفع أكتر من مستخدم في نفس الوقت؟</b><p>النسخة دي على جهاز واحد. لو محتاج أكتر من جهاز في نفس اللحظة (استقبال + تمريض + صيدلية)، كلّمنا.</p></div>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">١٥</span> الدعم والتواصل</h2>
+      <p class="lead">أي مشكلة أو استفسار، كلّمنا على واتساب — وابعت صورة للشاشة لو فيه رسالة خطأ.</p>
+      <dl class="kv">
+        <dt>واتساب</dt><dd><b style="direction:ltr;display:inline-block">0100 821 9417</b></dd>
+        <dt>البرمجة</dt><dd>مهندس / هاني بكر — تطبيقات وأنظمة إدارية</dd>
+      </dl>
+      <p style="font-size:14.4px;color:var(--muted);margin-top:16px">هذا الدليل يشرح نظام المستشفيات إصدار ١.٠. الشاشات والأرقام في الصور من النسخة التجريبية للمستشفى.</p>
+    </section>
+
+    <footer class="doc">نظام المستشفيات — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

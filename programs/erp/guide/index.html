@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/erp/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام نظام الإدارة المتكامل ERP — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لنظام الإدارة المتكامل: لوحة التحكم، المبيعات، المشتريات والموردين، المخزون والـIMEI، العملاء والتجار، الخزائن، المصروفات، المرتجعات، التقارير، الصلاحيات، والتفعيل.">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">ن</div>
+    <div>
+      <h1>دليل استخدام نظام الإدارة المتكامل ERP</h1>
+      <p class="sub">بيع وشراء ومخزون وخزائن وتقارير — دليل التشغيل خطوة بخطوة</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="erp-guide.pdf" download="دليل-نظام-الإدارة-ERP.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على النظام</a></li>
+      <li><a href="#s2">لوحة التحكم</a></li>
+      <li><a href="#s3">المبيعات</a></li>
+      <li><a href="#s4">المشتريات والموردين</a></li>
+      <li><a href="#s5">المخزون والأصناف</a></li>
+      <li><a href="#s6">العملاء والتجار</a></li>
+      <li><a href="#s7">الخزائن والحسابات</a></li>
+      <li><a href="#s8">المصروفات والإيرادات</a></li>
+      <li><a href="#s9">المرتجعات والشحن والخدمات</a></li>
+      <li><a href="#s10">التقارير</a></li>
+      <li><a href="#s11">قالب الفواتير والموظفين والمستخدمين</a></li>
+      <li><a href="#s12">سجل الحركات</a></li>
+      <li><a href="#s13">التجربة والتسطيب</a></li>
+      <li><a href="#s14">أسئلة شائعة</a></li>
+    </ol>
+    <a class="toc-cta" href="https://erp-demo.fullstack908070.workers.dev" target="_blank" rel="noopener">افتح النسخة التجريبية</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على النظام</h2>
+      <p class="lead">نظام إدارة متكامل لشركة تجارة وتوزيع: بيع وشراء ومخزون وخزائن ومصروفات وتقارير — كله في نظام واحد، وكل رقم فيه متسحب من اللي قبله.</p>
+      <p>الفكرة إن الشغل كله يبقى في مكان واحد: لما تبيع، الفاتورة بتنقص من المخزون وبتحصّل في الخزينة. ولما تشتري، الفاتورة بتزيد المخزون وبتسجّل اللي على الشركة للمورد. وبعدها لوحة التحكم والتقارير بيقولولك الربح والمخزون والمديونيات من غير ما تفتح شيت.</p>
+      <h3>أقسام النظام</h3>
+      <ul class="dots">
+        <li><b>لوحة التحكم:</b> صورة الشهر في شاشة واحدة.</li>
+        <li><b>المبيعات والمرتجعات:</b> فواتير البيع وربحية كل فاتورة.</li>
+        <li><b>المشتريات والموردين:</b> فواتير الشراء والتكلفة الفعلية.</li>
+        <li><b>المخزون والأصناف:</b> كميات لحظية ومتابعة IMEI.</li>
+        <li><b>العملاء والتجار:</b> كشوف حساب ومديونيات.</li>
+        <li><b>الخزائن والحسابات:</b> أرصدة وحركة نقدية.</li>
+        <li><b>المصروفات والإيرادات:</b> تصنيف وربط بالخزينة.</li>
+        <li><b>الشحن والخدمات:</b> أعمال الشحن وخدمات ما بعد البيع.</li>
+        <li><b>التقارير وقالب الفواتير والموظفين والمستخدمين وسجل الحركات.</b></li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>ابدأ من لوحة التحكم كل يوم.</b> هي اللي بتقولك تنبيهات نقص المخزون وأحدث الفواتير قبل ما تبدأ شغل.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> لوحة التحكم</h2>
+      <p class="lead">أول ما تفتح بتشوف حركة الشهر: مبيعات، مشتريات، صافي ربح، قيمة المخزون، تحصيلات، مصروفات، وأرصدة الخزائن.</p>
+      <figure><img src="images/01-dash.jpg" alt="لوحة التحكم"><figcaption>لوحة التحكم — حركة الشهر والتنبيهات</figcaption></figure>
+      <ul class="dots">
+        <li><b>مبيعات الشهر ومشتريات الشهر:</b> مع مقارنة بالشهر اللي فات.</li>
+        <li><b>صافي ربح الشهر وهامشه:</b> نسبة الربح من المبيعات.</li>
+        <li><b>قيمة المخزون:</b> بالوحدات وعدد الأصناف — وده رقم لازم يراجَع كل أسبوع.</li>
+        <li><b>مبيعات اليوم وتحصيلات الشهر:</b> الكاش اللي دخل من فواتير الآجل.</li>
+        <li><b>أرصدة الخزائن ومديونية العملاء:</b> في سطرين تحت بعض.</li>
+        <li><b>رسم المبيعات والمشتريات آخر ٦ شهور:</b> بتشوف الموسم بسرعة.</li>
+        <li><b>توزيع المبيعات حسب الفئة:</b> موبايلات وإكسسوارات وساعات وتابلت.</li>
+        <li><b>تنبيهات نقص المخزون:</b> الصنف، المتاح، الحد الأدنى، وزرار «تزويد».</li>
+        <li><b>أحدث فواتير البيع وأفضل ٥ موديلات وآخر الحركات.</b></li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>النسب المئوية اللي جنب الأرقام</b> في الديمو مش مظبوطة (زي «صافي ربح −١٨٠٪» و«هامش ٣٪» جنب رقم موجب). اعتبر الأرقام المطلقة، وراجع النسبة قبل ما تعتمد على اللوحة في قرار.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> المبيعات</h2>
+      <p class="lead">فواتير البيع بكل تفصيلة: العميل، قطاعي ولا جملة، نقدي ولا آجل، إجمالي الفاتورة، وهامش الربح بتاعها.</p>
+      <figure><img src="images/02-sales.jpg" alt="المبيعات"><figcaption>المبيعات — الفواتير والربحية</figcaption></figure>
+      <ul class="dots">
+        <li><b>ترقيم تلقائي:</b> INV-2456 وهكذا، بيزيد لوحده مع كل فاتورة.</li>
+        <li><b>نوع العميل:</b> قطاعي أو جملة — وده اللي بيحدد سعر البيع.</li>
+        <li><b>طريقة الدفع:</b> نقدي أو آجل، والآجل بيظهر بالمبلغ المتبقي على العميل.</li>
+        <li><b>هامش الربح لكل فاتورة:</b> جنب الإجمالي — بتشوف الفاتورة كسبانة كام.</li>
+        <li><b>ترقيم الصفحات:</b> النظام بيقسّم الفواتير صفحات (١٢ في الصفحة) وبتوصل لأي فاتورة قديمة.</li>
+      </ul>
+      <p>زرار <b>فاتورة بيع جديدة</b> فوق بيبدأ فاتورة، و<b>كل الفواتير</b> بيرجّعك للقايمة الكاملة.</p>
+      <div class="tip"><span class="i">💡</span><div><b>راجع هامش الفاتورة قبل ما تحفظها</b> مش بعد الشهر. فاتورة جملة بهامش ٢٪ ممكن تكون خسارة بعد المصاريف.</div></div>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> المشتريات والموردين</h2>
+      <p class="lead">فواتير الشراء من الموردين بالجنيه والدولار، وبكل فاتورة: الإجمالي، المدفوع، المتبقي، وحالتها.</p>
+      <figure><img src="images/03-purchases.jpg" alt="المشتريات"><figcaption>المشتريات والموردين — التكلفة الفعلية</figcaption></figure>
+      <ul class="dots">
+        <li><b>عملة الفاتورة:</b> EGP أو USD بسعر الصرف بتاعها — مفيد لو بتستورد.</li>
+        <li><b>المدفوع والمتبقي:</b> الفاتورة المسددة بالكامل بتظهر «مسددة».</li>
+        <li><b>عدد الأصناف</b> في كل فاتورة.</li>
+        <li><b>الموردين:</b> محليين ومستوردين، والفاتورة مربوطة بالمورد.</li>
+      </ul>
+      <p>التكلفة الفعلية للصنف بتتحسب من فواتير الشراء — يعني هامش الربح في المبيعات مبني على تكلفة حقيقية مش رقم ثابت.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> المخزون والأصناف</h2>
+      <p class="lead">كل صنف بكميته اللحظية وحدّه الأدنى وسعره وقيمة مخزونه، ومتابعة IMEI للموبايلات.</p>
+      <figure><img src="images/04-inventory.jpg" alt="المخزون"><figcaption>المخزون والأصناف — كميات وتنبيهات</figcaption></figure>
+      <table class="ref">
+        <tr><th>الخانة</th><th>معناها</th></tr>
+        <tr><td>الكود / الاسم</td><td>كود الصنف واسمه والموديل</td></tr>
+        <tr><td>الماركة والوصف</td><td>سامسونج، أسود · ١٢٨ جيجا…</td></tr>
+        <tr><td>المتاح</td><td>الكمية اللي في المخزن دلوقتي</td></tr>
+        <tr><td>الحد الأدنى</td><td>تحته بيطلع تنبيه نقص</td></tr>
+        <tr><td>سعر البيع وقيمة المخزون</td><td>سعر الوحدة × الكمية</td></tr>
+        <tr><td>الحالة</td><td>متاح / قارب على النفاد / نفد</td></tr>
+        <tr><td>IMEI</td><td>لموبايلات: متابعة كل جهاز بسيرياله</td></tr>
+      </table>
+      <div class="tip"><span class="i">💡</span><div><b>اضبط الحد الأدنى لكل صنف</b> من أول يوم. التنبيهات في لوحة التحكم بتتحرك على الرقم ده — صنف بحد أدنى صفر مش هينبهك أبدًا.</div></div>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> العملاء والتجار</h2>
+      <p class="lead">كل عميل أو تاجر بكشف حسابه: إجمالي تعاملاته، المدفوع، والمتبقي عليه.</p>
+      <figure><img src="images/05-customers.jpg" alt="العملاء"><figcaption>العملاء والتجار — المديونيات</figcaption></figure>
+      <ul class="dots">
+        <li><b>النوع:</b> قطاعي أو تاجر — وده اللي بيفرّق في الأسعار والتقارير.</li>
+        <li><b>العنوان والتليفون:</b> للتحصيل والتواصل.</li>
+        <li><b>إجمالي التعامل / المدفوع / المتبقي:</b> «مسدد» لو مفيش باقي.</li>
+        <li><b>آخر حركة:</b> تاريخ آخر فاتورة أو دفعة.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>اطبع كشف الحساب</b> وابعتُه للتجار الكبار آخر الشهر — أقصر طريق لتقليل المديونية.</div></div>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> الخزائن والحسابات</h2>
+      <p class="lead">كل خزينة برصيدها وحركتها: بيع نقدي، تحصيل، مشتريات، ومصروفات — والرصيد بيتحدّث مع كل حركة.</p>
+      <figure><img src="images/06-treasury.jpg" alt="الخزائن"><figcaption>الخزائن والحسابات — أرصدة وحركة نقدية</figcaption></figure>
+      <ul class="dots">
+        <li><b>إجمالي الخزائن بالجنيه</b> و<b>خزينة الدولار</b> منفصلين.</li>
+        <li><b>الحركة:</b> التاريخ، البيان، رقم المستند، الوارد، المنصرف، والرصيد بعد الحركة.</li>
+        <li><b>أنواع الحركة:</b> بيع نقدي، تحصيل من عميل، مشتريات، مصروف.</li>
+        <li><b>أكثر من خزينة:</b> خزينة رئيسية وخزائن فروع — كل حركة متسجلة على خزينتها.</li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>رصيد الخزينة لازم يطابق الدرج فعلًا.</b> لو فيه فرق، ابحث عن الحركة الناقصة في نفس اليوم — مش آخر الشهر.</div></div>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> المصروفات والإيرادات</h2>
+      <p class="lead">كل مصروف بتصنيفه (عام أو بضاعة) وربطه بالخزينة اللي دفعت، والإيرادات الأخرى في نفس الشاشة.</p>
+      <figure><img src="images/07-expenses.jpg" alt="المصروفات"><figcaption>المصروفات والإيرادات — تصنيف وربط بالخزينة</figcaption></figure>
+      <ul class="dots">
+        <li><b>التصنيف:</b> مصروفات عامة (إيجار، كهرباء، رواتب، تسويق) ومصروفات بضاعة (أكياس، فواتير حرارية).</li>
+        <li><b>الخزينة:</b> كل مصروف بيتخصم من خزينة محددة.</li>
+        <li><b>مين سجّل المصروف:</b> اسم الموظف — للمساءلة.</li>
+        <li><b>الإيرادات الأخرى:</b> أي دخل مش من فواتير البيع.</li>
+      </ul>
+      <p>توزيع المصروفات (عام / بضاعة) وإجمالي الإيرادات بيظهروا تحت الجدول — وده اللي بيحدد صافي الربح في لوحة التحكم.</p>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> المرتجعات والشحن والخدمات</h2>
+      <p class="lead">قسمين بيكمّلوا دورة البيع: مرتجع العميل، والشغل اللي مش فاتورة — شحن أو خدمة.</p>
+      <figure><img src="images/13-returns.jpg" alt="المرتجعات"><figcaption>المرتجعات</figcaption></figure>
+      <ul class="dots">
+        <li><b>المرتجعات:</b> بترجّع الصنف للمخزون وبتخصم من مبيعات الشهر.</li>
+        <li><b>الشحن والخدمات:</b> أعمال الشحن وخدمات ما بعد البيع بتكلفتها وإيرادها، منفصلة عن فواتير البيع.</li>
+      </ul>
+      <figure><img src="images/14-shipping.jpg" alt="الشحن والخدمات"><figcaption>الشحن والخدمات</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> التقارير</h2>
+      <p class="lead">تقارير الشهر: مبيعات، ربحية صنف، مخزون، مديونيات، ومصروفات.</p>
+      <figure><img src="images/08-reports.jpg" alt="التقارير"><figcaption>التقارير — ربحية الأصناف</figcaption></figure>
+      <ul class="dots">
+        <li><b>ربحية الصنف:</b> الكمية المباعة، الإيراد، الربح، ونسبة الهامش لكل موديل.</li>
+        <li><b>مقارنة الأصناف:</b> بتعرف منها اللي بيكسب فعلًا واللي بياخد مكان على الرف.</li>
+        <li><b>تقارير المخزون والمديونيات والمصروفات:</b> من نفس الشاشة.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>قرار الشراء الجاي</b> يتبني على تقرير ربحية الصنف مش على عدد القطع المباعة. صنف بيتبيع كتير بهامش ٥٪ مش أحسن من صنف بيتبيع نص الكمية بهامش ٢٠٪.</div></div>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> قالب الفواتير والموظفين والمستخدمين</h2>
+      <p class="lead">ثلاث شاشات إدارية: شكل الفاتورة المطبوعة، بيانات الموظفين، وصلاحيات المستخدمين.</p>
+      <figure><img src="images/09-invoice.jpg" alt="قالب الفواتير"><figcaption>قالب الفواتير — شكل الفاتورة المطبوعة</figcaption></figure>
+      <ul class="dots">
+        <li><b>قالب الفواتير:</b> اسم الشركة والشعار وبيانات الفاتورة المطبوعة (العميل، الأصناف، الإجمالي، الضريبة).</li>
+        <li><b>الموظفين:</b> بيانات فريق الشغل.</li>
+        <li><b>المستخدمين والصلاحيات:</b> مين يقدر يفتح إيه — مهم لو أكتر من واحد بيستخدم النظام.</li>
+      </ul>
+      <figure><img src="images/11-users.jpg" alt="المستخدمين"><figcaption>المستخدمين والصلاحيات</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">١٢</span> سجل الحركات</h2>
+      <p class="lead">كل حركة على النظام مسجلة: مين عملها، إمتى، وإيه اللي اتعمل.</p>
+      <figure><img src="images/12-log.jpg" alt="سجل الحركات"><figcaption>سجل الحركات — مين عمل إيه وإمتى</figcaption></figure>
+      <p>السجل بيوريك إنشاء الفواتير والقبض والصرف والتعديلات — مفيد لما تلاقي رقم غريب وتسأل: مين اللي عمله.</p>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">١٣</span> التجربة والتسطيب</h2>
+      <p class="lead">النسخة اللي بتفتحها نسخة تجريبية للعرض — 7 أيام.</p>
+      <ul class="dots">
+        <li><b>التجربة:</b> 7 أيام، والنظام شغال بكل أقسامه.</li>
+        <li><b>تسطيب البرنامج:</b> زرار في أعلى الشاشة بيجهّز البرنامج على جهازك (زي تطبيق على الموبايل أو الكمبيوتر).</li>
+        <li><b>البيانات:</b> دي بيانات شركة تجريبية (شركة النور للتجارة والتوزيع) عشان تشوف النظام شغال بأرقام حقيقية الشكل — بتتمسح وتبدأ ببياناتك انت.</li>
+        <li><b>الشراء والتفعيل:</b> بيتفق عليه مع م. هاني بكر على واتساب، والدفع فودافون كاش أو إنستاباي على 01008219417.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>قبل ما تشتري، جرّب دورة كاملة</b> على بياناتك: صنف جديد، فاتورة شراء، فاتورة بيع، مصروف، وبعدها بص على لوحة التحكم. لو الأرقام طلعت صح، النظام مناسب لشغلك.</div></div>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">١٤</span> أسئلة شائعة</h2>
+      <div class="faq">
+        <div class="q">ده نظام كامل ولا شاشات عرض؟</div>
+        <div class="a">نظام كامل: الفاتورة بتنقص من المخزون، والتحصيل بيدخل الخزينة، والمصروف بيتخصم منها، ولوحة التحكم بتجمع كل ده.</div>
+        <div class="q">بيدعم أكتر من فرع وخزينة؟</div>
+        <div class="a">أيوه، فيه خزينة رئيسية وخزائن فروع، وكل حركة متسجلة على خزينتها. عدد الفروع وطريقة التزامن بتتأكد على واتساب.</div>
+        <div class="q">بيدعم الشراء بالدولار؟</div>
+        <div class="a">أيوه، فاتورة الشراء بعملتها (EGP/USD) بسعر الصرف، وفيه خزينة دولار منفصلة.</div>
+        <div class="q">بيتابع IMEI للموبايلات؟</div>
+        <div class="a">أيوه، الأصناف اللي عليها علامة IMEI بيتم تتبع كل جهاز فيها بسيرياله.</div>
+        <div class="q">أقدر أمنع موظف من شاشة معينة؟</div>
+        <div class="a">أيوه، من «المستخدمين والصلاحيات» بتحدد كل مستخدم يشوف ويعدّل إيه.</div>
+        <div class="q">الفاتورة بتطلع بشكل كويس للعميل؟</div>
+        <div class="a">أيوه، من «قالب الفواتير» بتظبط اسم الشركة والشعار وبيانات الفاتورة المطبوعة.</div>
+        <div class="q">بياناتي بتتخزن فين؟</div>
+        <div class="a">على جهازك/المتصفح اللي بتفتح بيه النظام، وبتفضل ملكك. اسأل عن النسخة الاحتياطية وجدولها قبل ما تبدأ تدخّل بيانات حقيقية.</div>
+        <div class="q">ينفع أبدأ ببياناتي أنا؟</div>
+        <div class="a">أيوه، البيانات الحالية تجريبية للعرض — بتتمسح وتبدأ بأصنافك وعملائك ومورديك.</div>
+      </div>
+    </section>
+
+    <footer class="doc">نظام الإدارة المتكامل ERP — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/makhzan/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام نظام المخزون — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لبرنامج نظام المخزون: الأصناف، المخازن، الاستلام والصرف، التحويل، الجرد، تنبيهات النقص، الموردين، التقارير، التفعيل والتسطيب.">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">م</div>
+    <div>
+      <h1>دليل استخدام نظام المخزون</h1>
+      <p class="sub">أصناف ومخازن واستلام وصرف وجرد — دليل التشغيل خطوة بخطوة من أول فتحة لحد التفعيل</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="makhzan-guide.pdf" download="دليل-نظام-المخزون.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">أول فتح — لوحة التحكم</a></li>
+      <li><a href="#s3">التنقل والقايمة الجانبية</a></li>
+      <li><a href="#s4">الأصناف</a></li>
+      <li><a href="#s5">إضافة صنف جديد</a></li>
+      <li><a href="#s6">كارت الصنف وحركته</a></li>
+      <li><a href="#s7">المخازن</a></li>
+      <li><a href="#s8">إذن استلام (وارد)</a></li>
+      <li><a href="#s9">أذون الصرف (منصرف)</a></li>
+      <li><a href="#s10">التحويل بين المخازن</a></li>
+      <li><a href="#s11">الجرد</a></li>
+      <li><a href="#s12">تنبيهات النقص وإذن التزويد</a></li>
+      <li><a href="#s13">الموردين</a></li>
+      <li><a href="#s14">المستخدمين والصلاحيات</a></li>
+      <li><a href="#s15">التقارير والتصدير</a></li>
+      <li><a href="#s16">الإعدادات وصفارة النفاد</a></li>
+      <li><a href="#s17">شاشة التفعيل وكود الترخيص</a></li>
+      <li><a href="#s18">النسخة الاحتياطية وحفظ البيانات</a></li>
+      <li><a href="#s19">تسطيب البرنامج على الكمبيوتر</a></li>
+      <li><a href="#s20">تسطيب البرنامج على الموبايل</a></li>
+      <li><a href="#s21">الشغل من غير نت</a></li>
+      <li><a href="#s22">أسئلة شائعة</a></li>
+      <li><a href="#s23">الدعم والتواصل</a></li>
+    </ol>
+    <a class="toc-cta" href="https://abni-bi-edak.pages.dev/programs/makhzan/app/" target="_blank" rel="noopener">افتح البرنامج</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">نظام المخزون بيشتغل من المتصفح على الموبايل والكمبيوتر، من غير تنزيل برامج ولا سيرفر. بتسجّل كل حركة على الصنف مرة واحدة، والرصيد بيتظبط لوحده في كل مخزن: استلام وصرف وتحويل وجرد، مع تنبيهات نقص وصفارة بتزمر أول ما صنف يوصل للحد الأدنى.</p>
+      <h3>الأقسام اللي في البرنامج</h3>
+      <ul class="dots">
+        <li><b>المخزون:</b> الأصناف، المخازن، تنبيهات النقص.</li>
+        <li><b>الحركات:</b> استلام (وارد)، صرف (منصرف)، تحويل بين المخازن، الجرد.</li>
+        <li><b>الإدارة:</b> الموردين، المستخدمين والصلاحيات، التقارير، الإعدادات.</li>
+      </ul>
+      <h3>قبل ما تبدأ — ٣ حاجات مهمة</h3>
+      <ol class="steps">
+        <li>البرنامج بيحفظ بياناته <b>جوه المتصفح اللي بتفتح بيه</b> (مش على سيرفر). يعني لو مسحت بيانات المتصفح أو غيّرت الجهاز، البيانات مش هتنتقل لوحدها — عشان كده نزّل ملف الأصناف والحركات كل فترة (القسم ١٨).</li>
+        <li>النسخة اللي جاية فيها <b>بيانات تجريبية</b> لشركة «مدار للتجارة والتوزيع» — ٥٠ صنف و٣ مخازن وشهور حركات. تقدر ترجعها في أي وقت من زرار <span class="pill">↻</span> في الشريط العلوي، أو تعدّل عليها وتبدأ بأرقامك.</li>
+        <li>البرنامج بيفتح من لينك زي <span class="pill">abni-bi-edak.pages.dev/programs/makhzan/app</span>، وتقدر تسطّبه على الشاشة الرئيسية عشان يفتح في نافذة لوحده (الأقسام ١٩ و٢٠).</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> لو هتشتغل على مخزنك الحقيقي، ابدأ بالترتيب ده: المخازن ← الأصناف وحدود النقص ← رصيد افتتاحي بإذن استلام «جرد افتتاحي» ← بعد كده كل وارد وصرف يوم بيوم.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> أول فتح — لوحة التحكم</h2>
+      <p class="lead">أول ما تفتح البرنامج بتلاقي لوحة التحكم: صورة كاملة للمخزون في لمحة واحدة — القيمة، الأصناف، الحركة، والنقص.</p>
+      <figure><img src="images/01-dashboard.jpg" alt="لوحة التحكم"><figcaption>لوحة التحكم — المؤشرات والرسوم وتنبيهات النقص</figcaption></figure>
+      <h3>الكروت اللي فوق</h3>
+      <table class="ref">
+        <tr><th>المؤشر</th><th>معناه</th></tr>
+        <tr><td>قيمة المخزون</td><td>سعر الشراء × الرصيد الحالي لكل صنف في كل المخازن</td></tr>
+        <tr><td>عدد الأصناف</td><td>عدد الأصناف المسجلة، وتحتيه عدد الفئات والموردين</td></tr>
+        <tr><td>أصناف تحت الحد الأدنى</td><td>عدد الأصناف اللي محتاجة تزويد، وكام واحد منها نفد تماماً</td></tr>
+        <tr><td>وارد الشهر</td><td>قيمة أذون الاستلام في الشهر الحالي وعددها، ونسبة التغيير عن الشهر اللي فات</td></tr>
+        <tr><td>منصرف الشهر</td><td>قيمة أذون الصرف في الشهر الحالي وعددها</td></tr>
+        <tr><td>حركة اليوم</td><td>وارد ومنصرف النهاردة بالوحدة (مش بالجنيه)</td></tr>
+        <tr><td>مخزون راكد</td><td>أصناف ملهاش أي حركة خلال ٣٠ يوم</td></tr>
+        <tr><td>أكبر مورد الشهر</td><td>المورد اللي استلمت منه أكتر قيمة في الشهر</td></tr>
+      </table>
+      <h3>تحت المؤشرات</h3>
+      <ul class="dots">
+        <li><b>الوارد والمنصرف — آخر ٦ شهور:</b> أعمدة لكل شهر، الأزرق وارد والذهبي منصرف.</li>
+        <li><b>توزيع قيمة المخزون على المخازن:</b> نسبة كل مخزن من إجمالي قيمة المخزون.</li>
+        <li><b>تنبيهات نقص المخزون:</b> الأصناف اللي تحت الحد الأدنى، وفيه زرار «تزويد» جنب كل صنف بيفتح إذن استلام جاهز بالكمية المقترحة.</li>
+        <li><b>آخر الحركات:</b> أحدث الأذون — اضغط على أي واحد يفتحه.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>الشريط العلوي:</b> فيه بحث سريع (اكتب اسم صنف أو رقم إذن واضغط Enter)، وجرس التنبيهات، وزرار الصفارة (كتم/تشغيل)، وزرار التسطيب، وزرار <span class="pill">↻</span> لإرجاع البيانات التجريبية، وشريحة التجربة اللي بتفتح شاشة التفعيل.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> التنقل والقايمة الجانبية</h2>
+      <p class="lead">القايمة الجانبية على اليمين مقسومة ٣ مجموعات: المخزون، الحركات، الإدارة. كل شاشة ليها عنوان وتحتيه سطر بيقول هي بتعمل إيه.</p>
+      <h3>على الموبايل</h3>
+      <p>القايمة بتختفي وبتفتح من زرار <b>☰</b> اللي في أول الشريط العلوي. الكروت بتترتب تحت بعض، والجداول بتتحول لكروت صغيرة — تقدر تشتغل من الموبايل في المخزن وأنت واقف.</p>
+      <figure class="phone"><img src="images/02-dashboard-mobile.jpg" alt="لوحة التحكم على الموبايل"><figcaption>لوحة التحكم على الموبايل — الكروت تحت بعض</figcaption></figure>
+      <h3>شريحة التجربة</h3>
+      <p>جنب الشريط بتلاقي شريحة <span class="pill">تجربة: 7 أيام</span> — بتعد الأيام الباقية. اضغط عليها تفتح شاشة التفعيل ورقم الجهاز (القسم ١٧).</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> الأصناف</h2>
+      <p class="lead">شاشة الأصناف هي قلب البرنامج: كل صنف بكوده وفئته ووحدته ورصيده وحدوده وأسعاره، وقيمة مخزونه محسوبة بسعر الشراء.</p>
+      <figure><img src="images/03-items.jpg" alt="شاشة الأصناف"><figcaption>الأصناف — ٥٠ صنف في النسخة التجريبية</figcaption></figure>
+      <h3>الفلاتر اللي فوق</h3>
+      <ul class="dots">
+        <li><b>بحث:</b> بالكود أو الاسم.</li>
+        <li><b>الفئة:</b> مواد غذائية، معلبات وألبان، مشروبات، منظفات، عناية شخصية.</li>
+        <li><b>الحالة:</b> الكل، تحت الحد، متاح، نفد.</li>
+      </ul>
+      <h3>أعمدة الجدول</h3>
+      <table class="ref">
+        <tr><th>العمود</th><th>معناه</th></tr>
+        <tr><td>الصنف</td><td>اسم الصنف وتحته الكود (SKU-001)</td></tr>
+        <tr><td>الفئة / الوحدة</td><td>تصنيف الصنف ووحدة القياس (شيكارة، كرتونة، عبوة، بالة)</td></tr>
+        <tr><td>الرصيد</td><td>مجموع الرصيد في كل المخازن</td></tr>
+        <tr><td>الحد الأدنى</td><td>الرقم اللي لو الرصيد نزل تحته الصنف يظهر في تنبيهات النقص</td></tr>
+        <tr><td>سعر الشراء / سعر البيع</td><td>أسعار الصنف — قيمة المخزون بتتحسب بسعر الشراء</td></tr>
+        <tr><td>قيمة المخزون</td><td>الرصيد × سعر الشراء</td></tr>
+        <tr><td>الحالة</td><td>متاح، قريب من الحد، تحت الحد، نفد</td></tr>
+      </table>
+      <p>فوق الجدول بتلاقي ملخص الشاشة (عدد الأصناف وقيمتها وإجمالي الوحدات) وزرار <b>تصدير Excel</b> اللي بينزّل كل الأصناف في ملف CSV يفتح في Excel، وزرار <b>صنف جديد</b>.</p>
+      <figure class="phone"><img src="images/04-items-mobile.jpg" alt="الأصناف على الموبايل"><figcaption>الأصناف على الموبايل — نفس البيانات في كروت</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> إضافة صنف جديد</h2>
+      <p class="lead">زرار <b>صنف جديد</b> بيفتح نافذة بسيطة: الكود، الاسم، الفئة، الوحدة، الحد الأدنى، سعر الشراء، سعر البيع، والرصيد الافتتاحي.</p>
+      <figure><img src="images/05-item-new.jpg" alt="نافذة صنف جديد"><figcaption>نافذة صنف جديد</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>صنف جديد</b> فوق على الشمال.</li>
+        <li>اكتب الاسم والكود (لو سيبته فاضي البرنامج بيكمّله لوحده).</li>
+        <li>اختار الفئة والوحدة، وحدد <b>الحد الأدنى</b> — ده الرقم اللي بيتحكم في تنبيهات النقص.</li>
+        <li>اكتب سعر الشراء وسعر البيع. سعر الشراء هو اللي بتتحسب بيه قيمة المخزون.</li>
+        <li>احفظ. الصنف بيظهر في الجدول فوراً برصيد صفر لحد ما تعمل له إذن استلام.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>خد بالك:</b> الحد الأدنى مش رقم شكلي — لو سيبه صفر، الصنف عمره ما هيظهر في تنبيهات النقص ولا هتسمع الصفارة عليه.</div></div>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> كارت الصنف وحركته</h2>
+      <p class="lead">اضغط على اسم أي صنف في الجدول، وهتلاقي كارت فيه كل حاجة عنه: الرصيد في كل مخزن، وكل حركة دخلت أو خرجت عليه.</p>
+      <figure><img src="images/06-item-card.jpg" alt="كارت الصنف"><figcaption>كارت الصنف — الرصيد لكل مخزن وحركة الصنف</figcaption></figure>
+      <h3>إيه اللي بتشوفه فيه</h3>
+      <ul class="dots">
+        <li><b>الرصيد لكل مخزن:</b> تعرف الصنف موجود فين وكام.</li>
+        <li><b>حركة الصنف:</b> كل إذن استلام أو صرف أو تحويل أو تسوية جرد أثّر على الصنف، بالتاريخ والكمية.</li>
+        <li><b>الأسعار والحد الأدنى:</b> وتقدر تعدّلهم من نفس الكارت.</li>
+      </ul>
+      <p>ده أسرع مكان ترد بيه على سؤال العميل أو المورد: «الصنف ده دخل إمتى وخرج فين؟».</p>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> المخازن</h2>
+      <p class="lead">كل مخزن أو فرع ليه كارت لوحده: قيمته، عدد الأصناف اللي فيه، الوارد والمنصرف في آخر ٣ شهور، وأمين المخزن.</p>
+      <figure><img src="images/07-warehouses.jpg" alt="المخازن"><figcaption>المخازن — كارت لكل مخزن</figcaption></figure>
+      <ul class="dots">
+        <li><b>قيمة المخزون:</b> اللي واقف فلوس في المخزن ده دلوقتي.</li>
+        <li><b>عدد الأصناف:</b> كام صنف من إجمالي الأصناف موجود في المخزن (٤٧ من ٥٠ مثلاً).</li>
+        <li><b>وارد ومنصرف ٣ شهور:</b> حركة المخزن بالوحدة.</li>
+        <li><b>فتح المخزن:</b> بيفتحلك الأصناف مفلترة على المخزن ده.</li>
+      </ul>
+      <p>من فوق بتلاقي زرار <b>تحويل بين مخازن</b> وزرار <b>جرد جديد</b> — نفس الشاشتين اللي في قسم الحركات.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> إذن استلام (وارد)</h2>
+      <p class="lead">إذن الاستلام هو اللي بيزوّد الرصيد. كل إذن ليه رقم متسلسل (ST-0093) وتاريخ ومورد ومخزن وأصناف بكميات وأسعار.</p>
+      <figure><img src="images/09-receive-list.jpg" alt="أذون الاستلام"><figcaption>أذون الاستلام — كل وارد دخل المخزن</figcaption></figure>
+      <h3>الفلاتر</h3>
+      <ul class="dots">
+        <li><b>بحث:</b> برقم الإذن أو اسم المورد.</li>
+        <li><b>المورد:</b> تفلتر على مورد واحد.</li>
+        <li><b>المخزن:</b> تشوف وارد مخزن معين بس.</li>
+      </ul>
+      <p>فوق بتلاقي إجمالي الأذون وقيمتها، وزرار <b>تصدير Excel</b>، وزرار <b>إذن استلام جديد</b>.</p>
+      <h3>خطوات عمل إذن استلام</h3>
+      <figure><img src="images/10-receive-new.jpg" alt="إذن استلام جديد"><figcaption>إذن استلام جديد — المورد والمخزن والأصناف</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>إذن استلام جديد</b>.</li>
+        <li>اختار <b>المورد</b> و<b>المخزن</b> والتاريخ (التاريخ بييجي النهاردة لوحده).</li>
+        <li>تحت في «أصناف الإذن» دوس <b>+ إضافة صنف</b>، واختار الصنف واكتب الكمية وسعر الشراء. المتاح بيتعرض جنب الصنف عشان تعرف رصيده الحالي.</li>
+        <li>كرر لكل صنف في الإذن. الإجمالي بيتحسب لوحده تحت.</li>
+        <li>دوس <b>حفظ الإذن</b> — الرصيد بيزيد في المخزن المختار فوراً.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>ملاحظة:</b> سعر الشراء اللي بتكتبه في الإذن هو اللي بيتحسب عليه قيمة المخزون بعد كده، فاكتبه صح — مش لازم تطابق الفاتورة بالقرش، بس خليه قريب من الحقيقة.</div></div>
+    </section>
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> أذون الصرف (منصرف)</h2>
+      <p class="lead">إذن الصرف هو اللي بيخصم من الرصيد: بيع لفرع، تسليم لمندوب، استخدام داخلي، تالف ومكسور، أو عينة للعميل.</p>
+      <figure><img src="images/08-issue-list.jpg" alt="أذون الصرف"><figcaption>أذون الصرف — كل اللي خرج من المخزن</figcaption></figure>
+      <h3>الفلاتر</h3>
+      <ul class="dots">
+        <li><b>جهة الصرف:</b> فرع العبور، فرع الجيزة، فرع سموحة، مندوب الجملة، استخدام داخلي، تالف ومكسور، عينة للعميل.</li>
+        <li><b>المخزن:</b> الصرف من مخزن معين بس.</li>
+        <li><b>بحث:</b> برقم الإذن.</li>
+      </ul>
+      <p>فوق بتلاقي عدد الأذون وقيمتها بالتكلفة، وزرار <b>تصدير Excel</b> وزرار <b>إذن صرف جديد</b>.</p>
+      <h3>خطوات عمل إذن صرف</h3>
+      <figure><img src="images/11-issue-new.jpg" alt="إذن صرف جديد"><figcaption>إذن صرف جديد — جهة الصرف والمخزن والأصناف</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>إذن صرف جديد</b>.</li>
+        <li>اختار <b>جهة الصرف</b> (الفرع أو المندوب أو سبب الصرف) و<b>من مخزن</b> والتاريخ.</li>
+        <li>في «أصناف الإذن» دوس <b>+ إضافة صنف</b>، واختار الصنف واكتب الكمية. عمود <b>المتاح</b> بيوريك رصيد الصنف في المخزن ده قبل ما تصرف.</li>
+        <li>الإجمالي بيتحسب بالتكلفة، والرصيد بينقص فوراً أول ما تحفظ.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>خد بالك:</b> الصرف بيتخصم بالتكلفة مش بسعر البيع. لو عايز تعرف مبيعاتك وربحك، ده مش برنامج مبيعات — ده برنامج مخزون، والبيع الحقيقي بيتسجل في الكاشير أو برنامج المحاسبة.</div></div>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> التحويل بين المخازن</h2>
+      <p class="lead">التحويل بينقل صنف من مخزن لمخزن في حركة واحدة: بينقص من المصدر وبيزيد في المستلم، والرصيد الكلي ما بيتغيرش.</p>
+      <figure><img src="images/12-transfer-list.jpg" alt="التحويلات"><figcaption>التحويلات بين المخازن</figcaption></figure>
+      <h3>خطوات التحويل</h3>
+      <figure><img src="images/13-transfer-new.jpg" alt="تحويل جديد"><figcaption>تحويل جديد — من مخزن إلى مخزن</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>تحويل جديد</b>.</li>
+        <li>اختار <b>من مخزن</b> و<b>إلى مخزن</b> (لازم يكونوا مختلفين) والتاريخ.</li>
+        <li>أضف الأصناف والكميات — المتاح في المخزن المصدر بيتعرض جنب كل صنف.</li>
+        <li>دوس <b>تنفيذ التحويل</b>.</li>
+      </ol>
+      <p>كل تحويل ليه رقم متسلسل (TR-015) وبيظهر في كارت الصنف مرتين: خروج من المخزن المصدر ودخول للمخزن المستلم.</p>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> الجرد</h2>
+      <p class="lead">الجرد هو مطابقة الرصيد الدفتري (اللي في البرنامج) بالرصيد الفعلي (اللي على الرف). البرنامج بيحسب الفرق ويعمله تسوية.</p>
+      <figure><img src="images/14-stocktake-list.jpg" alt="جلسات الجرد"><figcaption>جلسات الجرد — كل جرد اتعمل وفروقه</figcaption></figure>
+      <h3>خطوات عمل جرد</h3>
+      <figure><img src="images/15-stocktake-new.jpg" alt="جرد جديد"><figcaption>جرد جديد — الدفتري مقابل الفعلي</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>جرد جديد</b>.</li>
+        <li>اختار <b>المخزن</b> وتاريخ الجرد — البرنامج بيجيب كل أصناف المخزن بالرصيد الدفتري.</li>
+        <li>امشي على الأصناف واكتب <b>الرصيد الفعلي</b> اللي عدّيته على الرف. الفرق بيتحسب لوحده (زيادة أو عجز).</li>
+        <li>دوس <b>اعتماد الجرد</b> — الأرصدة بتتظبط على الفعلي، والجلسة بتتسجل باسمها وتاريخها.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> اعمل جرد في آخر كل شهر أو قبل الجرد الضريبي. الجلسات القديمة بتفضل محفوظة، فتقدر تقارن العجز بين شهر وشهر وتعرف المشكلة فين.</div></div>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">١٢</span> تنبيهات النقص وإذن التزويد</h2>
+      <p class="lead">الشاشة دي بتجمعلك كل الأصناف اللي محتاجة تزويد في مكان واحد، وبتحسبلك الكمية المقترحة وقيمة التزويد.</p>
+      <figure><img src="images/16-alerts.jpg" alt="تنبيهات النقص"><figcaption>تنبيهات النقص — اللي نفد واللي تحت الحد</figcaption></figure>
+      <h3>اللي بتشوفه فيها</h3>
+      <ul class="dots">
+        <li><b>أصناف نفدت:</b> رصيدها صفر في كل المخازن.</li>
+        <li><b>تحت الحد الأدنى:</b> محتاجة تزويد قريب.</li>
+        <li><b>قيمة التزويد المقترح:</b> لو طلبت كل اللي ناقص، هتصرف كام.</li>
+        <li><b>جدول الأصناف:</b> الرصيد، الحد الأدنى، الكمية المقترحة (لتغطية ضعف الحد الأدنى)، قيمة التزويد، والمخزن الأقل رصيداً.</li>
+      </ul>
+      <h3>من التنبيه لإذن التزويد</h3>
+      <figure><img src="images/17-replenish.jpg" alt="إذن تزويد"><figcaption>إذن تزويد — إذن استلام جاهز بالكميات المقترحة</figcaption></figure>
+      <ol class="steps">
+        <li>من تنبيهات النقص دوس <b>إذن تزويد</b> — بيفتحلك إذن استلام معمول بالكميات المقترحة.</li>
+        <li>راجع الكميات وعدّلها لو حابب، واختار المورد والمخزن.</li>
+        <li>احفظ. الرصيد بيزيد والتنبيه بيتشال لوحده.</li>
+      </ol>
+      <p>وفي الشاشة نفسها زرار <b>تصدير</b> بينزّل قائمة النواقص في ملف — تقدر تبعتها للمورد أو للمدير.</p>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">١٣</span> الموردين</h2>
+      <p class="lead">كل مورد ليه سجل: المسؤول، الموبايل، العنوان، عدد أذون الاستلام، عدد الأصناف، وإجمالي التوريد وآخر توريد.</p>
+      <figure><img src="images/18-suppliers.jpg" alt="الموردين"><figcaption>الموردين — حجم التوريد لكل مورد</figcaption></figure>
+      <h3>إضافة مورد جديد</h3>
+      <figure><img src="images/19-supplier-new.jpg" alt="مورد جديد"><figcaption>نافذة مورد جديد</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>مورد جديد</b>.</li>
+        <li>اكتب الاسم، اسم المسؤول، الموبايل، والعنوان.</li>
+        <li>احفظ — المورد بيظهر في قايمة اختيار المورد جوه إذن الاستلام على طول.</li>
+      </ol>
+      <p>من نفس الشاشة تقدر تصدّر قايمة الموردين، وتشوف مين أكبر مورد عندك بضغطة.</p>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">١٤</span> المستخدمين والصلاحيات</h2>
+      <p class="lead">تقدر تضيف أمين مخزن لكل فرع، ومحاسب، ومراجع — كل واحد بصلاحية، وبتبعتله دعوة على واتساب.</p>
+      <figure><img src="images/20-users.jpg" alt="المستخدمين"><figcaption>المستخدمين — الصلاحيات وآخر دخول</figcaption></figure>
+      <h3>الصلاحيات المتاحة</h3>
+      <table class="ref">
+        <tr><th>الصلاحية</th><th>بتعمل إيه</th></tr>
+        <tr><td>مدير النظام</td><td>كل حاجة: الأصناف والمخازن والحركات والمستخدمين والإعدادات</td></tr>
+        <tr><td>أمين مخزن</td><td>الاستلام والصرف والتحويل والجرد في مخزنه</td></tr>
+        <tr><td>محاسبة مخازن</td><td>متابعة الأرصدة والتقارير</td></tr>
+        <tr><td>مراجع مخازن</td><td>يطّلع على التقارير من غير ما يعدّل</td></tr>
+      </table>
+      <h3>الدعوات</h3>
+      <ul class="dots">
+        <li><b>دعوة</b> جنب كل مستخدم: بتفتحلك لينك شخصي للموظف تبعتهوله على واتساب.</li>
+        <li><b>دعوة الكل واتساب:</b> بتبعت الدعوات لكل المستخدمين مرة واحدة.</li>
+        <li><b>الحالة:</b> نشط أو موقوف — الموقوف ما يقدرش يدخل.</li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>مهم:</b> في النسخة الحالية الدخول باسم المستخدم والصلاحية للعرض والتنظيم — يعني مفيش كلمة سر منفصلة لكل مستخدم على نفس الجهاز. لو محتاج فروع منفصلة بصلاحيات مقفولة، كلّمنا.</div></div>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">١٥</span> التقارير والتصدير</h2>
+      <p class="lead">شاشة التقارير بتجمعلك الوارد والمنصرف وقيمة المخزون على أي فترة تختارها.</p>
+      <figure><img src="images/21-reports.jpg" alt="التقارير"><figcaption>التقارير — حركة المخزون على الفترة</figcaption></figure>
+      <h3>الفترة</h3>
+      <p>فوق بتلاقي اختيارات جاهزة: <b>الشهر الحالي</b>، <b>آخر ٣٠ يوم</b>، <b>آخر ٩٠ يوم</b>، <b>كل الفترة</b> — أو حدد <b>من / إلى</b> بنفسك.</p>
+      <h3>اللي بيطلع في التقرير</h3>
+      <ul class="dots">
+        <li><b>إجمالي الوارد:</b> القيمة والوحدات وعدد الأذون.</li>
+        <li><b>إجمالي المنصرف:</b> القيمة والوحدات وعدد الأذون.</li>
+        <li><b>صافي الحركة:</b> وارد ناقص منصرف بالتكلفة.</li>
+        <li><b>قيمة المخزون الآن:</b> القيمة والوحدات الحالية.</li>
+        <li><b>الحركة الشهرية:</b> جدول آخر ٦ شهور وارد ومنصرف وصافي.</li>
+        <li><b>المخازن:</b> لكل مخزن الأصناف وقيمة المخزون ووارد ومنصرف الفترة.</li>
+        <li><b>قيمة المخزون حسب الفئة:</b> القيمة والنسبة لكل فئة.</li>
+        <li><b>أكتر ٨ أصناف حركة:</b> الأصناف اللي بتتحرك أكتر — دي اللي لازم تفضل متوفرة دايماً.</li>
+      </ul>
+      <p>زرار <b>تصدير Excel</b> بينزّل التقرير كملف CSV يفتح في Excel، وتقدر تطبعه أو تحوّله PDF من Excel.</p>
+    </section>
+
+    <section class="sec" id="s16">
+      <h2><span class="n">١٦</span> الإعدادات وصفارة النفاد</h2>
+      <p class="lead">الإعدادات فيها حاجتين: تسطيب البرنامج على الجهاز، والصفارة اللي بتزمر لما صنف يوصل للحد الأدنى.</p>
+      <figure><img src="images/22-settings.jpg" alt="الإعدادات"><figcaption>الإعدادات — التسطيب والصفارة</figcaption></figure>
+      <h3>الصفارة</h3>
+      <figure><img src="images/23-settings-sound.jpg" alt="صفارة نفاد المخزون"><figcaption>صفارة نفاد المخزون — الصوت والكتم</figcaption></figure>
+      <ul class="dots">
+        <li><b>مستوى الصوت:</b> ظبطه من السلايدر (٧٠٪ افتراضي).</li>
+        <li><b>متى بتزمر:</b> أول ما تلمس الشاشة (المتصفح بيمنع الصوت قبل أول تفاعل)، وبعد كده كل مرة صنف يوصل للحد الأدنى أو يخلص.</li>
+        <li><b>الكتم:</b> من زرار الجرس في الشريط العلوي.</li>
+        <li><b>تجربة الصفارة:</b> زرار بيشغّل الصوت عشان تتأكد إنه شغال على جهازك.</li>
+      </ul>
+      <h3>حدود النقص</h3>
+      <p>تحت في نفس الشاشة جدول بكل الأصناف ورصيدها، وتقدر تعدّل <b>الحد الأدنى</b> لأي صنف من الجدول نفسه من غير ما تدخل كارت الصنف.</p>
+      <h3>تسطيب البرنامج</h3>
+      <p>زرار <b>تسطيب البرنامج</b> بيظهر لما المتصفح يسمح بالتسطيب. بيخلي البرنامج يفتح في نافذة لوحده وأيقونته على الشاشة (التفاصيل في القسمين ١٩ و٢٠).</p>
+    </section>
+    <section class="sec" id="s17">
+      <h2><span class="n">١٧</span> شاشة التفعيل وكود الترخيص</h2>
+      <p class="lead">البرنامج بيشتغل 7 أيام تجربة كاملة بكل المميزات. بعد الـ7 أيام بيقفل لحد ما تدخل كود التفعيل اللي بيوصلك من م. هاني بكر.</p>
+      <figure><img src="images/24-activate.jpg" alt="شاشة التفعيل"><figcaption>شاشة التفعيل — عدد الأيام الباقية ورقم الجهاز</figcaption></figure>
+      <h3>خطوات التفعيل</h3>
+      <ol class="steps">
+        <li>اضغط على شريحة <span class="pill">تجربة: 7 أيام</span> في الشريط العلوي (أو هتفتح لوحدها لما التجربة تخلص).</li>
+        <li>هتلاقي تحت <b>رقم الجهاز</b> — كود زي <span class="pill">9602-F193-363F</span>. انسخه.</li>
+        <li>ابعته على واتساب على <b style="direction:ltr;display:inline-block">0100 821 9417</b> أو <b style="direction:ltr;display:inline-block">0122 290 3071</b> — أو دوس <b>اطلب كود تفعيل على واتساب</b> والرسالة بتتكتب لوحدها.</li>
+        <li>لما يوصلك الكود، اكتبه في خانة <b>كود التفعيل</b> ودوس <b>تفعيل النسخة</b>.</li>
+      </ol>
+      <h3>رسايل الرفض ومعناها</h3>
+      <table class="ref">
+        <tr><th>الرسالة</th><th>معناها</th></tr>
+        <tr><td>كود غير صحيح</td><td>الكود مكتوب غلط أو ناقص — راجعه حرف حرف</td></tr>
+        <tr><td>الكود مش بتاع البرنامج ده</td><td>الكود لبرنامج تاني — كل برنامج ليه أكواده</td></tr>
+        <tr><td>الكود منتهي</td><td>الترخيص خلص — كلّمنا للتجديد</td></tr>
+        <tr><td>محتاج نت</td><td>التفعيل بيحتاج اتصال بالإنترنت أول مرة بس</td></tr>
+      </table>
+      <div class="tip"><span class="i">💡</span><div><b>ملاحظة:</b> التفعيل مربوط بالجهاز والمتصفح. لو غيّرت الجهاز أو مسحت بيانات المتصفح، هتحتاج كود تاني — كلّمنا وابعت رقم الجهاز الجديد.</div></div>
+    </section>
+
+    <section class="sec" id="s18">
+      <h2><span class="n">١٨</span> النسخة الاحتياطية وحفظ البيانات</h2>
+      <p class="lead">البرنامج بيحفظ كل حاجة على جهازك — مفيش سيرفر بيشيل بياناتك. ده معناه إنك مالك البيانات، ومعناه كمان إنك المسؤول عن نسخة منها.</p>
+      <h3>إيه اللي بيحصل بالظبط</h3>
+      <ul class="dots">
+        <li>البيانات بتتحفظ في <b>ذاكرة المتصفح</b> على الجهاز اللي بتشتغل عليه.</li>
+        <li>لو مسحت بيانات المتصفح (Clear browsing data) أو مسحت البرنامج من الشاشة بطريقة بتمسح البيانات، الأصناف والحركات بتضيع.</li>
+        <li>لو فتحت البرنامج من جهاز تاني أو متصفح تاني، هتلاقي نسخة جديدة بالبيانات التجريبية — مش بياناتك.</li>
+      </ul>
+      <h3>إزاي تعمل نسخة</h3>
+      <ol class="steps">
+        <li>من كل شاشة فيها زرار <b>تصدير Excel</b> (الأصناف، أذون الاستلام، أذون الصرف، التحويلات، الجرد، الموردين، التقارير) نزّل الملف.</li>
+        <li>الملف بيبقى CSV بيفتح في Excel — فيه كل الصفوف اللي في الشاشة.</li>
+        <li>احفظ الملفات في فولدر على الكمبيوتر أو على جوجل درايف، وابعتهم لنفسك على واتساب كنسخة بعيدة عن الجهاز.</li>
+        <li>اعمل الكلام ده آخر كل شهر، أو قبل أي جرد أو تحديث.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>مهم:</b> النسخة الحالية مفيهاش ملف نسخة احتياطية واحد بيرجّع كل حاجة بضغطة (زي برنامج البروفسير). لو محتاج الميزة دي في نسختك، كلّمنا قبل ما تبدأ تشتغل على بيانات حقيقية.</div></div>
+    </section>
+
+    <section class="sec" id="s19">
+      <h2><span class="n">١٩</span> تسطيب البرنامج على الكمبيوتر</h2>
+      <p class="lead">البرنامج بيشتغل من المتصفح، وتقدر تسطّبه على الكمبيوتر عشان يفتح في نافذة لوحده وأيقونته تبقى على الديسكتوب.</p>
+      <ol class="steps">
+        <li>افتح لينك البرنامج في <b>جوجل كروم</b> أو <b>مايكروسوفت إيدج</b>.</li>
+        <li>دور على أيقونة <b>التسطيب</b> في شريط العنوان (شكل شاشة صغيرة فيها سهم) — أو من قايمة المتصفح اختار <b>تثبيت</b> / <b>Install</b>.</li>
+        <li>دوس <b>تثبيت</b>. البرنامج بيفتح في نافذة لوحده وأيقونته بتظهر على الديسكتوب وفي قايمة ابدأ.</li>
+        <li>من جوه البرنامج، زرار <b>تسطيب البرنامج</b> في الإعدادات بيعمل نفس الحاجة لو المتصفح بيسمح.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> بعد التسطيب، البرنامج بيفتح أسرع وبيشتغل من غير نت — وده اللي بتعمله ميزة PWA.</div></div>
+    </section>
+
+    <section class="sec" id="s20">
+      <h2><span class="n">٢٠</span> تسطيب البرنامج على الموبايل</h2>
+      <p class="lead">نفس الفكرة على الموبايل: بتفتح اللينك في المتصفح وتضيفه للشاشة الرئيسية، فيبقى شكله زي أي تطبيق.</p>
+      <h3>أندرويد (كروم)</h3>
+      <ol class="steps">
+        <li>افتح اللينك في كروم.</li>
+        <li>دوس على النقط الثلاثة فوق على اليمين.</li>
+        <li>اختار <b>إضافة إلى الشاشة الرئيسية</b> أو <b>تثبيت التطبيق</b>.</li>
+        <li>أكّد — الأيقونة بتظهر على الشاشة.</li>
+      </ol>
+      <h3>آيفون (سفاري)</h3>
+      <ol class="steps">
+        <li>افتح اللينك في سفاري.</li>
+        <li>دوس زرار <b>المشاركة</b> (المربع اللي فيه سهم لفوق).</li>
+        <li>اختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+        <li>دوس <b>إضافة</b>.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>خد بالك:</b> على الآيفون، البيانات بتتحفظ جوه سفاري. لو مسحت بيانات سفاري أو استخدمت متصفح تاني، مش هتلاقي بياناتك.</div></div>
+    </section>
+
+    <section class="sec" id="s21">
+      <h2><span class="n">٢١</span> الشغل من غير نت</h2>
+      <p class="lead">بعد أول فتحة، البرنامج بيكمّل شغل من غير إنترنت — لأن كل حاجة بتتحفظ على الجهاز.</p>
+      <ul class="dots">
+        <li>افتح البرنامج مرة واحدة وأنت متصل عشان الملفات تتحمل وتتخزن.</li>
+        <li>بعد كده تقدر تسجّل استلام وصرف وتحويل وجرد من غير نت — أمين المخزن يقدر يشتغل في المخزن على طول.</li>
+        <li>اللي بيحتاج نت: <b>التفعيل</b> أول مرة، وزرار <b>التسطيب</b>.</li>
+        <li>لو الصفحة قالتلك «مش متصل»، اقفل البرنامج وافتحه تاني — الملفات بتترجع من الكاش.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s22">
+      <h2><span class="n">٢٢</span> أسئلة شائعة</h2>
+      <div class="faq"><b>ينفع أفتح البرنامج من أكتر من جهاز؟</b><p>كل جهاز/متصفح ليه بياناته لوحده. لو عايز نفس البيانات على جهازين، محتاج نسخة مربوطة بسيرفر — كلّمنا.</p></div>
+      <div class="faq"><b>أقدر أضيف مخزن جديد بنفسي؟</b><p>المخازن في النسخة دي ٣ جاهزة (الرئيسي، الجيزة، الإسكندرية) بأسماء وهمية من البيانات التجريبية. لو محتاج أسماء فروعك أو عدد مخازن مختلف، كلّمنا نجهزهالك في نسختك.</p></div>
+      <div class="faq"><b>أغيّر اسم الشركة اللي فوق؟</b><p>الاسم اللي فوق من البيانات التجريبية. غيّر اسم الشركة واسم المستخدم بيتعمل في نسخة العميل عند التجهيز — كلّمنا وقت الشراء.</p></div>
+      <div class="faq"><b>إزاي أعرف أرباحي؟</b><p>البرنامج بيحسب قيمة المخزون والتكلفة، مش المبيعات والأرباح. لو عايز ربح وخسارة وفواتير وضريبة، ده برنامج المحاسبة (البروفسير) أو الكاشير.</p></div>
+      <div class="faq"><b>الصفارة مش بتزمر؟</b><p>المتصفح بيمنع الصوت لحد ما تلمس الشاشة مرة. دوس في أي مكان في البرنامج، وشغّل «تجربة الصفارة» من الإعدادات، واتأكد إن الصوت مش مكتوم من زرار الجرس في الشريط العلوي.</p></div>
+      <div class="faq"><b>الرصيد مش مطابق للواقع؟</b><p>اعمل جلسة جرد للمخزن واكتب الرصيد الفعلي. البرنامج هيسجّل الفرق ويعمل التسوية، وكل فرق بيفضل في سجل الجرد.</p></div>
+      <div class="faq"><b>نسيت أعمل إذن استلام وصرفت بالغلط؟</b><p>سجّل إذن استلام بالكمية الغلط بنفس التاريخ وملاحظة «تصحيح» — الرصيد بيرجع صح، والأثر بيفضل واضح في حركة الصنف.</p></div>
+      <div class="faq"><b>البيانات اختفت بعد ما مسحت بيانات المتصفح؟</b><p>معلش، البيانات كانت على الجهاز ومش على سيرفر. ابدأ من جديد وابعتلنا — لو عندك ملفات CSV المصدّرة، بنقدر نساعدك ترجع الأصناف منها.</p></div>
+      <div class="faq"><b>البرنامج بيشتغل على كام مستخدم في نفس الوقت؟</b><p>النسخة دي لجهاز واحد. للفروع اللي بتشتغل مع بعض في نفس اللحظة، محتاج نسخة بسيرفر — كلّمنا.</p></div>
+    </section>
+
+    <section class="sec" id="s23">
+      <h2><span class="n">٢٣</span> الدعم والتواصل</h2>
+      <p class="lead">أي حاجة مش واضحة أو فيها مشكلة، كلّمنا على واتساب على طول — ومعاك رقم الجهاز لو الموضوع تفعيل.</p>
+      <table class="ref">
+        <tr><th>الموضوع</th><th>اللي تعمله</th></tr>
+        <tr><td>كود تفعيل</td><td>ابعت رقم الجهاز (من شاشة التفعيل) على واتساب</td></tr>
+        <tr><td>مشكلة في البرنامج</td><td>ابعت صورة للشاشة + وصف قصير</td></tr>
+        <tr><td>نسخة من بياناتك</td><td>ابعت ملفات CSV المصدّرة على واتساب للرجوع لها وقت الحاجة</td></tr>
+        <tr><td>مخازن أو فروع زيادة</td><td>كلّمنا قبل الشراء عشان نجهّز النسخة على مقاسك</td></tr>
+      </table>
+      <dl class="kv">
+        <dt>واتساب ١</dt><dd><b style="direction:ltr;display:inline-block">0100 821 9417</b></dd>
+        <dt>واتساب ٢</dt><dd><b style="direction:ltr;display:inline-block">0122 290 3071</b></dd>
+        <dt>البرمجة</dt><dd>مهندس / هاني بكر — تطبيقات وأنظمة إدارية</dd>
+      </dl>
+      <p style="font-size:14.4px;color:var(--muted);margin-top:16px">هذا الدليل يشرح نظام المخزون إصدار ١.٠. الشاشات والأرقام في الصور من النسخة التجريبية بشركة «مدار للتجارة والتوزيع».</p>
+    </section>
+
+    <footer class="doc">نظام المخزون — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

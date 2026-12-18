@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/professor/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام نظام البروفسير — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لبرنامج نظام البروفسير للمحاسبة: دليل الحسابات، القيود، الأستاذ، الميزان، الميزانية، قائمة الدخل، الفواتير، المرتجعات، العملاء والموردين، الخزائن، الضرائب، التقارير، النسخ الاحتياطي، التفعيل والتسطيب.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=2612140559">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">ن</div>
+    <div>
+      <h1>دليل استخدام نظام البروفسير</h1>
+      <p class="sub">برنامج محاسبة عربي متكامل — دليل الحسابات، القيود، التقارير، الفواتير، الضرائب، والتسطيب على الموبايل والكمبيوتر</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="professor-guide.pdf" download="دليل-نظام-البروفسير.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>٢.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">أول فتح — لوحة التحكم</a></li>
+      <li><a href="#s3">التنقل والقايمة الجانبية</a></li>
+      <li><a href="#s4">دليل الحسابات</a></li>
+      <li><a href="#s5">إضافة حساب جديد</a></li>
+      <li><a href="#s6">القيود اليومية</a></li>
+      <li><a href="#s7">عمل قيد يومية جديد</a></li>
+      <li><a href="#s8">عرض قيد وقيد عكسي</a></li>
+      <li><a href="#s9">دفتر الأستاذ</a></li>
+      <li><a href="#s10">ميزان المراجعة</a></li>
+      <li><a href="#s11">الميزانية العمومية</a></li>
+      <li><a href="#s12">قائمة الدخل</a></li>
+      <li><a href="#s13">فاتورة بيع جديدة</a></li>
+      <li><a href="#s14">عرض وطباعة الفاتورة</a></li>
+      <li><a href="#s15">فواتير الشراء</a></li>
+      <li><a href="#s16">المرتجعات</a></li>
+      <li><a href="#s17">الأصناف والمخزون</a></li>
+      <li><a href="#s18">الفاتورة الإلكترونية</a></li>
+      <li><a href="#s19">العملاء وكشف الحساب</a></li>
+      <li><a href="#s20">التحصيل من العميل</a></li>
+      <li><a href="#s21">الموردون والسداد</a></li>
+      <li><a href="#s22">الخزائن والبنوك</a></li>
+      <li><a href="#s23">الضرائب وإقرار القيمة المضافة</a></li>
+      <li><a href="#s24">التقارير والطباعة والتصدير</a></li>
+      <li><a href="#s25">الإعدادات وبيانات الشركة</a></li>
+      <li><a href="#s26">النسخ الاحتياطي والاسترجاع</a></li>
+      <li><a href="#s27">شاشة القفل وكود التفعيل</a></li>
+      <li><a href="#s28">تسطيب البرنامج على الكمبيوتر</a></li>
+      <li><a href="#s29">تسطيب البرنامج على الموبايل</a></li>
+      <li><a href="#s30">الشغل من غير نت</a></li>
+      <li><a href="#s31">أسئلة شائعة</a></li>
+      <li><a href="#s32">الدعم والتواصل</a></li>
+    </ol>
+    <a class="toc-cta" href="../app/" target="_blank" rel="noopener">افتح البرنامج</a>
+  </nav>
+
+  <main>
+
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">نظام البروفسير برنامج محاسبة كامل بيشتغل من المتصفح على الموبايل والكمبيوتر، من غير تنزيل برامج ولا سيرفر. كل حساباتك وقيودك وفواتيرك بتتحفظ على جهازك، والبرنامج بيقفل بكود تفعيل بعد فترة تجربة 7 أيام.</p>
+      <h3>إيه اللي بتعمله فيه</h3>
+      <ul class="dots">
+        <li><b>المحاسبة:</b> دليل حسابات، قيود يومية، دفتر أستاذ، ميزان مراجعة، ميزانية عمومية، قائمة دخل.</li>
+        <li><b>التشغيل:</b> فواتير بيع وشراء، مرتجعات، أصناف ومخزون بتقييم وحد أدنى وتسويات جرد، عملاء وموردون، خزائن وبنوك، ضرائب، وفاتورة إلكترونية بصيغة ETA.</li>
+        <li><b>الإدارة:</b> ١٢ تقرير جاهز للطباعة A4 وتصدير CSV، ونسخ احتياطي بملف واحد.</li>
+      </ul>
+      <h3>قبل ما تبدأ — ٣ حاجات مهمة</h3>
+      <ol class="steps">
+        <li>البرنامج بيحفظ بياناته <b>جوه المتصفح اللي بتفتح بيه</b> (مش على سيرفر). يعني لو مسحت بيانات المتصفح أو غيّرت الجهاز، البيانات مش هتنتقل لوحدها — عشان كده اعمل نسخة احتياطية كل فترة (القسم ٢٦).</li>
+        <li>النسخة اللي جاية فيها <b>بيانات تجريبية</b> لشركة «مدار للتجارة والتوزيع» — ٣ شهور حركات. تقدر تمسحها وتبدأ بأرقامك، أو تعدّل عليها.</li>
+        <li>البرنامج بيفتح من لينك زي <span class="pill">abni-bi-edak.pages.dev/programs/professor/app</span> — وتقدر تسطّبه على الشاشة الرئيسية عشان يفتح في نافذة لوحده (الأقسام ٢٨ و٢٩).</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> ابدأ بالترتيب ده لو هتشتغل على أرقامك الحقيقية: بيانات الشركة في الإعدادات ← دليل الحسابات ← قيد افتتاحي بأرصدة أول المدة ← بعد كده الفواتير والمصروفات يوم بيوم.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> أول فتح — لوحة التحكم</h2>
+      <p class="lead">أول ما تفتح البرنامج بتلاقي لوحة التحكم: صورة سريعة لحالة الشركة من أول المدة لحد آخر تاريخ محدد في الإعدادات.</p>
+      <figure><img src="images/01-dashboard.jpg" alt="لوحة التحكم"><figcaption>لوحة التحكم — المؤشرات والرسوم وآخر القيود</figcaption></figure>
+      <h3>المؤشرات (الكروت اللي فوق)</h3>
+      <table class="ref">
+        <tr><th>المؤشر</th><th>معناه</th></tr>
+        <tr><td>إجمالي الأصول</td><td>كل الأصول (خزائن + بنوك + عملاء + مخزون + أصول ثابتة) في تاريخ الميزانية</td></tr>
+        <tr><td>صافي الربح (الفترة)</td><td>الإيرادات ناقص المصروفات من أول الفترة لحد آخرها</td></tr>
+        <tr><td>إجمالي الإيرادات</td><td>إيرادات المبيعات والخدمات بعد خصم المرتجعات والخصم المسموح به</td></tr>
+        <tr><td>النقدية والبنوك</td><td>مجموع أرصدة الخزائن والحسابات البنكية</td></tr>
+        <tr><td>مديونية العملاء</td><td>اللي ليك عند العملاء (حساب ١١٠٣)</td></tr>
+        <tr><td>مستحقات الموردين</td><td>اللي عليك للموردين (حساب ٢١٠١)</td></tr>
+        <tr><td>ضريبة القيمة المضافة</td><td>صافي ضريبة المخرجات ناقص المدخلات، والمتبقي اللي لسه ما اتدفعش</td></tr>
+        <tr><td>قيود الفترة</td><td>عدد القيود والفواتير والمرتجعات المسجلة</td></tr>
+      </table>
+      <h3>تحت المؤشرات</h3>
+      <ul class="dots">
+        <li><b>الإيرادات والمصروفات شهريًا:</b> أعمدة لكل شهر — الأزرق إيرادات والذهبي مصروفات.</li>
+        <li><b>توزيع المصروفات:</b> أكبر بنود المصروفات ونسبتها.</li>
+        <li><b>آخر القيود:</b> أحدث ٧ قيود — اضغط على أي قيد يفتح تفاصيله.</li>
+        <li><b>أكبر أرصدة العملاء:</b> وزرار «كشف» بيفتح كشف حساب العميل على طول.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div>زرار «قيد جديد» فوق على اليمين بيفتحلك قيد يومية على طول، وزرار «التقارير» بينقلك لصفحة التقارير.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> التنقل والقايمة الجانبية</h2>
+      <p class="lead">على الكمبيوتر القايمة ثابتة على اليمين ومقسّمة ٤ مجموعات: الرئيسية، المحاسبة، التشغيل، الإدارة. على الموبايل القايمة مخفية وبتفتح بزرار ☰ اللي فوق.</p>
+      <figure class="phone"><img src="images/02-nav-mobile.jpg" alt="القايمة على الموبايل"><figcaption>القايمة على الموبايل — بتفتح من زرار ☰</figcaption></figure>
+      <h3>الشريط العلوي</h3>
+      <ul class="dots">
+        <li><b>☰</b> فتح القايمة (على الموبايل).</li>
+        <li><b>البحث:</b> اكتب رقم فاتورة أو اسم عميل واضغط Enter — البرنامج بينقلك للفاتورة أو كشف الحساب على طول.</li>
+        <li><b>شريحة التجربة / التفعيل:</b> بتقولك فاضل كام يوم أو النسخة مفعّلة لحد امتى.</li>
+        <li><b>زرار التسطيب:</b> بيظهر لما المتصفح يبقى جاهز لتسطيب البرنامج.</li>
+        <li><b>زرار ↻:</b> إرجاع البيانات التجريبية (بيطلب تأكيد).</li>
+        <li><b>اسمك:</b> بيفتح الإعدادات.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> دليل الحسابات</h2>
+      <p class="lead">دليل الحسابات هو أساس البرنامج: شجرة من ٤٨ حساب جاهزة بأكواد قياسية، وكل حساب بيوريك رصيده الحالي.</p>
+      <figure><img src="images/03-accounts.jpg" alt="دليل الحسابات"><figcaption>دليل الحسابات — شجرة بأكواد وأرصدة</figcaption></figure>
+      <h3>شكل الشجرة</h3>
+      <ul class="dots">
+        <li><b>المستوى الأول:</b> أصول، التزامات، حقوق ملكية، إيرادات، مصروفات.</li>
+        <li><b>المستوى التاني:</b> تجميعات (أصول متداولة، أصول ثابتة، التزامات متداولة، مصروفات عمومية...).</li>
+        <li><b>المستوى التالت:</b> الحسابات اللي بتتحرك فعلاً في القيود والفواتير.</li>
+        <li>الشرائح الصغيرة بتوضح نوع الحساب: <span class="pill">خزينة</span> <span class="pill">بنك</span> <span class="pill">عملاء</span> <span class="pill">موردون</span> <span class="pill">مجمع</span>.</li>
+        <li>عمود «الرصيد» بيجمع الحساب مع كل فروعه. الأرصدة بتتحسب من كل القيود لحد آخر تاريخ في الإعدادات.</li>
+      </ul>
+      <h3>الأكواد الأساسية</h3>
+      <table class="ref">
+        <tr><th>الكود</th><th>الحساب</th><th>الكود</th><th>الحساب</th></tr>
+        <tr><td>١١٠١</td><td>الخزينة الرئيسية</td><td>٢١٠١</td><td>الموردون (الدائنون)</td></tr>
+        <tr><td>١١٠٢</td><td>البنك الأهلي المصري</td><td>٢١٠٢</td><td>ضريبة القيمة المضافة - المخرجات</td></tr>
+        <tr><td>١١٠٣</td><td>العملاء (المدينون)</td><td>٣١٠١</td><td>رأس المال</td></tr>
+        <tr><td>١١٠٤</td><td>مخزون البضاعة</td><td>٤١٠١</td><td>إيرادات المبيعات</td></tr>
+        <tr><td>١١٠٧</td><td>ضريبة القيمة المضافة - المدخلات</td><td>٥١٠١</td><td>تكلفة البضاعة المباعة</td></tr>
+      </table>
+      <h3>البحث وحركة الحساب</h3>
+      <ol class="steps">
+        <li>في مربع «بحث بالاسم أو الكود» اكتب مثلاً <b>1103</b> أو <b>العملاء</b> — الشجرة بتتفلتر على الحسابات المطابقة.</li>
+        <li>اضغط زرار <b>«حركة»</b> جنب أي حساب فرعي عشان تفتح دفتر أستاذه (القسم ٩).</li>
+        <li>زرار «مسح البحث» بيرجّع الشجرة كاملة.</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>خد بالك:</b> الحسابات اللي عليها حركة مينفعش تتشال من النظام (عشان الأرصدة ماتبوظش). لو غلطت في حساب، اعمل قيد عكسي بدل الحذف.</div></div>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> إضافة حساب جديد</h2>
+      <p class="lead">لو محتاج حساب مش موجود في الشجرة (مثلاً مصروف دعاية وإعلان)، ضيفه في ثانية.</p>
+      <figure><img src="images/04-account-new.jpg" alt="إضافة حساب"><figcaption>نافذة «حساب جديد»</figcaption></figure>
+      <ol class="steps">
+        <li>من «دليل الحسابات» اضغط <b>«+ حساب جديد»</b>.</li>
+        <li>اختار <b>الحساب الأب</b> من القايمة (مثلاً ٥٢ المصروفات العمومية والإدارية).</li>
+        <li>اكتب <b>كود الحساب</b> بأرقام بس (مثلاً 5112) — لازم يكون جديد مش مستخدم.</li>
+        <li>اكتب <b>اسم الحساب</b>، وملاحظات لو حابب.</li>
+        <li>اضغط <b>«حفظ الحساب»</b> — الحساب بيظهر في الشجرة على طول، ونوعه بياخده من الحساب الأب تلقائيًا.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div>الرصيد الافتتاحي للحساب الجديد بيتسجل بقيد افتتاحي من شاشة القيود اليومية، مش من شاشة الحساب.</div></div>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> القيود اليومية</h2>
+      <p class="lead">هنا بتشوف كل حركة في البرنامج: القيد الافتتاحي، الفواتير، المرتجعات، التحصيلات، المصروفات، الإهلاك، الضريبة — كلها قيود بنفس القواعد.</p>
+      <figure><img src="images/05-journal.jpg" alt="القيود اليومية"><figcaption>قائمة القيود — الفلاتر والأعمدة</figcaption></figure>
+      <h3>الفلاتر</h3>
+      <ul class="dots">
+        <li><b>من تاريخ / إلى تاريخ:</b> بتحدد الفترة المعروضة.</li>
+        <li><b>بحث:</b> برقم القيد (مثلاً S-0012) أو بكلمة في البيان.</li>
+        <li><b>إعادة ضبط:</b> بيرجّع الفترة الافتراضية.</li>
+      </ul>
+      <h3>الأعمدة</h3>
+      <ul class="dots">
+        <li><b>رقم القيد:</b> S فاتورة بيع، P فاتورة شراء، RS/RP مرتجع، R تحصيل، PM سداد، EX مصروف، JV قيد يدوي، VAT ضريبة، TR تحويل، DEP إهلاك، LN قرض.</li>
+        <li><b>النوع:</b> شريحة ملوّنة بتقول القيد جاي من إيه.</li>
+        <li><b>مدين / دائن:</b> إجمالي القيد — دايمًا متساويين.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div>اضغط على أي سطر يفتح تفاصيل القيد بكل سطوره. وزرار «تصدير CSV» بينزّل كل القيود في ملف إكسل.</div></div>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> عمل قيد يومية جديد</h2>
+      <p class="lead">القيد اليدوي للمصروفات والتحصيلات والقيود الافتتاحية وأي حركة مش جاية من فاتورة.</p>
+      <figure><img src="images/06-entry-new.jpg" alt="قيد جديد"><figcaption>نافذة القيد — السطور ومؤشر التوازن</figcaption></figure>
+      <ol class="steps">
+        <li>من «القيود اليومية» اضغط <b>«+ قيد جديد»</b>.</li>
+        <li>حدد <b>التاريخ</b> واكتب <b>البيان</b> (مثلاً: مصروف إيجار شهر نوفمبر)، والمرجع لو فيه.</li>
+        <li>في أول سطر اختار <b>الحساب المدين</b> (مثلاً 5103 إيجار المقر) واكتب المبلغ في خانة <b>مدين</b>.</li>
+        <li>في السطر التاني اختار <b>الحساب الدائن</b> (مثلاً 1102 البنك الأهلي) واكتب نفس المبلغ في خانة <b>دائن</b>.</li>
+        <li>لو القيد فيه أكتر من سطرين اضغط <b>«+ سطر جديد»</b>، ولو سطر غلط اضغط × جنبه.</li>
+        <li>بص على السطر الأخير: لازم يظهر <b class="pill">✓ القيد متوازن</b>. لو ظهر «غير متوازن» يبقى فيه فرق في المبالغ.</li>
+        <li>اضغط <b>«حفظ القيد»</b> — البرنامج بيديله رقم JV تلقائي وبيظهر في القائمة والأرصدة بتتحدث فورًا.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>مختصر:</b> لما تكتب مبلغ في خانة مدين، خانة الدائن بتتفضّى تلقائيًا في نفس السطر والعكس — عشان ماتغلطش في سطر واحد مدين ودائن مع بعض.</div></div>
+      <div class="warn"><span class="i">⚠️</span><div><b>القيد الافتتاحي:</b> بتعمله مرة واحدة في أول المدة. سطر لكل أصل وكل التزام وحق ملكية، والفرق بيتحط في «الأرباح المحتجزة» عشان القيد يتوازن.</div></div>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> عرض قيد وقيد عكسي</h2>
+      <p class="lead">لما تضغط على أي قيد من القائمة بيظهر بكل سطوره وإجمالياته.</p>
+      <figure><img src="images/07-entry-view.jpg" alt="عرض قيد"><figcaption>تفاصيل القيد — سطور ومدين ودائن</figcaption></figure>
+      <h3>الأزرار اللي تحت</h3>
+      <ul class="dots">
+        <li><b>حذف القيد:</b> بيظهر للقيود اليدوية بس، وبيطلب تأكيد. استخدمه لو القيد اتسجل بالغلط خالص.</li>
+        <li><b>قيد عكسي:</b> بيعمل قيد جديد بنفس السطور بس بالعكس (مدين مكان دائن)، بتاريخ النهارده. ده الطريقة الصح لو القيد اترحّل خلاص وعايز تلغيه من غير ما تمسح الأثر.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div>قيود الفواتير والمرتجعات مالهاش «حذف» عشان مرتبطة بالمستند. لو عايز تلغي فاتورة، اعمل <b>مرتجع</b> بالمبلغ كله من شاشة المرتجعات.</div></div>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> دفتر الأستاذ</h2>
+      <p class="lead">حركة حساب واحد بالتفصيل: كل سطر بتاريخه ومستنده والرصيد بعد كل حركة.</p>
+      <figure><img src="images/08-ledger.jpg" alt="دفتر الأستاذ"><figcaption>دفتر الأستاذ — رصيد تراكمي لكل حركة</figcaption></figure>
+      <ol class="steps">
+        <li>اختار <b>الحساب</b> من القائمة (مثلاً 1101 الخزينة الرئيسية).</li>
+        <li>حدد <b>من/إلى</b> تاريخ لو عايز فترة معينة.</li>
+        <li>فوق بتلاقي ٤ أرقام: رصيد أول المدة، إجمالي مدين، إجمالي دائن، رصيد آخر المدة.</li>
+        <li>زرار <b>«طباعة»</b> بيطلع كشف مرتب A4، وزرار <b>«CSV»</b> بينزّل الحركة في ملف.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div>لو اخترت حساب أب (زي «١١ الأصول المتداولة») البرنامج بيجمع كل فروعه تحت بعض — مفيد لمراجعة مجموعة حسابات مرة واحدة.</div></div>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> ميزان المراجعة</h2>
+      <p class="lead">أهم تقرير رقابي: كل الحسابات اللي عليها حركة، مع أرصدة أول المدة والحركة وآخر المدة.</p>
+      <figure><img src="images/09-trial.jpg" alt="ميزان المراجعة"><figcaption>ميزان المراجعة — إجماليات متساوية</figcaption></figure>
+      <h3>إزاي تقراه</h3>
+      <ul class="dots">
+        <li><b>أول المدة:</b> رصيد الحساب قبل الفترة.</li>
+        <li><b>الحركة:</b> مجموع المدين ومجموع الدائن خلال الفترة.</li>
+        <li><b>آخر المدة:</b> الناتج النهائي — مدين أو دائن.</li>
+        <li>آخر سطر «الإجمالي» لازم يطلع فيه <b>مدين = دائن</b> في كل عمود. لو مش متساوي، يبقى فيه قيد متسجل غلط.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div>الشريحة الخضراء فوق «الميزان متوازن ✓» معناها إن كل القيود سليمة. لو ظهرت حمراء بفرق، راجع آخر قيد سجلته.</div></div>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> الميزانية العمومية</h2>
+      <p class="lead">صورة المركز المالي في تاريخ معين: الأصول في عمود، والالتزامات وحقوق الملكية في العمود التاني.</p>
+      <figure><img src="images/10-balance.jpg" alt="الميزانية العمومية"><figcaption>الميزانية — الأصول = الالتزامات + حقوق الملكية</figcaption></figure>
+      <ol class="steps">
+        <li>اختار <b>تاريخ الميزانية</b> من الفلتر اللي فوق (افتراضيًا آخر تاريخ للفترة المالية).</li>
+        <li>الأصول متجمعة: متداولة (خزينة، بنوك، عملاء، مخزون، أوراق قبض) وثابتة (أثاث، سيارات، مجمع الإهلاك).</li>
+        <li>في العمود التاني: الالتزامات (موردون، ضرائب، قروض) وحقوق الملكية (رأس المال، الأرباح المحتجزة، صافي ربح الفترة).</li>
+        <li>تحت الإجماليين بتلاقي شريحة <b>«الأصول = الالتزامات + حقوق الملكية ✓»</b> — ده دليل إن الميزانية مظبوطة.</li>
+        <li>زرار <b>«طباعة»</b> بيطلع الميزانية على A4 بتوقيعات المحاسب والمدير المالي.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div>صافي ربح الفترة بيظهر جوه حقوق الملكية لحد ما تقفل السنة المالية — مش محتاج تعمل قيد إقفال كل شهر.</div></div>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">١٢</span> قائمة الدخل</h2>
+      <p class="lead">الإيرادات والمصروفات وصافي الربح، وكل بند جنبه نسبته من الإيرادات.</p>
+      <figure><img src="images/11-income.jpg" alt="قائمة الدخل"><figcaption>قائمة الدخل — من الإيرادات لصافي الربح</figcaption></figure>
+      <h3>الترتيب</h3>
+      <ol class="steps">
+        <li><b>الإيرادات:</b> مبيعات + خدمات − مردودات − خصم مسموح به.</li>
+        <li><b>تكلفة المبيعات:</b> بتتسجل تلقائيًا مع كل فاتورة بيع.</li>
+        <li><b>إجمالي الربح:</b> الإيرادات ناقص التكلفة (الهامش بيظهر بالنسبة).</li>
+        <li><b>المصروفات:</b> عمومية وإدارية (رواتب، إيجار، كهرباء، إهلاك...) وبيعية وتوزيع.</li>
+        <li><b>صافي الربح:</b> إجمالي الربح ناقص المصروفات.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div>غيّر الفترة من الفلتر (من/إلى) عشان تشوف أرباح شهر معين أو الربع كله، والزرار بيطبع القائمة أو ينزّلها CSV.</div></div>
+    </section>
+    <section class="sec" id="s13">
+      <h2><span class="n">١٣</span> فاتورة بيع جديدة</h2>
+      <p class="lead">الفاتورة بتعمل كل حاجة لوحدها: بتحسب الضريبة، وبتخصم تكلفة البضاعة من المخزون، وبتسجل قيد كامل في القيود اليومية.</p>
+      <figure><img src="images/12-invoice-new.jpg" alt="فاتورة بيع"><figcaption>نافذة «فاتورة بيع جديدة» — الأصناف والإجماليات</figcaption></figure>
+      <ol class="steps">
+        <li>من «فواتير البيع والشراء» اضغط <b>«+ فاتورة بيع»</b>.</li>
+        <li>اختار <b>العميل</b> و<b>التاريخ</b>.</li>
+        <li>حدد <b>طريقة الدفع</b>: آجل (على حساب العميل)، نقدي من الخزينة، أو تحويل بنكي.</li>
+        <li>في سطر الصنف اختار <b>الصنف</b>، واكتب <b>الكمية</b>، وعدّل <b>السعر</b> لو حابب — الإجمالي بيتحسب لوحده.</li>
+        <li>لو الفاتورة فيها أكتر من صنف اضغط <b>«+ صنف»</b>، ولو صنف غلط اضغط ×.</li>
+        <li>لو فيه <b>خصم</b> اكتب نسبته في خانة «خصم %».</li>
+        <li>تحت بتلاقي: قبل الضريبة، الخصم، الضريبة ١٤٪، والإجمالي المستحق.</li>
+        <li>اضغط <b>«حفظ الفاتورة»</b> — بتاخد رقم S تلقائي، وبتظهر في القائمة، والقيود والأرصدة بتتحدث.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>الأصناف والمخزون:</b> الأصناف بتتختار من داخل الفاتورة (قايمة الأصناف في البرنامج جاهزة بأسمائها وأسعارها وتكاليفها). مع كل فاتورة بيع البرنامج بيعمل سطرين إضافيين: تكلفة المبيعات مدين والمخزون دائن — يعني المخزون بيتحرك تلقائي على حساب ١١٠٤ من غير شاشة مخزن منفصلة.</div></div>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">١٤</span> عرض وطباعة الفاتورة</h2>
+      <p class="lead">اضغط على أي فاتورة في القائمة (أو زرار «عرض») عشان تشوف الفاتورة بشكلها النهائي جاهزة للطباعة أو التصوير.</p>
+      <figure><img src="images/13-invoice-doc.jpg" alt="فاتورة مطبوعة"><figcaption>الفاتورة بشكلها النهائي — بيانات الشركة والعميل والإجماليات</figcaption></figure>
+      <h3>اللي فيها</h3>
+      <ul class="dots">
+        <li>بيانات الشركة (الاسم، النشاط، العنوان، السجل التجاري، البطاقة الضريبية).</li>
+        <li>رقم الفاتورة وتاريخها وطريقة الدفع واسم العميل.</li>
+        <li>الأصناف بالكمية والسعر والإجمالي، وبعدها الضريبة والإجمالي المستحق.</li>
+        <li>توقيعات المحاسب والمدير والعميل، وسطر «برمجة مهندس / هاني بكر» وأرقام التواصل.</li>
+      </ul>
+      <ol class="steps">
+        <li>اضغط <b>«طباعة»</b> — المتصفح بيفتح نافذة الطباعة على مقاس A4.</li>
+        <li>اختار الطابعة (أو «حفظ كـ PDF») واضغط طباعة.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">١٥</span> فواتير الشراء</h2>
+      <p class="lead">نفس شاشة الفواتير بس على تبويب «فواتير الشراء» — بتسجل بيها بضاعة جاية من الموردين.</p>
+      <figure><img src="images/14-purchases.jpg" alt="فواتير الشراء"><figcaption>تبويب فواتير الشراء — المورد والإجماليات</figcaption></figure>
+      <ol class="steps">
+        <li>من «فواتير البيع والشراء» اضغط تبويب <b>«فواتير الشراء»</b>.</li>
+        <li>اضغط <b>«+ فاتورة شراء»</b>، واختار <b>المورد</b> والتاريخ وطريقة الدفع.</li>
+        <li>ضيف الأصناف بالكميات — السعر الافتراضي هو <b>تكلفة الصنف</b>.</li>
+        <li>اضغط <b>«حفظ الفاتورة»</b>.</li>
+      </ol>
+      <h3>اللي بيحصل في الحسابات</h3>
+      <ul class="dots">
+        <li><b>مدين:</b> المخزون (١١٠٤) + ضريبة المدخلات (١١٠٧).</li>
+        <li><b>دائن:</b> الموردون (٢١٠١) لو آجل، أو البنك لو تحويل.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div>زرار «CSV» بينزّل كل فواتير التبويب الحالي في ملف، مفيد لو المحاسب طلب كشف.</div></div>
+    </section>
+
+    <section class="sec" id="s16">
+      <h2><span class="n">١٦</span> المرتجعات</h2>
+      <p class="lead">مرتجع بيع أو مرتجع شراء — البرنامج بيعمل القيد العكسي لوحده ويعدّل الإيراد والضريبة والمخزون.</p>
+      <figure><img src="images/15-returns.jpg" alt="المرتجعات"><figcaption>قائمة المرتجعات</figcaption></figure>
+      <figure><img src="images/16-return-new.jpg" alt="مرتجع جديد"><figcaption>نافذة تسجيل مرتجع</figcaption></figure>
+      <ol class="steps">
+        <li>من «المرتجعات» اختار التبويب: <b>مرتجع بيع</b> أو <b>مرتجع شراء</b>.</li>
+        <li>اضغط <b>«+ مرتجع جديد»</b>.</li>
+        <li>اختار <b>الفاتورة</b> اللي هترجع منها (بتظهر آخر ٤٠ فاتورة).</li>
+        <li>اكتب <b>الكمية المرتجعة</b> والتاريخ و<b>سبب الإرجاع</b>.</li>
+        <li>اضغط <b>«تسجيل المرتجع»</b> — المرتجع بياخد رقم RS (بيع) أو RP (شراء).</li>
+      </ol>
+      <h3>تأثيره على الحسابات</h3>
+      <ul class="dots">
+        <li><b>مرتجع بيع:</b> مردودات المبيعات مدين، ضريبة المخرجات مدين، العميل/الخزينة دائن، والمخزون بيرجع بتكلفته.</li>
+        <li><b>مرتجع شراء:</b> المورد/البنك مدين، المخزون دائن، ضريبة المدخلات دائن.</li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div>المرتجع بيتحسب على أول صنف في الفاتورة. لو الفاتورة فيها أصناف كتير ومرجع صنف تاني، سجّله كقيد يدوي أو اعمل الفاتورة على صنف واحد.</div></div>
+    </section>
+
+    <section class="sec" id="s17">
+      <h2><span class="n">١٧</span> الأصناف والمخزون</h2>
+      <p class="lead">شاشة الأصناف هي مخزنك: كل صنف له وحدة وتكلفة وسعر بيع وحد أدنى، والبرنامج بيحسب رصيد كل صنف من الحركة الفعلية — فواتير البيع والشراء والمرتجعات وتسويات الجرد. مفيش كميات بتتكتب بإيد في جدول مخزون منفصل.</p>
+      <figure><img src="images/17-items.jpg" alt="شاشة الأصناف والمخزون"><figcaption>شاشة الأصناف والمخزون — الأصناف وقيمة المخزون بالتكلفة</figcaption></figure>
+      <h3>الكروت اللي فوق</h3>
+      <table class="ref">
+        <tr><th>الكارت</th><th>بيوريك</th></tr>
+        <tr><td>عدد الأصناف</td><td>عدد الأصناف وإجمالي الوحدات اللي في المخزن</td></tr>
+        <tr><td>قيمة المخزون بالتكلفة</td><td>مجموع (رصيد كل صنف × تكلفته) — ودي القيمة اللي بتتسجل في الحسابات</td></tr>
+        <tr><td>حساب المخزون ١١٠٤</td><td>رصيد حساب المخزون في دليل الحسابات. لازم يطابق قيمة المخزون؛ لو فيه فرق بيظهر بالأحمر مع تنبيه تحت الكروت</td></tr>
+        <tr><td>أصناف تحت الحد الأدنى</td><td>عدد الأصناف اللي رصيدها وصل للحد الأدنى أو أقل — محتاجة تزويد</td></tr>
+      </table>
+      <h3>أعمدة الجدول</h3>
+      <ul class="dots">
+        <li><b>التكلفة:</b> أساس تقييم المخزون وتكلفة المبيعات في قائمة الدخل.</li>
+        <li><b>سعر البيع:</b> السعر اللي بيظهر في الفاتورة (وتقدر تغيّره في الفاتورة نفسها من غير ما تغيّر الصنف).</li>
+        <li><b>أول المدة:</b> الكمية اللي بدأت بيها الصنف، وقيمتها المفروض تكون جوه قيد افتتاحي على حساب المخزون ١١٠٤.</li>
+        <li><b>وارد:</b> اللي دخل من فواتير الشراء ومرتجعات البيع. <b>صادر:</b> اللي خرج من فواتير البيع ومرتجعات الشراء.</li>
+        <li><b>الرصيد:</b> أول المدة + وارد − صادر ± تسويات الجرد.</li>
+        <li><b>الحالة:</b> «متاح» أخضر، «تحت الحد» أصفر، «نفد» أحمر.</li>
+      </ul>
+      <figure class="phone"><img src="images/18-items-mobile.jpg" alt="الأصناف على الموبايل"><figcaption>نفس الشاشة على الموبايل — بتعرض الرصيد والحالة بس، وباقي الأعمدة على الشاشات الكبيرة</figcaption></figure>
+      <h3>إضافة صنف جديد</h3>
+      <figure><img src="images/19-item-new.jpg" alt="نافذة صنف جديد"><figcaption>نافذة الصنف الجديد</figcaption></figure>
+      <ol class="steps">
+        <li>من شاشة الأصناف اضغط <b>«صنف جديد»</b> (أو <b>«تعديل»</b> جنب أي صنف موجود).</li>
+        <li>اكتب <b>اسم الصنف</b>، و<b>الوحدة</b> (جهاز / قطعة / كرتونة)، و<b>الكود</b> لو عايز كود من عندك (زي IT11)، و<b>تكلفة الشراء</b> و<b>سعر البيع</b>.</li>
+        <li><b>الحد الأدنى للتنبيه:</b> أقل كمية تحب البرنامج ينبهك عندها.</li>
+        <li><b>رصيد أول المدة (كمية):</b> لو الصنف موجود عندك من الأول — اكتب الكمية، وقيمتها (الكمية × التكلفة) المفروض تكون في قيد افتتاحي على ١١٠٤.</li>
+        <li>اضغط <b>«حفظ الصنف»</b> — الصنف يبقى جاهز يختار في الفواتير على طول.</li>
+      </ol>
+      <h3>تسوية الجرد</h3>
+      <p>لما تعد الجرد الفعلي وتلاقي فرق بين اللي في البرنامج واللي على الرف، اعمل <b>تسوية جرد</b> — مش تعديل على الصنف.</p>
+      <figure><img src="images/20-adjust.jpg" alt="تسوية جرد"><figcaption>نافذة تسوية جرد — الصنف ونوع التسوية والكمية والسبب</figcaption></figure>
+      <ol class="steps">
+        <li>اضغط <b>«تسوية جرد»</b> واختار الصنف (النافذة بتوريك رصيده الحالي).</li>
+        <li>اختار <b>«زيادة (جرد فعلي أكبر)»</b> أو <b>«نقص / تلف»</b>، واكتب الكمية والتاريخ والسبب.</li>
+        <li>اضغط <b>«حفظ التسوية»</b> — البرنامج بيعمل قيد تلقائي: الزيادة <b>مدين مخزون ١١٠٤ / دائن فروق جرد ٥١١٢</b>، والنقص العكس، والحسابات تفضل متوازنة مع الكميات.</li>
+      </ol>
+      <h3>كارت حركة الصنف</h3>
+      <figure><img src="images/21-item-card.jpg" alt="حركة الصنف"><figcaption>كارت الصنف — كل حركة وتاريخها ومصدرها والرصيد بعدها</figcaption></figure>
+      <p>زرار <b>«حركة»</b> جنب أي صنف بيفتح كارت فيه الرصيد الحالي وقيمته والتكلفة وسعر البيع والحد الأدنى، وتحته كل سطر حركة: تاريخ، نوع الحركة (أول المدة / بيع / شراء / مرتجع / تسوية)، رقم المستند، الطرف، وارد، صادر، والرصيد بعد الحركة.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>خد بالك:</b> رصيد الأصناف بيتحرك من الفواتير والمرتجعات والتسويات بس. لو عايز تلغي فاتورة، اعمل <b>مرتجع</b> — الحذف أو التعديل المباشر بيسيب كميات وحسابات مش متطابقة.</div></div>
+      <div class="tip"><span class="i">💡</span><div>قيمة المخزون وحساب ١١٠٤ المفروض يبقوا متساويين دايماً. لو ظهر فرق، راجع أرصدة أول المدة للأصناف أو قيود المخزون — شاشة الأصناف بتقولك الفرق بكام.</div></div>
+    </section>
+
+    <section class="sec" id="s18">
+      <h2><span class="n">١٨</span> الفاتورة الإلكترونية</h2>
+      <p class="lead">البرنامج بيجهّز لكل فاتورة بيع وكل إشعار دائن مستند إلكتروني بصيغة منظومة الفاتورة الإلكترونية المصرية (ETA 1.0)، ويديك JSON جاهز للإرسال، ويسجّل لكل مستند رقم متسلسل و UUID ثابت مبيتغيّرش.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>مهم — اقرأ ده الأول:</b> <b>الإرسال الفعلي للمصلحة لسه مش متاح</b>. عشان يشتغل محتاجين بيانات اعتماد: (١) رقم التسجيل الضريبي للمنشأة، (٢) Client ID و Client Secret من بوابة مصلحة الضرائب، (٣) شهادة التوقيع الإلكتروني. لحد ما تتسجل، المستند بيطلع بتوقيع <span class="pill">PENDING_ETA_CREDENTIALS</span> ورقم ضريبي <span class="pill">PENDING_TRN</span> — يعني جاهز للمراجعة والتصدير، مش للإرسال.</div></div>
+      <figure><img src="images/22-etax.jpg" alt="شاشة الفاتورة الإلكترونية"><figcaption>شاشة الفاتورة الإلكترونية — المستندات وحالة كل واحد</figcaption></figure>
+      <h3>الكروت اللي فوق</h3>
+      <table class="ref">
+        <tr><th>الكارت</th><th>معناه</th></tr>
+        <tr><td>مستندات جاهزة</td><td>عدد فواتير البيع + إشعارات الدائن اللي المستند بتاعها اتجهّز</td></tr>
+        <tr><td>رقم التسجيل الضريبي للمنشأة</td><td>«ناقص» لحد ما تكتبه في الإعدادات، وبعدها بيظهر الرقم</td></tr>
+        <tr><td>بيئة الإرسال</td><td>اختبار (Preprod) أو الإنتاج — بتتغير من إعدادات الفاتورة الإلكترونية</td></tr>
+        <tr><td>حالة الربط بالمنظومة</td><td>«لسه» لحد ما Client ID و Secret يتسجلوا</td></tr>
+      </table>
+      <h3>اللي في المستند</h3>
+      <table class="ref">
+        <tr><th>الحقل</th><th>بيتاخد منين</th></tr>
+        <tr><td>رقم المستند (INV-2026-0001)</td><td>ترقيم متسلسل تلقائي لكل سنة، والفواتير اللي بعد كده بتكمل عليه</td></tr>
+        <tr><td>UUID</td><td>معرّف ثابت لكل مستند — مبيتغيّرش لو رجعت طبعت أو صدّرت تاني</td></tr>
+        <tr><td>المرجع الداخلي</td><td>رقم الفاتورة في البرنامج (S-0054 مثلاً) — بيربط المستند بالفاتورة</td></tr>
+        <tr><td>بيانات البائع</td><td>اسم الشركة وعنوانها والرقم الضريبي من الإعدادات</td></tr>
+        <tr><td>بيانات المشتري</td><td>اسم العميل وعنوانه ورقمه الضريبي من شاشة العملاء</td></tr>
+        <tr><td>السطور</td><td>كل سطر فيه الوصف والكود والكمية وسعر الوحدة وصافي السطر وضريبة القيمة المضافة ١٤% (نوع T1)</td></tr>
+        <tr><td>الإجماليات</td><td>إجمالي قبل الضريبة، قيمة الضريبة، والإجمالي — مطابقة لفاتورتك بالقرش</td></tr>
+        <tr><td>النوع</td><td>فاتورة <span class="pill">I</span> للبيع، وإشعار دائن <span class="pill">C</span> للمرتجع</td></tr>
+      </table>
+      <h3>تصدير المستند</h3>
+      <figure><img src="images/23-etax-json.jpg" alt="معاينة مستند ETA"><figcaption>معاينة المستند بصيغة JSON قبل التنزيل</figcaption></figure>
+      <ol class="steps">
+        <li>من شاشة <b>الفاتورة الإلكترونية</b>، جنب أي مستند اضغط <b>«JSON»</b> — تفتح معاينة المستند كامل قبل التنزيل.</li>
+        <li>اضغط <b>«تنزيل JSON»</b> — الملف بينزل على جهازك جاهز للمراجعة أو الإرسال.</li>
+        <li>عايز كل المستندات مرة واحدة؟ زرار <b>«تصدير كل المستندات»</b> فوق بينزّل ملف واحد فيه كل الفواتير والإشعارات.</li>
+      </ol>
+      <h3>المستند على الفاتورة المطبوعة</h3>
+      <figure><img src="images/24-invoice-eta.jpg" alt="فاتورة بسطر المستند الإلكتروني"><figcaption>أسفل الفاتورة: رقم المستند و UUID، وزرار «مستند ETA» في نافذة العرض</figcaption></figure>
+      <p>أي فاتورة بيع بتفتحها من شاشة الفواتير هتلاقي تحت خالص سطر <b>«مستند إلكتروني: INV-2026-0001 · UUID …»</b> و<b>«جاهز للإرسال لمنظومة ETA»</b>، وفي أزرار النافذة زرار <b>«مستند ETA»</b> بيفتح المعاينة على طول.</p>
+      <h3>إعدادات الفاتورة الإلكترونية</h3>
+      <ul class="dots">
+        <li>من شاشة الفاتورة الإلكترونية اضغط <b>«إعدادات المنشأة»</b>، أو من <b>الإعدادات</b> ← كارت «الفاتورة الإلكترونية».</li>
+        <li><b>رقم التسجيل الضريبي (TRN):</b> الرقم اللي على شهادة التسجيل الضريبية.</li>
+        <li><b>كود النشاط الضريبي:</b> كود النشاط عند المصلحة (الافتراضي 4620 — تجارة الجملة).</li>
+        <li><b>البيئة:</b> اختبار (Preprod) للتدريب، والإنتاج لما تبقى جاهز.</li>
+        <li><b>Client ID و Client Secret:</b> بيتاخدوا من بوابة مصلحة الضرائب بعد تسجيل المنشأة.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div>رقم المستند والـUUID بيتسجلوا أول مرة الفاتورة بتتحفظ، فلو حصل مراجعة ضريبية بعد كده تقدر تثبت إن المستند ده هو نفسه اللي اتصدّر.</div></div>
+    </section>
+
+    <section class="sec" id="s19">
+      <h2><span class="n">١٩</span> العملاء وكشف الحساب</h2>
+      <p class="lead">كل عميل برصيده الحالي، وكشف حساب كامل لكل حركة.</p>
+      <figure><img src="images/25-customers.jpg" alt="العملاء"><figcaption>قائمة العملاء — الأرصدة وأزرار الكشف والتحصيل</figcaption></figure>
+      <ol class="steps">
+        <li>من «العملاء والموردون» تختار تبويب <b>العملاء</b>.</li>
+        <li>اضغط <b>«كشف حساب»</b> جنب أي عميل — بيظهر الرصيد الافتتاحي وكل حركة والرصيد بعدها.</li>
+        <li>من نفس النافذة تقدر تطبع الكشف أو تسجل تحصيل.</li>
+        <li>زرار <b>«+ عميل جديد»</b> بيضيف عميل: الاسم، الموبايل، البطاقة الضريبية، العنوان، النوع، والرصيد الافتتاحي.</li>
+      </ol>
+      <figure><img src="images/26-statement.jpg" alt="كشف حساب"><figcaption>كشف حساب عميل — رصيد جاري</figcaption></figure>
+      <div class="tip"><span class="i">💡</span><div>تقدر تفتح كشف الحساب من لوحة التحكم كمان: من «أكبر أرصدة العملاء» اضغط «كشف».</div></div>
+    </section>
+
+    <section class="sec" id="s20">
+      <h2><span class="n">٢٠</span> التحصيل من العميل</h2>
+      <p class="lead">لما العميل يدفع، سجّل التحصيل عشان رصيده يقل وخزنتك تزيد.</p>
+      <figure><img src="images/27-receipt.jpg" alt="تحصيل"><figcaption>نافذة التحصيل — المبلغ والخزينة</figcaption></figure>
+      <ol class="steps">
+        <li>اضغط <b>«تحصيل»</b> جنب العميل (أو من كشف حسابه).</li>
+        <li>اكتب <b>المبلغ</b> — البرنامج بيقترح رصيد العميل كامل.</li>
+        <li>حدد <b>التاريخ</b> و<b>الخزينة أو البنك</b> اللي استلمت فيه.</li>
+        <li>اضغط <b>«حفظ»</b> — بيتسجل قيد: الخزينة/البنك مدين، العميل دائن.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div>لو العميل دفع أكتر من رصيده، الرصيد بيبقى دائن (دفعة مقدمة) وبيتخصم من الفواتير الجاية.</div></div>
+    </section>
+
+    <section class="sec" id="s21">
+      <h2><span class="n">٢١</span> الموردون والسداد</h2>
+      <p class="lead">نفس فكرة العملاء بس بالعكس: رصيد المورد اللي عليك، وكل سداد بيتسجل بقيده.</p>
+      <figure><img src="images/28-suppliers.jpg" alt="الموردون"><figcaption>تبويب الموردين</figcaption></figure>
+      <ol class="steps">
+        <li>من «العملاء والموردون» اضغط تبويب <b>الموردون</b>.</li>
+        <li>اضغط <b>«سداد»</b> جنب المورد، اكتب المبلغ والتاريخ واختار <b>البنك أو الخزينة</b>.</li>
+        <li>اضغط «حفظ» — بيتسجل قيد: المورد مدين، البنك/الخزينة دائن.</li>
+        <li>زرار <b>«+ مورد جديد»</b> بيضيف مورد ببياناته ورصيده الافتتاحي.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s22">
+      <h2><span class="n">٢٢</span> الخزائن والبنوك</h2>
+      <p class="lead">كل حسابات النقدية والبنوك في شاشة واحدة: ٤ كروت بالأرصدة، وحركة كل حساب، وتحويل بينهم.</p>
+      <figure><img src="images/29-treasury.jpg" alt="الخزائن والبنوك"><figcaption>الخزائن والبنوك — أرصدة وحركة</figcaption></figure>
+      <ol class="steps">
+        <li>الكروت اللي فوق بتوريك رصيد كل خزينة/بنك (الخزينة الرئيسية، البنك الأهلي، خزينة الفرع، بنك مصر).</li>
+        <li>اضغط <b>«الحركة»</b> على أي حساب عشان تشوف الوارد والصادر بالتفصيل تحت.</li>
+        <li>لتحويل مبلغ بين حسابين اضغط <b>«تحويل بين الحسابات»</b>.</li>
+      </ol>
+      <figure><img src="images/30-transfer.jpg" alt="تحويل"><figcaption>نافذة التحويل بين الخزائن والبنوك</figcaption></figure>
+      <ol class="steps">
+        <li>اختار <b>من حساب</b> و<b>إلى حساب</b>.</li>
+        <li>اكتب <b>المبلغ</b> والتاريخ والبيان.</li>
+        <li>اضغط <b>«تحويل»</b> — بيتسجل قيد TR، والبرنامج بيرفض لو الرصيد في الحساب المصدر مش كافي.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div>الإيداع النقدي من الخزينة للبنك بيتسجل كتحويل — عشان مايبانش كمصروف أو إيراد.</div></div>
+    </section>
+
+    <section class="sec" id="s23">
+      <h2><span class="n">٢٣</span> الضرائب وإقرار القيمة المضافة</h2>
+      <p class="lead">البرنامج بيجمع ضريبة المخرجات من فواتير البيع وضريبة المدخلات من فواتير الشراء، ويطلعلك صافي المستحق كل شهر.</p>
+      <figure><img src="images/31-taxes.jpg" alt="الضرائب"><figcaption>شاشة الضرائب — الإقرار الشهري</figcaption></figure>
+      <h3>إزاي تقراه</h3>
+      <ul class="dots">
+        <li><b>ضريبة المخرجات:</b> الضريبة اللي حصّلتها من العملاء.</li>
+        <li><b>ضريبة المدخلات:</b> الضريبة اللي دفتعها للموردين.</li>
+        <li><b>الصافي المستحق:</b> الفرق — ده اللي بيتورّد للمصلحة.</li>
+        <li><b>المسدد / المتبقي:</b> مقارنة بقيد التسوية الشهري (VAT).</li>
+      </ul>
+      <ol class="steps">
+        <li>حدد الفترة من الفلتر اللي فوق.</li>
+        <li>راجع الجدول شهر بشهر — كل شهر فيه مخرجات ومدخلات وصافي ومسدد ومتبقي.</li>
+        <li>اضغط <b>«طباعة الإقرار»</b> عشان تطلع نسخة ورقية للمحاسب أو المصلحة.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div>نسبة الضريبة بتتظبط من الإعدادات (افتراضيًا ١٤٪)، وبتتطبق على الفواتير الجديدة. قيد التسوية الشهري بيتسجل من القيود اليومية بقيد يدوي: ضريبة المخرجات مدين، ضريبة المدخلات دائن، والبنك بالفرق.</div></div>
+    </section>
+
+    <section class="sec" id="s24">
+      <h2><span class="n">٢٤</span> التقارير والطباعة والتصدير</h2>
+      <p class="lead">١٢ تقرير جاهز، كل واحد بتحدد فترته وتطبعه A4 أو تنزّله CSV.</p>
+      <figure><img src="images/32-reports.jpg" alt="التقارير"><figcaption>صفحة التقارير — اختار التقرير والفترة</figcaption></figure>
+      <table class="ref">
+        <tr><th>التقرير</th><th>بيوريك</th></tr>
+        <tr><td>ميزان المراجعة</td><td>أرصدة كل الحسابات وحركتها</td></tr>
+        <tr><td>الميزانية العمومية</td><td>الأصول مقابل الالتزامات وحقوق الملكية</td></tr>
+        <tr><td>قائمة الدخل</td><td>الإيرادات والمصروفات وصافي الربح</td></tr>
+        <tr><td>دفتر الأستاذ العام</td><td>حركة كل الحسابات مجمّعة</td></tr>
+        <tr><td>كشف حساب عميل</td><td>كل حركات العميل والرصيد الجاري</td></tr>
+        <tr><td>تقرير المبيعات</td><td>فواتير البيع والضريبة في الفترة</td></tr>
+        <tr><td>تقرير المشتريات</td><td>فواتير الشراء والموردين</td></tr>
+        <tr><td>تقرير ضريبة القيمة المضافة</td><td>مخرجات ومدخلات وصافي</td></tr>
+        <tr><td>تقرير المصروفات</td><td>المصروفات حسب الحساب ونسبتها</td></tr>
+        <tr><td>تقرير المخزون والتقييم</td><td>كمية وقيمة كل صنف بالتكلفة</td></tr>
+        <tr><td>أصناف تحت الحد الأدنى</td><td>الأصناف اللي محتاجة تزويد</td></tr>
+        <tr><td>ملخص الفاتورة الإلكترونية</td><td>مستندات ETA وأرقامها وحالتها</td></tr>
+      </table>
+      <ol class="steps">
+        <li>اضغط على كارت التقرير اللي عايزه.</li>
+        <li>حدد <b>من تاريخ</b> و<b>إلى تاريخ</b> (وكشف الحساب كمان بتحتاج تختار العميل).</li>
+        <li>التقرير بيظهر تحت جاهز — اضغط <b>«طباعة»</b> لنسخة A4، أو <b>«CSV»</b> لملف يفتح في إكسل.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s25">
+      <h2><span class="n">٢٥</span> الإعدادات وبيانات الشركة</h2>
+      <p class="lead">من هنا بتظبط اسم شركتك وبياناتها الضريبية والفترة المالية ونسبة الضريبة — وكل حاجة بتظهر في الفواتير والتقارير.</p>
+      <figure><img src="images/33-settings.jpg" alt="الإعدادات"><figcaption>الإعدادات — بيانات الشركة والنسخ الاحتياطي</figcaption></figure>
+      <ol class="steps">
+        <li>من القايمة: <b>الإعدادات والنسخ الاحتياطي</b>.</li>
+        <li>عدّل <b>اسم الشركة، النشاط، العنوان، التليفون، الإيميل، البطاقة الضريبية، السجل التجاري، العملة</b>.</li>
+        <li>حدد <b>بداية ونهاية الفترة المالية</b> — دي اللي بتحدد الأرصدة والتقارير الافتراضية.</li>
+        <li>عدّل <b>نسبة ضريبة القيمة المضافة</b> لو غير ١٤٪.</li>
+        <li>اضغط <b>«حفظ الإعدادات»</b>.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div>أول حاجة تعملها لو هتشتغل على شركتك: غيّر بيانات «شركة مدار» هنا، وبعدها اعمل قيد افتتاحي بأرصدة أول المدة الحقيقية.</div></div>
+    </section>
+
+    <section class="sec" id="s26">
+      <h2><span class="n">٢٦</span> النسخ الاحتياطي والاسترجاع</h2>
+      <p class="lead">بياناتك على جهازك، فنسخة احتياطية = ملف واحد فيه كل حاجة (الحسابات، القيود، الفواتير، العملاء، الإعدادات).</p>
+      <figure><img src="images/36-settings-pwa.jpg" alt="النسخ الاحتياطي"><figcaption>كارت النسخ الاحتياطي وحالة التسطيب في الإعدادات</figcaption></figure>
+      <ol class="steps">
+        <li>اضغط <b>«تصدير نسخة»</b> — هيتنزّل ملف <b>professor-backup-تاريخ.json</b>. احفظه على الموبايل أو في درايف أو ابعتل نفسك على واتساب.</li>
+        <li>عشان ترجّع نسخة: اضغط <b>«استيراد نسخة»</b> واختار الملف — كل البيانات بترجع زي ما كانت.</li>
+        <li>زرار <b>«إرجاع البيانات التجريبية»</b> بيرجّع بيانات شركة مدار من الأول ويمسح تعديلاتك (بيطلب تأكيد).</li>
+      </ol>
+      <div class="warn"><span class="i">⚠️</span><div><b>خد بالك:</b> لو مسحت بيانات المتصفح أو استخدمت «تصفح خفي»، البيانات بتضيع. اعمل نسخة احتياطية كل يوم شغل — الموضوع بياخد ٣ ثواني.</div></div>
+      <div class="tip"><span class="i">💡</span><div>لنقل الشغل على جهاز تاني: صدّر النسخة من الجهاز القديم، وافتح البرنامج على الجديد، واستورد الملف.</div></div>
+    </section>
+
+    <section class="sec" id="s27">
+      <h2><span class="n">٢٧</span> شاشة القفل وكود التفعيل</h2>
+      <p class="lead">البرنامج بيديك <b>7 أيام تجربة كاملة</b> من أول تشغيل على الجهاز. بعدهم بيقفل لحد ما تدخل كود التفعيل — وبياناتك كلها بتفضل موجودة زي ما هي.</p>
+      <figure class="phone"><img src="images/37-lock.jpg" alt="شاشة القفل"><figcaption>شاشة القفل — رقم الجهاز وأزرار واتساب</figcaption></figure>
+      <h3>خطوات التفعيل</h3>
+      <ol class="steps">
+        <li>لما تظهر شاشة القفل، خد <b>رقم الجهاز</b> المكتوب تحت (شكل ٨ خانات زي F198-4395-487E).</li>
+        <li>اضغط زرار <b>واتساب</b> (0100 821 9417 أو 0122 290 3071) وابعت رقم الجهاز — هيوصلك كود من ٤ مجموعات زي <b>3730-4DDR-88SW-990R</b>.</li>
+        <li>اكتب الكود في خانة «كود التفعيل» واضغط <b>«تفعيل النسخة»</b>.</li>
+        <li>لو الكود سليم، البرنامج بيفتح على طول، وشريحة النسخة فوق بتبقى <b>«مفعّل حتى تاريخ كذا»</b>.</li>
+      </ol>
+      <h3>رسايل الرفض ومعناها</h3>
+      <table class="ref">
+        <tr><th>الرسالة</th><th>معناها</th></tr>
+        <tr><td>الكود غير صحيح — راجع الحروف أو كلّم هاني</td><td>فيه حرف/رقم غلط، أو الكود مش موجود</td></tr>
+        <tr><td>الكود ده انتهت صلاحيته</td><td>مدة الكود خلصت — اطلب كود جديد</td></tr>
+        <tr><td>الكود ده لبرنامج تاني</td><td>الكود مش بتاع نظام البروفسير</td></tr>
+        <tr><td>التفعيل محتاج نت</td><td>وصّل الإنترنت وجرب تاني (التحقق بيتم أونلاين)</td></tr>
+      </table>
+      <div class="tip"><span class="i">💡</span><div>كل كود مربوط بالبرنامج ومدة صلاحيته. لو غيّرت الجهاز أو المتصفح، رقم الجهاز بيتغير ومحتاج كود للجهاز الجديد.</div></div>
+    </section>
+
+    <section class="sec" id="s28">
+      <h2><span class="n">٢٨</span> تسطيب البرنامج على الكمبيوتر</h2>
+      <p class="lead">تسطيب البرنامج بيخليه يفتح في نافذة لوحده زي أي برنامج على الجهاز، وأيقونة على الديسكتوب أو شريط المهام.</p>
+      <figure><img src="images/34-install.jpg" alt="تسطيب على الكمبيوتر"><figcaption>بانر «سطّب نظام البروفسير على الجهاز» أعلى لوحة التحكم</figcaption></figure>
+      <ol class="steps">
+        <li>افتح البرنامج من اللينك في <b>كروم</b> أو <b>إيدج</b>.</li>
+        <li>لو ظهر البانر الذهبي فوق، اضغط <b>«تسطيب البرنامج»</b> — أو من أيقونة التحميل ⤓ في الشريط العلوي.</li>
+        <li>لو البانر مش ظاهر: من كروم اضغط <b>⋮ ← تثبيت نظام البروفسير</b> (أو «حفظ ومشاركة ← تثبيت الصفحة»).</li>
+        <li>اضغط <b>«تثبيت»</b> في النافذة اللي هتظهر — البرنامج هيفتح في نافذة مستقلة وأيقونته هتظهر مع برامجك.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div>بعد التسطيب، شريحة «البرنامج مسطّب — يفتح من غير نت» بتظهر في قايمة الجانب، وكارت «تسطيب البرنامج (PWA)» في الإعدادات بيوريك حالة التسطيب وطريقة الفتح (شوف صورة الإعدادات في القسم ٢٦).</div></div>
+    </section>
+
+    <section class="sec" id="s29">
+      <h2><span class="n">٢٩</span> تسطيب البرنامج على الموبايل</h2>
+      <p class="lead">على الموبايل البرنامج بيتحول لأيقونة على الشاشة الرئيسية ويفتح بشكل تطبيق كامل الشاشة.</p>
+      <figure class="phone"><img src="images/35-install-mobile.jpg" alt="تسطيب على الموبايل"><figcaption>بانر التسطيب على الموبايل</figcaption></figure>
+      <h3>أندرويد (كروم)</h3>
+      <ol class="steps">
+        <li>افتح لينك البرنامج في كروم.</li>
+        <li>اضغط زرار <b>«تسطيب البرنامج»</b> في البانر الذهبي، أو من قايمة كروم <b>⋮ ← إضافة إلى الشاشة الرئيسية / تثبيت التطبيق</b>.</li>
+        <li>أكّد «تثبيت» — الأيقونة هتظهر على شاشة الموبايل.</li>
+      </ol>
+      <h3>آيفون (Safari)</h3>
+      <ol class="steps">
+        <li>افتح اللينك في <b>Safari</b> (مش كروم).</li>
+        <li>اضغط زرار <b>المشاركة</b> (المربع اللي فيه سهم لفوق).</li>
+        <li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ثم «إضافة».</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div>الأيقونة بتاخد شكل البرنامج (مربع تركوازي بحرف «ن» ذهبي)، والبرنامج بيفتح من غير شريط عناوين — مساحة أكبر للجداول.</div></div>
+    </section>
+
+    <section class="sec" id="s30">
+      <h2><span class="n">٣٠</span> الشغل من غير نت</h2>
+      <p class="lead">بعد أول فتح، البرنامج بيخزن ملفاته على الجهاز — يعني يفتح ويشتغل عادي وأنت من غير إنترنت.</p>
+      <ul class="dots">
+        <li>كل الشاشات والقيود والفواتير والتقارير بتشتغل أوفلاين.</li>
+        <li>اللي محتاج نت بس: <b>أول مرة تفتح البرنامج</b>، و<b>التحقق من كود التفعيل</b> لما بتدخله.</li>
+        <li>لو النت قطع وأنت بتفعّل، البرنامج بيقولك «التفعيل محتاج نت» — وصّل النت وجرب تاني.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div>عشان تضمن أوفلاين على الموبايل: افتح البرنامج مرة واحدة وأنت على النت، وخلّيه شغال دقيقة، وبعدها سطّبه على الشاشة الرئيسية.</div></div>
+    </section>
+
+    <section class="sec" id="s31">
+      <h2><span class="n">٣١</span> أسئلة شائعة</h2>
+      <div class="faq"><b>البيانات بتتخزن فين؟ فيه سيرفر؟</b><p>كل البيانات بتتخزن جوه المتصفح على جهازك (مش على سيرفر ولا سحابة). عشان كده النسخة الاحتياطية مهمة، وكل جهاز بيبقى فيه بياناته لوحده.</p></div>
+      <div class="faq"><b>أفتح البرنامج على الموبايل والكمبيوتر بنفس البيانات؟</b><p>كل جهاز بياناته مستقلة. عشان تنقل الشغل: صدّر نسخة احتياطية من جهاز واستوردها على التاني.</p></div>
+      <div class="faq"><b>فين شاشة الأصناف والمخزن؟</b><p>في قايمة الجانب تحت «التشغيل» ← «الأصناف والمخزون». فيها الأصناف بوحداتها وتكلفتها وسعر بيعها وحدها الأدنى، ورصيد كل صنف محسوب من الفواتير والمرتجعات وتسويات الجرد، مع تقييم المخزون ومقارنته بحساب ١١٠٤ (القسم ١٧).</p></div>
+      <div class="faq"><b>الفاتورة الإلكترونية بتتبعت للمصلحة على طول؟</b><p>لأ. البرنامج بيجهّز المستند بصيغة ETA كاملة (رقم متسلسل وUUID وضريبة سطر بسطر) وبيصدّره JSON، لكن الإرسال الفعلي للمنظومة محتاج بيانات اعتماد المنشأة (رقم التسجيل الضريبي وClient ID/Secret وشهادة التوقيع). لحد ما تتسجل، المستند جاهز للتصدير والمراجعة بس (القسم ١٨).</p></div>
+      <div class="faq"><b>إزاي أبدأ بأرقام شركتي بدل البيانات التجريبية؟</b><p>١) غيّر بيانات الشركة من الإعدادات. ٢) امسح أو عدّل البيانات التجريبية (أو اضغط «إرجاع البيانات التجريبية» لو بايظ). ٣) اعمل قيد افتتاحي بأرصدة أول المدة. ٤) ابدأ سجّل الفواتير والمصروفات. للاحتياط اعمل تصدير نسخة قبل أي مسح.</p></div>
+      <div class="faq"><b>إزاي ألغي فاتورة اتسجلت بالغلط؟</b><p>اعمل مرتجع بيع/شراء بنفس الفاتورة بالمبلغ كامل — ده بيعكس القيد والإيراد والضريبة والمخزون. الحذف المباشر متاح للقيود اليدوية بس.</p></div>
+      <div class="faq"><b>الطباعة بتطلع على مقاس إيه؟</b><p>A4. من نافذة الطباعة اختار «حفظ كـ PDF» لو عايز ملف تبعته على واتساب.</p></div>
+      <div class="faq"><b>نسيت أعمل نسخة احتياطية ومسحت بيانات المتصفح — فيه أمل؟</b><p>لو مفيش نسخة، البيانات مش هترجع (مفيش نسخة على أي سيرفر). عشان كده اعمل نسخة احتياطية كل يوم شغل.</p></div>
+      <div class="faq"><b>البرنامج بيدعم أكتر من مستخدم؟</b><p>النسخة الحالية لمستخدم واحد على الجهاز. لو محتاج صلاحيات لمستخدمين كتير، ده بيحتاج نسخة بسيرفر — كلّمنا.</p></div>
+    </section>
+
+    <section class="sec" id="s32">
+      <h2><span class="n">٣٢</span> الدعم والتواصل</h2>
+      <p class="lead">أي حاجة مش واضحة أو فيها مشكلة، كلّمنا على واتساب على طول — ومعاك رقم الجهاز لو الموضوع تفعيل.</p>
+      <table class="ref">
+        <tr><th>الموضوع</th><th>اللي تعمله</th></tr>
+        <tr><td>كود تفعيل</td><td>ابعت رقم الجهاز (من شاشة القفل) على واتساب</td></tr>
+        <tr><td>مشكلة في البرنامج</td><td>ابعت صورة للشاشة + وصف قصير</td></tr>
+        <tr><td>نسخة احتياطية</td><td>ابعت ملف الـJSON على واتساب للرجوع له وقت الحاجة</td></tr>
+      </table>
+      <dl class="kv">
+        <dt>واتساب ١</dt><dd><b style="direction:ltr;display:inline-block">0100 821 9417</b></dd>
+        <dt>واتساب ٢</dt><dd><b style="direction:ltr;display:inline-block">0122 290 3071</b></dd>
+        <dt>البرمجة</dt><dd>مهندس / هاني بكر — تطبيقات وأنظمة إدارية</dd>
+      </dl>
+      <p style="font-size:14.4px;color:var(--muted);margin-top:16px">هذا الدليل يشرح نظام البروفسير إصدار ٢.٠. الشاشات والأرقام في الصور من نسخة تجريبية بشركة «مدار للتجارة والتوزيع».</p>
+    </section>
+
+    <footer class="doc">نظام البروفسير — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

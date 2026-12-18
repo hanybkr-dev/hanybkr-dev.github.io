@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/santer/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام برنامج السنتر التعليمي — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لبرنامج السنتر التعليمي: الطلبة، المجموعات، الاشتراكات والمدفوعات، الحضور، الدرجات، التقارير، ورسايل واتساب الجاهزة لولي الأمر.">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">س</div>
+    <div>
+      <h1>دليل استخدام برنامج السنتر التعليمي</h1>
+      <p class="sub">طلبة ومجموعات واشتراكات وحضور ودرجات — دليل التشغيل خطوة بخطوة</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="santer-guide.pdf" download="دليل-السنتر-التعليمي.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">الرئيسية</a></li>
+      <li><a href="#s3">الطلبة</a></li>
+      <li><a href="#s4">المجموعات</a></li>
+      <li><a href="#s5">الاشتراكات والمدفوعات</a></li>
+      <li><a href="#s6">الحضور</a></li>
+      <li><a href="#s7">الدرجات</a></li>
+      <li><a href="#s8">التقارير والتصدير</a></li>
+      <li><a href="#s9">رسايل واتساب الجاهزة</a></li>
+      <li><a href="#s10">الإعدادات وبيانات السنتر</a></li>
+      <li><a href="#s11">الترخيص والتفعيل</a></li>
+      <li><a href="#s12">تسطيب البرنامج</a></li>
+      <li><a href="#s13">أسئلة شائعة</a></li>
+      <li><a href="#s14">الدعم والتواصل</a></li>
+    </ol>
+    <a class="toc-cta" href="https://santer-765.pages.dev/" target="_blank" rel="noopener">افتح البرنامج</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">برنامج السنتر التعليمي بيمسك الطلبة والمجموعات والاشتراكات والحضور والدرجات في مكان واحد، وبيبعت رسايل واتساب لولي الأمر جاهزة: غياب، متأخرات، نتيجة.</p>
+      <h3>الشاشات</h3>
+      <ul class="dots">
+        <li><b>الرئيسية:</b> عدد الطلبة والمجموعات، إيراد الشهر، المتأخرات، وحصص النهاردة.</li>
+        <li><b>الطلبة:</b> ملف كل طالب وولي أمره ومجموعته وحالة السداد.</li>
+        <li><b>المجموعات:</b> المدرس والمواعيد والاشتراك وعدد الحصص.</li>
+        <li><b>الاشتراكات:</b> المطلوب والمدفوع والمتأخر وتسجيل الدفعات.</li>
+        <li><b>الحضور:</b> تسجيل حضور وغياب لكل حصة.</li>
+        <li><b>الدرجات:</b> درجات الحصص والامتحانات لكل مجموعة.</li>
+        <li><b>التقارير:</b> الإيراد والمتأخرات ونسب الحضور.</li>
+        <li><b>الإعدادات:</b> بيانات السنتر ورسايل الواتساب والنسخ الاحتياطي.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>ابدأ منين؟</b> بيانات السنتر في الإعدادات ← المجموعات (المدرس والمواعيد والاشتراك) ← الطلبة ← بعدها الاشتراكات والحضور يوم بيوم.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> الرئيسية</h2>
+      <p class="lead">أول ما تفتح البرنامج بتشوف حال السنتر النهاردة، وقايمة المتأخرات اللي محتاجة متابعة.</p>
+      <figure><img src="images/01-home.jpg" alt="الرئيسية"><figcaption>الرئيسية — الأرقام وحصص النهاردة والمتأخرات</figcaption></figure>
+      <ul class="dots">
+        <li><b>طالب / مجموعة:</b> إجمالي الطلبة والمجموعات.</li>
+        <li><b>إيراد الشهر:</b> اللي حصّلته الشهر ده.</li>
+        <li><b>متأخرات:</b> إجمالي اللي لسه على الطلبة.</li>
+        <li><b>حصص النهاردة:</b> الحصص المسجلة في تاريخ اليوم.</li>
+        <li><b>إجراءات سريعة:</b> طالب جديد، مجموعة جديدة، اشتراك، التقارير.</li>
+        <li><b>متأخرات تحتاج متابعة:</b> كل طالب متأخر وجنبه زرار <b>واتساب</b> يبعتله رسالة جاهزة.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> الطلبة</h2>
+      <p class="lead">كل طالب ليه كارت: الصف، رقم ولي الأمر، المجموعة، وحالة السداد.</p>
+      <figure><img src="images/02-students.jpg" alt="الطلبة"><figcaption>الطلبة — الصف وولي الأمر وحالة السداد</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>+ طالب</b>.</li>
+        <li>اكتب اسم الطالب والصف ورقم ولي الأمر.</li>
+        <li>احفظ — الطالب بيظهر في الكروت، وتقدر تضيفه لمجموعة من <b>تفاصيل</b>.</li>
+      </ol>
+      <p>الطالب اللي عليه متأخرات بيظهر عليه مبلغ المتأخر بلون مختلف — تعرف مين محتاج متابعة من غير ما تفتح أي شاشة.</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> المجموعات</h2>
+      <p class="lead">المجموعة هي المدرس + المادة + أيام الحصص + سعر الاشتراك + عدد الحصص.</p>
+      <figure><img src="images/03-groups.jpg" alt="المجموعات"><figcaption>المجموعات — المدرس والمواعيد والاشتراك</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>+ مجموعة</b>.</li>
+        <li>اكتب اسم المجموعة (الصف — المادة)، واسم المدرس.</li>
+        <li>حدد أيام الحصص والوقت.</li>
+        <li>اكتب سعر الاشتراك وعدد الحصص.</li>
+        <li>احفظ — وتقدر تضيف طلبة من زرار <b>الطلبة</b> جوه المجموعة.</li>
+      </ol>
+      <p>من <b>تعديل</b> بتغيّر المدرس أو الموعد أو السعر في أي وقت.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> الاشتراكات والمدفوعات</h2>
+      <p class="lead">كل اشتراك بيوريك إجمالي المطلوب والمدفوع والمتأخر، وحالته: مسدد أو متأخر.</p>
+      <figure><img src="images/04-subs.jpg" alt="الاشتراكات"><figcaption>الاشتراكات — المطلوب والمدفوع والمتأخر</figcaption></figure>
+      <ol class="steps">
+        <li>دوس <b>+ اشتراك</b> واختار الطالب والمجموعة.</li>
+        <li>البرنامج بيسجل تاريخ البداية والإجمالي من سعر المجموعة.</li>
+        <li>لما الطالب يدفع، دوس <b>دفعة</b> واكتب المبلغ.</li>
+        <li>الحالة بتتحدث لوحدها: لو المدفوع أقل من المطلوب يبقى «متأخر».</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>ملاحظة:</b> لو الطالب دفع أكتر من الاشتراك (دفع شهرين مثلاً)، المدفوع بيزيد والمتأخر بيفضل صفر — والزيادة بتفضل مسجلة لصالحه.</div></div>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> الحضور</h2>
+      <p class="lead">تسجيل الحضور بالمجموعة والتاريخ — دقيقة واحدة في أول كل حصة.</p>
+      <figure><img src="images/05-attendance.jpg" alt="الحضور"><figcaption>الحضور — اختار المجموعة والتاريخ</figcaption></figure>
+      <ol class="steps">
+        <li>اختار <b>المجموعة</b>.</li>
+        <li>اختار <b>التاريخ</b> (بيجي النهاردة لوحده).</li>
+        <li>علّم حضور أو غياب لكل طالب واحفظ.</li>
+      </ol>
+      <p>الحضور هو اللي بيبني نسب الحضور في التقارير، وهو اللي بيشغّل <b>رسالة الغياب</b> لولي الأمر.</p>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> الدرجات</h2>
+      <p class="lead">سجّل درجة كل طالب في كل حصة أو امتحان، والبرنامج بيحسب النسبة.</p>
+      <figure><img src="images/06-grades.jpg" alt="الدرجات"><figcaption>الدرجات — اختار المجموعة وسجّل الدرجات</figcaption></figure>
+      <ol class="steps">
+        <li>اختار المجموعة.</li>
+        <li>اكتب الدرجة و<b>النهاية العظمى</b> لكل طالب.</li>
+        <li>احفظ — وتقدر تبعت النتيجة لولي الأمر برسالة واتساب جاهزة من الإعدادات.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> التقارير والتصدير</h2>
+      <p class="lead">التقارير بتجمع الإيراد والمتأخرات ونسب الحضور لكل مجموعة في شاشة واحدة.</p>
+      <figure><img src="images/07-reports.jpg" alt="التقارير"><figcaption>التقارير — الحضور والمتأخرات</figcaption></figure>
+      <ul class="dots">
+        <li><b>إيراد الشهر والمتأخرات وعدد الطلبة والمجموعات.</b></li>
+        <li><b>حضور المجموعات:</b> حصص مسجلة، حضور، غياب، ونسبة لكل مجموعة.</li>
+        <li><b>المتأخرات:</b> الطالب والمجموعة والمطلوب والمدفوع والمتأخر، وجنبه زرار واتساب.</li>
+        <li><b>تصدير CSV:</b> ملف يفتح في Excel.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> رسايل واتساب الجاهزة</h2>
+      <p class="lead">البرنامج بيكتبلك الرسالة بدل ما تكتبها كل مرة — وانت بتبعت من واتسابك.</p>
+      <figure><img src="images/08-settings.jpg" alt="الإعدادات ورسايل الواتساب"><figcaption>الإعدادات — بيانات السنتر ورسايل الواتساب</figcaption></figure>
+      <table class="ref">
+        <tr><th>الرسالة</th><th>بتتبعت إمتى</th></tr>
+        <tr><td>رسالة الغياب</td><td>لما طالب يغيب عن حصة</td></tr>
+        <tr><td>رسالة المتأخرات</td><td>لما يكون على الطالب مبلغ متأخر</td></tr>
+        <tr><td>رسالة النتيجة</td><td>بعد تسجيل درجة</td></tr>
+        <tr><td>رسالة تذكير حصة</td><td>قبل الحصة</td></tr>
+      </table>
+      <p>كل رسالة بتتظبط من الإعدادات، وفيها متغيرات بتتملي لوحدها: <span class="pill">{الطالب}</span> <span class="pill">{المجموعة}</span> <span class="pill">{المبلغ}</span> <span class="pill">{التاريخ}</span> <span class="pill">{الدرجة}</span> <span class="pill">{النهاية}</span> <span class="pill">{السنتر}</span> — عدّل الصياغة زي ما تحب واحفظ.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> الإعدادات وبيانات السنتر</h2>
+      <p class="lead">من الإعدادات بتظبط اسم السنتر وبياناته، وتنزّل نسخة من بياناتك.</p>
+      <ul class="dots">
+        <li><b>اسم السنتر والتليفون والعنوان</b> — بيظهروا في الرسايل والتقارير.</li>
+        <li><b>النسخة الاحتياطية:</b> تصدير نسخة JSON واستيرادها، ونسخة تلقائية كل يوم أول ما تفتح البرنامج.</li>
+        <li><b>الترخيص:</b> حالة النسخة والتفعيل بكود.</li>
+      </ul>
+      <h3>النسخ الاحتياطي</h3>
+      <ol class="steps">
+        <li>دوس <b>تصدير نسخة (JSON)</b> واحفظ الملف على واتساب أو درايف.</li>
+        <li>للرجوع: <b>استيراد نسخة</b> واختار الملف.</li>
+        <li>البرنامج بينزّل نسخة تلقائية كل يوم أول ما تفتحه — أمان زيادة.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> الترخيص والتفعيل</h2>
+      <p class="lead">النسخة بتشتغل 7 أيام تجربة، وبعدها محتاجة كود تفعيل. الكود بيفتح النسخة سنة كاملة أو دائم حسب نوعه.</p>
+      <ol class="steps">
+        <li>من الإعدادات، قسم الترخيص، دوس <b>عندي كود</b>.</li>
+        <li>اكتب الكود اللي وصلك من م. هاني بكر.</li>
+        <li>بعد التفعيل، البيانات بتتحفظ على السيرفر وترجع على أي جهاز بنفس الكود.</li>
+      </ol>
+      <p>ولو محتاج كود: واتساب <b style="direction:ltr;display:inline-block">0100 821 9417</b>.</p>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">١٢</span> تسطيب البرنامج</h2>
+      <p class="lead">البرنامج بيفتح من المتصفح، وتقدر تسطّبه على الشاشة الرئيسية.</p>
+      <p><b>أندرويد:</b> كروم ← النقط الثلاثة ← إضافة إلى الشاشة الرئيسية. <b>آيفون:</b> سفاري ← مشاركة ← إضافة إلى الشاشة الرئيسية. <b>كمبيوتر:</b> أيقونة التسطيب في شريط العنوان أو تثبيت من قايمة المتصفح.</p>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">١٣</span> أسئلة شائعة</h2>
+      <div class="faq"><b>طالب دفع جزء من الاشتراك؟</b><p>سجّل <b>دفعة</b> بالمبلغ اللي دفعه — الحالة هتبقى «متأخر» والمتبقي بيظهر في التقارير.</p></div>
+      <div class="faq"><b>إزاي أبعت رسالة غياب لولي الأمر؟</b><p>من التقارير أو من كارت الطالب دوس <b>واتساب</b> — الرسالة بتتكتب بالصيغة اللي ظبطتها في الإعدادات.</p></div>
+      <div class="faq"><b>مدرس بيدرّس أكتر من مادة؟</b><p>اعمل مجموعة لكل مادة — كل مجموعة ليها مدرسها وسعرها ومواعيدها.</p></div>
+      <div class="faq"><b>نسبة الحضور مش بتتحسب؟</b><p>النسبة بتتحسب من الحصص المسجلة. لو لسه ما سجلتش حضور، المجموعة هتطلع ٠٪.</p></div>
+      <div class="faq"><b>البيانات بتضيع؟</b><p>بعد التفعيل البيانات على السيرفر، وقبل التفعيل على الجهاز. صدّر نسخة JSON كل فترة كأمان زيادة.</p></div>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">١٤</span> الدعم والتواصل</h2>
+      <p class="lead">أي استفسار أو مشكلة، كلّمنا على واتساب.</p>
+      <dl class="kv">
+        <dt>واتساب</dt><dd><b style="direction:ltr;display:inline-block">0100 821 9417</b></dd>
+        <dt>البرمجة</dt><dd>مهندس / هاني بكر — تطبيقات وأنظمة إدارية</dd>
+      </dl>
+      <p style="font-size:14.4px;color:var(--muted);margin-top:16px">هذا الدليل يشرح برنامج السنتر التعليمي إصدار ١.٠. الشاشات والأرقام في الصور من النسخة التجريبية للسنتر.</p>
+    </section>
+
+    <footer class="doc">برنامج السنتر التعليمي — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

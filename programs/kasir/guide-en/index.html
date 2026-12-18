@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/kasir/guide-en/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasir &amp; Store — User Guide — Guide | Eng. Hany Bakr</title>
+<meta name="description" content="Complete illustrated guide to Kasir &amp; Store: selling, cart and payment methods, receipt printing, items and restocking, reports, expenses, branches, activation and backup.">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">K</div>
+    <div>
+      <h1>Kasir &amp; Store — User Guide</h1>
+      <p class="sub">Sell, track stock and read your profit from one screen — step by step from the first sale to activation</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="Eng. Hany Bakr"><span>Guide by Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071</span></div>
+      <div><a class="pdfbtn" href="kasir-guide-en.pdf" download="kasir-store-guide-en.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Download the PDF guide</span></a></div>
+    </div>
+    <div class="meta">Guide version<b>1.0</b>December 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">First open — the selling screen</a></li>
+      <li><a href="#s3">Moving between screens</a></li>
+      <li><a href="#s4">Making a sale</a></li>
+      <li><a href="#s5">The invoice and printing</a></li>
+      <li><a href="#s6">Store — items</a></li>
+      <li><a href="#s7">New item and editing an item</a></li>
+      <li><a href="#s8">Restocking an item</a></li>
+      <li><a href="#s9">Reports</a></li>
+      <li><a href="#s10">Expenses</a></li>
+      <li><a href="#s11">Invoices and voiding one</a></li>
+      <li><a href="#s12">Branches</a></li>
+      <li><a href="#s13">Settings and branch details</a></li>
+      <li><a href="#s14">Licence and activation</a></li>
+      <li><a href="#s15">Backup and restore</a></li>
+      <li><a href="#s16">Working on more than one device</a></li>
+      <li><a href="#s17">Installing on a phone and a computer</a></li>
+      <li><a href="#s18">FAQ</a></li>
+      <li><a href="#s19">Support</a></li>
+    </ol>
+    <a class="toc-cta" href="https://kasir-765.pages.dev/" target="_blank" rel="noopener">Open the program</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span> Overview</h2>
+      <p class="lead">Kasir &amp; Store is one program that runs in the browser on a phone or a computer. You sell from it, every sale takes the stock down by itself, and you see your sales and profit in the reports. No paper, no separate spreadsheet.</p>
+      <div class="tip"><span class="i">ℹ️</span><div><b>About this guide:</b> the program's interface is in Arabic (it is built for shops in Egypt). This guide is in English and follows the screens in the same order, so you can match each step to what you see. The screenshots are the real program.</div></div>
+      <h3>The four tabs</h3>
+      <ul class="dots">
+        <li><b>Cashier:</b> the selling screen — your items as cards, a cart, discount, payment methods, and checkout.</li>
+        <li><b>Store:</b> items with prices and quantities, a low-stock threshold, restocking, editing, and export.</li>
+        <li><b>Reports:</b> sales, profit, expenses and invoices, with Excel export.</li>
+        <li><b>Settings:</b> shop details, branches, licence, and backups.</li>
+      </ul>
+      <h3>Three things to know before you start</h3>
+      <ul class="dots">
+        <li><b>7-day trial:</b> the version you get is a full 7-day trial with every feature, loaded with a sample shop ("Al-Nour Supermarket"). You can bring the sample data back at any time from the reset option at the top.</li>
+        <li><b>Where your data lives:</b> before activation your data sits on that one device. After you activate with a code, it is saved on the server and tied to your activation code, so the same code brings it back on any device.</li>
+        <li><b>Branches:</b> each branch has its own stock, items, invoices and reports, plus a combined report across all branches.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>First thing after buying:</b> fill in the branch details (shop name, phone, address, tax) in Settings. That name and address is what prints on the customer receipt.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span> First open — the selling screen</h2>
+      <p class="lead">When you open the program it goes straight to the cashier: your items in front of you, the cart beside them.</p>
+      <figure><img src="images/01-sale.jpg" alt="Cashier screen"><figcaption>The cashier screen — items and cart</figcaption></figure>
+      <table class="ref">
+        <tr><th>Part of the screen</th><th>What it does</th></tr>
+        <tr><td>Top bar</td><td>Shop name, today's sales, branch selector, cart icon</td></tr>
+        <tr><td>Search and camera</td><td>Search by name, or scan a barcode with the camera</td></tr>
+        <tr><td>Item cards</td><td>Name, price, quantity available — tap an item to put it in the cart</td></tr>
+        <tr><td>Cart</td><td>Items and quantities; change quantity or remove an item</td></tr>
+        <tr><td>Under the cart</td><td>Discount, payment method, amount paid, customer name, total, due and change</td></tr>
+      </table>
+      <div class="tip"><span class="i">💡</span><div><b>The backup bar</b> under the header tells you your data is saved on the server after activation, and gives you a button to download a copy to your own device. You can close the bar once you have read it.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span> Moving between screens</h2>
+      <p class="lead">There are only four screens, with a fixed bar at the bottom: Cashier, Store, Reports, Settings.</p>
+      <figure><img src="images/02-mobile.jpg" alt="Cashier on a phone"><figcaption>The cashier screen on a phone — items on top, cart below</figcaption></figure>
+      <p>On a phone the screen keeps the same split: items first, then the cart and the payment buttons. You can sell from your phone exactly as you do from the counter.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>On a computer</b> the bottom bar stays at the bottom the way it does on a phone, so on long tables it can cover the last row. Scroll a little, or use the program on a phone.</div></div>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span> Making a sale</h2>
+      <p class="lead">A sale takes seconds: tap the item, adjust the quantity if you need to, pick the payment method, tap Done.</p>
+      <figure><img src="images/03-cart.jpg" alt="Cart with three items"><figcaption>The cart after adding three items — total and amount due</figcaption></figure>
+      <ol class="steps">
+        <li>Tap an item in the grid — it goes into the cart with quantity 1.</li>
+        <li>Raise the quantity with <b>+</b>, lower it with <b>−</b>, or remove the item with <b>×</b>.</li>
+        <li>If there is a discount, type it in the <b>discount</b> field.</li>
+        <li>Pick the <b>payment method</b>: cash, Vodafone Cash, InstaPay, or credit (on account).</li>
+        <li>If the customer pays more, type the amount in <b>paid</b> — the program works out the change.</li>
+        <li>For a credit sale, type the customer's name so the amount stays recorded against them.</li>
+        <li>Tap <b>Done</b> — the invoice is saved and stock drops immediately.</li>
+      </ol>
+      <table class="ref">
+        <tr><th>Payment method</th><th>How it is recorded</th></tr>
+        <tr><td>Cash</td><td>Added to cash sales; change is worked out from the amount paid</td></tr>
+        <tr><td>Vodafone Cash</td><td>Recorded separately in reports as wallet collection</td></tr>
+        <tr><td>InstaPay</td><td>Recorded as a bank transfer</td></tr>
+        <tr><td>Credit (on account)</td><td>Recorded against the customer's name as money owed</td></tr>
+      </table>
+      <p>Reports show how much each payment method took, which is what you need to match the wallet and the bank at the end of the day.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">5</span> The invoice and printing</h2>
+      <p class="lead">After every sale a receipt appears with the shop name, phone and address, the invoice number, the date, the items and the total — ready to print, or to start a new sale.</p>
+      <figure><img src="images/04-receipt.jpg" alt="Printed invoice"><figcaption>The sale invoice — ready to print</figcaption></figure>
+      <ul class="dots">
+        <li><b>Shop name, phone and address</b> — taken from the branch details you filled in.</li>
+        <li><b>Invoice number, date and time.</b></li>
+        <li><b>Items</b> with quantity, unit price and line total.</li>
+        <li><b>Total, amount due and amount paid.</b></li>
+        <li><b>An extra line</b> if you added one in Settings (for example "Sold goods are not returnable").</li>
+      </ul>
+      <p><b>Print invoice</b> sends the receipt to a thermal printer or an A4 printer, depending on your print setup. <b>New sale</b> clears the cart and starts again.</p>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">6</span> Store — items</h2>
+      <p class="lead">The store screen is where your items live: prices, quantities, and the low-stock threshold that tells you when to reorder.</p>
+      <figure><img src="images/05-store.jpg" alt="Store items"><figcaption>Store — items and quantities</figcaption></figure>
+      <ul class="dots">
+        <li><b>Items:</b> how many items this branch has.</li>
+        <li><b>Stock value (selling):</b> what you would take if you sold everything at selling price.</li>
+        <li><b>Items to restock:</b> items that reached their threshold.</li>
+        <li><b>Search</b>, a <b>low stock only</b> filter, <b>+ New item</b>, and <b>Export to Excel</b>.</li>
+        <li>Each item shows cost price, selling price, threshold and quantity, with a <b>Restock</b> and an <b>Edit</b> button beside it.</li>
+      </ul>
+      <figure><img src="images/06-store-mobile.jpg" alt="Store on a phone"><figcaption>The store screen on a phone</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">7</span> New item and editing an item</h2>
+      <p class="lead"><b>+ New item</b> opens one small window with everything an item needs.</p>
+      <figure><img src="images/07-item-new.jpg" alt="New item"><figcaption>New item — all of the item's details in one window</figcaption></figure>
+      <ol class="steps">
+        <li>Type the <b>item name</b>.</li>
+        <li><b>Barcode:</b> scan it with the camera, type it, or press generate if the item has no barcode.</li>
+        <li>Type the <b>cost price</b> and the <b>selling price</b> — profit in reports comes from the difference.</li>
+        <li>Type the <b>quantity</b> in stock and the <b>threshold</b> (when stock reaches that number the item appears under "items to restock").</li>
+        <li>Type the <b>unit</b> (box, kilo, piece…) and save.</li>
+      </ol>
+      <p>To change an existing item, press <b>Edit</b> beside it and change the price, the threshold or the name.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">8</span> Restocking an item</h2>
+      <p class="lead">When goods arrive you do not create a new item — press <b>Restock</b> beside the item and add the quantity.</p>
+      <figure><img src="images/08-supply.jpg" alt="Restock"><figcaption>Restock — adding quantity to an item</figcaption></figure>
+      <ol class="steps">
+        <li>In Store, press <b>Restock</b> beside the item.</li>
+        <li>Type the quantity that arrived, and the new cost price if it changed.</li>
+        <li>Save — the quantity goes up and stock is correct immediately.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>Keep the cost price current on every restock.</b> Reports work out profit as selling price minus cost price, so an old cost price gives you a wrong profit.</div></div>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">9</span> Reports</h2>
+      <p class="lead">The reports screen tells you your day in numbers: what you sold, what you earned, what you spent, and what moves fastest.</p>
+      <figure><img src="images/09-reports.jpg" alt="Reports"><figcaption>Reports — sales, profit, expenses and invoices</figcaption></figure>
+      <p>At the top there are four periods: <b>today</b>, <b>last 7 days</b>, <b>this month</b>, <b>all</b>. Every number below follows the period you pick.</p>
+      <table class="ref">
+        <tr><th>Figure</th><th>What it means</th></tr>
+        <tr><td>Sales</td><td>All invoices after discount</td></tr>
+        <tr><td>Profit</td><td>Selling price minus cost price for the items sold</td></tr>
+        <tr><td>Invoices</td><td>Number of sales in the period</td></tr>
+        <tr><td>Average invoice</td><td>Sales divided by invoices</td></tr>
+        <tr><td>Expenses</td><td>The expenses you recorded (electricity, rent, staff food…)</td></tr>
+        <tr><td>Net profit</td><td>Profit minus expenses — what actually stays with you</td></tr>
+      </table>
+      <p>Below the figures: sales by payment method, best sellers, items to restock with a quick restock button, the list of expenses, and the last 40 invoices with their details. At the bottom, <b>Export sales to Excel</b> and <b>Export store to Excel</b> — CSV files that open in Excel.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">10</span> Expenses</h2>
+      <p class="lead">For "net profit" to be right, record your daily expenses in the program, not only the sales.</p>
+      <ol class="steps">
+        <li>In Reports, press <b>+ Expense</b>.</li>
+        <li>Type the expense name (electricity bill, rent, staff food, maintenance…).</li>
+        <li>Type the amount and the date, and save.</li>
+      </ol>
+      <p>The expense appears in the expense list and is taken off net profit in reports. If you recorded one by mistake, the <b>×</b> beside it removes it.</p>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">11</span> Invoices and voiding one</h2>
+      <p class="lead">The invoice list in Reports shows every sale: its number, its time, the payment method and the items in it.</p>
+      <ul class="dots">
+        <li><b>Reprint:</b> opens the invoice again so you can print it when a customer comes back for it.</li>
+        <li><b>Void:</b> cancels the invoice and puts the quantities back into stock.</li>
+      </ul>
+      <div class="warn"><span class="i">⚠️</span><div><b>Void puts the goods back and takes the sale out of reports.</b> Use it for a real mistake (a sale entered twice, for example), not for changing a price.</div></div>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">12</span> Branches</h2>
+      <p class="lead">With more than one branch, each branch keeps its own stock, items, invoices and reports — and you switch between them at the top of the screen.</p>
+      <figure><img src="images/11-branch-new.jpg" alt="Add branch"><figcaption>Adding a branch</figcaption></figure>
+      <p>Branches are managed from Settings. Each new branch starts empty: add its items, or copy them over, then sell from it like any other.</p>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">13</span> Settings and branch details</h2>
+      <p class="lead">Settings holds the shop's identity, the branches, the licence and the backups.</p>
+      <figure><img src="images/10-settings.jpg" alt="Settings"><figcaption>Settings — branch details, licence and backup</figcaption></figure>
+      <ul class="dots">
+        <li><b>Branch details:</b> shop name, phone, address — what prints on the receipt.</li>
+        <li><b>Tax %:</b> added to the invoice if you need it.</li>
+        <li><b>Extra invoice line:</b> a free line under the receipt (exchange terms, for example).</li>
+        <li><b>PIN code:</b> a 4-digit code that locks reports and settings, so a cashier cannot open profit figures or change prices. Leave it empty if you do not want it.</li>
+        <li><b>Program:</b> version, how to use, and a button that erases all data — that last one wipes everything and leaves you with a blank program, so only use it when you really are starting over.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">14</span> Licence and activation</h2>
+      <p class="lead">The program runs a 7-day trial with every feature. After that, selling and printing stop until you enter an activation code — your data stays exactly as it is.</p>
+      <ol class="steps">
+        <li>In Settings, under <b>Licence</b>, press <b>I have a code</b>.</li>
+        <li>Type the code you received from Eng. Hany Bakr.</li>
+        <li>If you do not have a code yet, press WhatsApp or call <b>+20 100 821 9417</b>.</li>
+      </ol>
+      <p>The code gives you either a full year from activation or a permanent licence with no end date, depending on the code you receive. After activation your data is saved on the server against that code and comes back on any device you enter the code on.</p>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">15</span> Backup and restore</h2>
+      <p class="lead">The program keeps an automatic internal copy every day, and lets you download a copy to your own device and restore from it at any time.</p>
+      <ol class="steps">
+        <li>In Settings, under <b>Backup</b>, press <b>Download a backup</b>.</li>
+        <li>The file lands on your device — keep it on WhatsApp or Google Drive.</li>
+        <li>To restore, press <b>Restore a copy</b> and pick the file.</li>
+      </ol>
+      <p>The internal copy is saved automatically at the end of every day with its date beside it. If something goes wrong during the day, restoring the internal copy takes you back to the last point.</p>
+      <div class="tip"><span class="i">💡</span><div><b>Download a copy at the end of every working day.</b> The copy on the server protects you if you change device; the copy on your own device protects you if something happens to the account.</div></div>
+    </section>
+
+    <section class="sec" id="s16">
+      <h2><span class="n">16</span> Working on more than one device</h2>
+      <p class="lead">Before activation your data is on the device you work on. After activation it is tied to your code on the server.</p>
+      <ul class="dots">
+        <li><b>Before activation:</b> each device has its own data — open it on a phone and you will find the sample data.</li>
+        <li><b>After activation:</b> open the program on any device, enter the same code, and your data is there.</li>
+        <li><b>More than one cashier selling at the same moment:</b> talk to us before buying so the setup is prepared for it.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s17">
+      <h2><span class="n">17</span> Installing on a phone and a computer</h2>
+      <p class="lead">The program runs in the browser, and you can install it so it opens in its own window with its own icon.</p>
+      <ul class="dots">
+        <li><b>Android (Chrome):</b> open the link in Chrome, press the three dots, choose <b>Add to Home screen</b> or <b>Install app</b>.</li>
+        <li><b>iPhone (Safari):</b> open the link in Safari, press <b>Share</b>, choose <b>Add to Home Screen</b>.</li>
+        <li><b>Computer (Chrome / Edge):</b> use the install icon in the address bar, or the browser menu: <b>Install</b>. The program opens in its own window with a desktop icon.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s18">
+      <h2><span class="n">18</span> FAQ</h2>
+      <div class="faq">
+        <div class="q">The quantity in the program does not match the shelf. What do I do?</div>
+        <div class="a">Press Edit on the item and type the real quantity. The program does not stop you correcting it by hand — that is what you want during a stock count.</div>
+        <div class="q">I sold an item that was not in stock. Is that a problem?</div>
+        <div class="a">The sale goes through, but the quantity goes below zero and shows in the store. It is better to add the quantity with Restock first.</div>
+        <div class="q">How do I print an 80 mm thermal receipt?</div>
+        <div class="a">In the print window choose the receipt printer, and set the paper size to 80 mm in the computer's printer settings.</div>
+        <div class="q">The camera will not read the barcode.</div>
+        <div class="a">Allow the browser to use the camera the first time. If the camera is not available, type the barcode in the search field or search by item name.</div>
+        <div class="q">Profit looks lower than it should.</div>
+        <div class="a">Check the cost price of each item. Profit is selling price minus cost price at the time of the sale, so an old cost price gives a wrong profit.</div>
+        <div class="q">I forgot to activate and lost my data.</div>
+        <div class="a">Before activation the data is only on that device. If the browser data is cleared, it is gone — activate early and download a backup every day.</div>
+        <div class="q">Can I change the shop name after activation?</div>
+        <div class="a">Yes, from the branch details in Settings. The name and address change on the next invoice.</div>
+        <div class="q">Can the cashier open Settings and change prices?</div>
+        <div class="a">Set a PIN in Settings and reports and settings will be locked to the cashier.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s19">
+      <h2><span class="n">19</span> Support</h2>
+      <p class="lead">Any problem or question, message us on WhatsApp — and have your code ready if it is about activation.</p>
+      <table class="ref">
+        <tr><th>What you need</th><th>What to do</th></tr>
+        <tr><td>An activation code</td><td>Message us on WhatsApp and activate with the code straight away</td></tr>
+        <tr><td>A problem in the program</td><td>Send a screenshot and a short description</td></tr>
+        <tr><td>A backup</td><td>Download a copy and send the file to yourself on WhatsApp</td></tr>
+        <tr><td>An extra branch or more than one cashier</td><td>Talk to us before buying so the version is set up for you</td></tr>
+      </table>
+      <p><b>WhatsApp and phone:</b> +20 100 821 9417 · +20 122 290 3071<br><b>Eng. Hany Bakr</b> — business apps and systems.</p>
+      <p class="lead">This guide covers Kasir &amp; Store version 1.0. The screens and figures in the pictures come from the sample shop "Al-Nour Supermarket".</p>
+    </section>
+
+    <footer class="doc">Kasir &amp; Store — <b>Eng. Hany Bakr</b> · +20 100 821 9417 · +20 122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

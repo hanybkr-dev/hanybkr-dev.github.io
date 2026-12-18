@@ -1,0 +1,367 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/admin/"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>توليد أكواد التفعيل — م. هاني بكر</title>
+<style>
+:root{--b:#0d6b5f;--b2:#14a08c;--g:#c98a1b;--ink:#0f2b26}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);
+background:linear-gradient(160deg,#0b3b34 0%,#0d6b5f 45%,#14a08c 100%);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 18px 44px rgba(0,0,0,.22);margin-bottom:16px}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:18px;margin:0 0 10px}
+p.sub{margin:0 0 16px;font-size:15.5px;color:#5b6b66;line-height:1.6}
+label{display:block;font-size:15px;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;padding:13px;border-radius:14px;border:1.5px solid #d7e0dd;background:#f8fbfa;
+font-size:17px;font-family:inherit;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--b2);background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:520px){.row,.row3{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1.5px solid #cfe0dc;
+background:#f2f8f7;font:inherit;font-size:15px;font-weight:800;color:#0d6b5f;cursor:pointer}
+.pill.on{background:var(--b);border-color:var(--b);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button.go{width:100%;margin-top:18px;padding:16px;border:0;border-radius:999px;color:#fff;font:inherit;
+font-size:19px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,var(--b),var(--b2));
+box-shadow:0 10px 24px rgba(13,107,95,.28)}
+button.go:disabled{opacity:.55;box-shadow:none}
+.err{color:#b3261e;font-size:15px;font-weight:800;margin-top:12px;min-height:18px}
+.hint{font-size:13.8px;color:#7a8a86;margin-top:10px;line-height:1.6}
+.code{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:14px;
+background:#f3f8f7;border:1px solid #dceae7;margin-bottom:8px;flex-wrap:wrap}
+.code b{direction:ltr;font-family:ui-monospace,SFMono-Regular,monospace;font-size:19px;letter-spacing:1.5px;color:#0b4f46}
+.code .acts{display:flex;gap:6px;flex-wrap:wrap}
+.code button{border:0;border-radius:999px;padding:8px 13px;background:#e2efec;color:#0d6b5f;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.code button.wa{background:#e6f7ec;color:#12803c}
+.code button.burn{background:#fdeaea;color:#a7221a}
+.code .st{font-size:13px;font-weight:800;color:#8a5c0a;background:#fdf3e0;border-radius:999px;padding:4px 10px}
+.code .st.ok{color:#12803c;background:#e6f7ec}
+.meta{font-size:14.9px;color:#5b6b66;margin:2px 0 14px}
+.badge{display:inline-block;background:#fdf3e0;color:#8a5c0a;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800}
+.batch{border:1px solid #dceae7;border-radius:16px;padding:12px 14px;margin-bottom:10px;background:#fbfdfc}
+.batch h3{margin:0 0 4px;font-size:16.5px}
+.batch .bi{font-size:13.8px;color:#5b6b66;margin-bottom:8px}
+.batch .ba{display:flex;gap:6px;flex-wrap:wrap}
+.batch .ba button{border:0;border-radius:999px;padding:8px 13px;background:#e2efec;color:#0d6b5f;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.batch .ba button.danger{background:#fdeaea;color:#a7221a}
+table.stat{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+table.stat th,table.stat td{border-bottom:1px solid #e6efec;padding:7px 4px;text-align:right}
+table.stat th{color:#5b6b66;font-size:13.5px}
+</style><link rel="stylesheet" href="/assets/scale.css?v=4">
+</head><body><div class="wrap">
+<div class="card">
+  <h1>توليد أكواد التفعيل</h1>
+  <p class="sub">الباسورد بتكتبه هنا وقت الاستخدام. مش بيتحفظ ولا بيتسجل في أي مكان — بيتستخدم في اللحظة دي بس وخلاص.</p>
+  <label for="pw">باسورد المولّد</label>
+  <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الباسورد">
+  <div class="row">
+    <div><label for="prog">البرنامج</label><select id="prog"></select></div>
+    <div><label for="days">نوع الترخيص</label>
+      <select id="days"><option value="30">شهري (30 يوم)</option><option value="365" selected>سنوي (365 يوم)</option><option value="3650">مدى الحياة (بدون انتهاء)</option></select>
+    </div>
+  </div>
+  <div class="row">
+    <div><label for="blabel">اسم الدفعة</label><input id="blabel" placeholder="مثال: دفعة ديسمبر — عملاء العبور"></div>
+    <div><label for="bdate">تاريخ الدفعة</label><input id="bdate" type="date"></div>
+  </div>
+  <label>عدد الأكواد</label>
+  <div class="chips">
+    <button class="pill" data-n="1" type="button">كود واحد</button>
+    <button class="pill" data-n="10" type="button">10 أكواد</button>
+    <button class="pill on" data-n="50" type="button">50 كود</button>
+  </div>
+  <button class="go" id="go" type="button">ولّد 50 كود</button>
+  <div class="err" id="err"></div>
+  <div class="hint">كل كود بيتولد ويتشاف على السيرفر قبل ما يظهر هنا. الدفعة بتتحفظ على المتصفح ده (اسمها وتاريخها وأكوادها) عشان ترجع لها وتصدّرها بعدين.</div>
+</div>
+
+<div class="card" id="batchCard">
+  <h2>الدفعات</h2>
+  <div class="meta" id="bmeta">مفيش دفعات لسه</div>
+  <div id="batches"></div>
+</div>
+
+<div class="card" id="outCard" style="display:none">
+  <h2 id="outTitle">أكواد الدفعة</h2>
+  <div class="meta" id="meta"></div>
+  <div class="row">
+    <div><label for="cust">رقم العميل (واتساب)</label><input id="cust" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+    <div><label for="custName">اسم العميل (اختياري)</label><input id="custName" placeholder="اسم صاحب المحل"></div>
+  </div>
+  <div class="chips" style="margin-bottom:10px">
+    <button class="pill" id="sendAll" type="button">ابعت اللي لسه — واتساب</button>
+    <button class="pill" id="copyAll" type="button">انسخ الكل</button>
+    <button class="pill" id="dlTxt" type="button">نزّل TXT</button>
+    <button class="pill" id="dlCsv" type="button">نزّل CSV (إكسل)</button>
+    <button class="pill" id="refreshSt" type="button">حدّث حالة الأكواد</button>
+  </div>
+  <div id="list"></div>
+  <div class="hint">«ابعت» بيفتح واتساب على موبايلك برسالة فيها الكود جاهزة — انت بتضغط إرسال. البرنامج بيسجل إن الكود اتبعت.</div>
+</div>
+</div>
+<script>
+var count = 50, progs = [], cur = null, LS = 'hb_code_batches_v1';
+function el(id){ return document.getElementById(id) }
+function lsGet(){ try { return JSON.parse(localStorage.getItem(LS) || '[]') } catch(e){ return [] } }
+function lsSet(v){ try { localStorage.setItem(LS, JSON.stringify(v)) } catch(e){} }
+function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2) }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c] }) }
+function normPhone(p){ var x = String(p||'').replace(/[^0-9]/g,''); if(!x) return ''; if(x.indexOf('00')===0) x = x.slice(2); if(x.indexOf('20')===0) return x; if(x.charAt(0)==='0') return '20' + x.slice(1); return x }
+function waLink(phone, text){ return 'https://wa.me/' + normPhone(phone) + '?text=' + encodeURIComponent(text) }
+function licTypeOf(days){ days = +days || 0; return days <= 31 ? 'شهري' : (days >= 3000 ? 'مدى الحياة' : 'سنوي') }
+function progName(key){ for(var i=0;i<progs.length;i++){ if(progs[i].key===key) return progs[i].name } return key }
+
+el('bdate').value = todayISO();
+
+fetch('https://lic-api.pages.dev/api/programs').then(function(r){ return r.json() }).then(function(j){
+  progs = (j && j.programs) || [];
+  var s = el('prog');
+  progs.forEach(function(p){ var o = document.createElement('option'); o.value = p.key; o.textContent = p.name; s.appendChild(o) });
+  renderBatches();
+}).catch(function(){ el('err').textContent = 'مش قادر أجيب قايمة البرامج — جرب تحديث الصفحة' });
+
+document.querySelectorAll('.chips .pill[data-n]').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.chips .pill[data-n]').forEach(function(x){ x.classList.remove('on') });
+    b.classList.add('on'); count = +b.getAttribute('data-n');
+    el('go').textContent = count === 1 ? 'ولّد كود واحد' : ('ولّد ' + count + ' كود');
+  });
+});
+
+el('pw').addEventListener('input', function(){ ADMIN_TOKEN = '' });
+el('go').addEventListener('click', async function(){
+  var pw = el('pw').value, err = el('err'), btn = el('go');
+  err.textContent = '';
+  if(!pw){ err.textContent = 'اكتب الباسورد الأول'; return }
+  var prog = el('prog').value; if(!prog){ err.textContent = 'اختار البرنامج'; return }
+  var label = el('blabel').value.trim() || (progName(prog) + ' — ' + todayISO());
+  btn.disabled = true; var old = btn.textContent; btn.textContent = 'بيتولّد… (' + count + ')';
+  try {
+    var r = await fetch('https://lic-api.pages.dev/api/gen', {method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({password: pw, program: prog, days: +el('days').value, count: count})});
+    var j = await r.json();
+    if(!j.ok){
+      if(j.error === 'bad_password') err.textContent = 'الباسورد غلط';
+      else if(j.error === 'unknown_program') err.textContent = 'البرنامج مش متسجل في المولّد';
+      else if(j.error === 'legacy_unreachable') err.textContent = 'المولّد الأصلي مش راد — جرب تاني';
+      else err.textContent = 'حصلت مشكلة — جرب تاني';
+      btn.disabled = false; btn.textContent = old; return;
+    }
+    var batch = {
+      id: 'b' + Date.now().toString(36),
+      label: label, date: el('bdate').value || todayISO(),
+      program: prog, programName: j.name || progName(prog),
+      days: +el('days').value, licType: (function(v){return v==='30'?'شهري':(v==='365'?'سنوي':'مدى الحياة')})(el('days').value), exp: j.exp_iso || '',
+      codes: (j.codes || []).map(function(c){ return {code: c, sent: 0, sentAt: '', to: '', used: null} }),
+      createdAt: Date.now()
+    };
+    registerCodes(j.codes || [], prog, j.exp || 0, j.name || '');
+    var all = lsGet(); all.unshift(batch); lsSet(all);
+    cur = batch.id;
+    el('outCard').style.display = 'block';
+    renderBatches(); renderBatch();
+    el('outCard').scrollIntoView({behavior:'smooth', block:'start'});
+  } catch(e){ err.textContent = 'مفيش نت — جرب تاني' }
+  btn.disabled = false; btn.textContent = old;
+});
+
+var CODES_API = 'https://lic-codes.fullstack908070.workers.dev';
+function registerCodes(codes, program, exp, shop){
+  if(!codes || !codes.length) return;
+  var payload = {codes: codes.map(function(c){ return {code: c, program: program, exp: exp, shop: shop || ''} })};
+  fetch(CODES_API + '/api/codes/register', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(payload)})
+    .then(function(r){ return r.json() })
+    .then(function(j){ if(!j || !j.ok){ console.warn('register failed', j) } })
+    .catch(function(e){ console.warn('register error', e) });
+}
+
+function renderBatches(){
+  var all = lsGet(), box = el('batches');
+  el('bmeta').textContent = all.length ? (all.length + ' دفعة محفوظة على المتصفح ده') : 'مفيش دفعات لسه';
+  box.innerHTML = all.map(function(b){
+    var sent = b.codes.filter(function(c){ return c.sent }).length;
+    return '<div class="batch"><h3>' + esc(b.label) + '</h3>' +
+      '<div class="bi">' + esc(b.programName) + ' · ' + (b.licType || licTypeOf(b.days)) + ' · ' + b.codes.length + ' كود · ' + esc(b.date) +
+      (b.exp ? ' · صالح لحد ' + esc(b.exp) : '') + ' · اتبعت ' + sent + '</div>' +
+      '<div class="ba"><button onclick="openBatch(\'' + b.id + '\')">افتح الدفعة</button>' +
+      '<button onclick="refreshStatus(\'' + b.id + '\')">حدّث الحالة</button>' +
+      '<button onclick="dlTxt(\'' + b.id + '\')">TXT</button>' +
+      '<button onclick="dlCsv(\'' + b.id + '\')">CSV</button>' +
+      '<button class="danger" onclick="delBatch(\'' + b.id + '\')">حذف</button></div></div>';
+  }).join('') || '<div class="meta">لسه مفيش — ولّد أول دفعة من فوق.</div>';
+}
+
+function getBatch(id){ var all = lsGet(); for(var i=0;i<all.length;i++){ if(all[i].id===id) return all[i] } return null }
+function saveBatch(b){ var all = lsGet(); for(var i=0;i<all.length;i++){ if(all[i].id===b.id){ all[i]=b; break } } lsSet(all) }
+
+function renderBatch(){
+  var b = getBatch(cur); if(!b){ el('outCard').style.display='none'; return }
+  el('outCard').style.display = 'block';
+  el('outTitle').textContent = 'أكواد: ' + b.label;
+  var sent = b.codes.filter(function(c){ return c.sent }).length;
+  el('meta').innerHTML = '<span class="badge">' + esc(b.programName) + '</span> · ' + b.codes.length + ' كود متاح' + ((b.burned || []).length ? ' · <b>' + b.burned.length + ' محروق</b>' : '') + ' · ' + esc(b.date) +
+    (b.exp ? ' · صالح لحد ' + esc(b.exp) : '') + ' · ' + (b.licType || licTypeOf(b.days)) + ' · اتبعت ' + sent + ' من ' + b.codes.length;
+  var burnedHtml = (b.burned && b.burned.length)
+    ? '<div class="batch" style="background:#fdf2f2;border-color:#f3d0d0;margin-top:8px"><h3 style="color:#a7221a">أكواد اتفعّلت واتحرقت (' + b.burned.length + ')</h3>' +
+      '<div class="bi">اتشالت من القائمة نهائي — مش بتتصدّر ومش بتتبعت تاني.</div>' +
+      b.burned.map(function(x){ return '<div class="bi">' + esc(x.code) + ' · ' + esc(x.at) + (x.to ? ' · ' + esc(x.to) : '') + '</div>' }).join('') + '</div>'
+    : '';
+  el('list').innerHTML = b.codes.map(function(c, i){
+    var st = c.sent ? ('<span class="st ok">اتبعت' + (c.to ? ' لـ ' + esc(c.to) : '') + '</span>')
+                    : '<span class="st">لسه</span>';
+    var used = c.used === true
+      ? '<span class="st ok">مستخدم' + (c.device ? ' · ' + esc(String(c.device).slice(0, 16)) : '') + (c.usedAt ? ' · ' + esc(c.usedAt) : '') +
+        (c.maxDev ? ' · أجهزة ' + c.devCount + '/' + c.maxDev : '') + '</span>'
+      : (c.used === false ? '<span class="st">مش مستخدم' + (c.slots != null ? ' · فاضي ' + c.slots : '') + '</span>' : '');
+    return '<div class="code"><b>' + esc(c.code) + '</b>' + st + used +
+      '<span class="acts">' +
+      '<button onclick="copyCode(\'' + b.id + '\',' + i + ',this)">نسخ</button>' +
+      '<button class="wa" onclick="sendOne(\'' + b.id + '\',' + i + ')">واتساب</button>' +
+      '<button onclick="checkCode(\'' + b.id + '\',' + i + ')">تحقّق</button>' +
+      '<button class="burn" onclick="burnCode(\'' + b.id + '\',' + i + ')">اتفعّل — احرقه</button>' +
+      '</span></div>';
+  }).join('') + burnedHtml;
+}
+
+var ADMIN_TOKEN = '';
+function adminAuth(pw){
+  if(ADMIN_TOKEN) return Promise.resolve(ADMIN_TOKEN);
+  return fetch(CODES_API + '/api/admin/password', {method:'POST', headers:{'content-type':'application/json'},
+    body: JSON.stringify({password: pw})})
+    .then(function(r){ return r.json() })
+    .then(function(j){
+      if(!j || !j.ok) throw new Error((j && (j.message_ar || j.error)) || 'admin_auth');
+      ADMIN_TOKEN = j.admin_token || '';
+      return ADMIN_TOKEN;
+    });
+}
+window.refreshStatus = function(id){
+  var b = getBatch(id); if(!b) return;
+  var pw = el('pw').value.trim();
+  if(!pw){ el('pw').focus(); el('err').textContent = 'اكتب باسورد الإدارة الأول عشان تقرأ حالة الأكواد'; return }
+  var codes = b.codes.map(function(c){ return c.code }).join(',');
+  var url = CODES_API + '/api/codes?codes=' + encodeURIComponent(codes) + '&program=' + encodeURIComponent(b.program);
+  var read = function(tok){
+    return fetch(url, {headers: {'authorization': 'Bearer ' + tok}})
+      .then(function(r){ return r.json().then(function(j){ return {status: r.status, j: j} }) });
+  };
+  adminAuth(pw).then(function(tok){
+    return read(tok).then(function(x){
+      if(x.status === 401){ ADMIN_TOKEN = ''; return adminAuth(pw).then(read); }
+      return x;
+    });
+  }).then(function(x){
+    var j = (x && x.j) || {};
+    if(!j.ok){ el('err').textContent = (j.message_ar || j.error || 'مش قادر أقرأ الحالة') + ' (' + (x && x.status) + ')'; return }
+    var list = j.codes || j.items || j.rows || [];
+    var map = {};
+    list.forEach(function(r){ if(r && r.code) map[String(r.code).toUpperCase()] = r });
+    var usedCount = 0, unknown = 0;
+    b.codes.forEach(function(c){
+      var r = map[String(c.code).toUpperCase()];
+      if(!r){ unknown++; return }
+      c.status = r.status || '';
+      c.used = (r.status === 'used' || r.used === true || r.activated === true) ? true : ((r.status === 'unused' || r.used === false) ? false : null);
+      c.device = r.device || (r.devices && r.devices[0] && (r.devices[0].device || r.devices[0].device_id || r.devices[0].id)) || '';
+      c.usedAt = r.used_at_cairo || r.used_at || '';
+      c.slots = (r.slots_left != null) ? r.slots_left : null;
+      c.maxDev = r.max_devices || null;
+      c.devCount = r.devices_used != null ? r.devices_used : (r.devices && r.devices.length) || 0;
+      if(c.used) usedCount++;
+    });
+    b.statusAt = todayISO();
+    saveBatch(b); renderBatch(); renderBatches();
+    el('err').textContent = 'اتقرأ من السيرفر: ' + usedCount + ' مستخدم من ' + b.codes.length + (unknown ? (' · ' + unknown + ' كود مش متسجل') : '');
+  }).catch(function(e){
+    el('err').textContent = 'مش قادر أقرأ الحالة: ' + (e && e.message ? e.message : 'خطأ');
+  });
+};
+window.openBatch = function(id){ cur = id; renderBatch(); el('outCard').scrollIntoView({behavior:'smooth', block:'start'}) };
+window.delBatch = function(id){
+  if(!confirm('تحذف الدفعة من المتصفح ده؟ (الأكواد نفسها على السيرفر مش بتتحذف)')) return;
+  lsSet(lsGet().filter(function(b){ return b.id !== id }));
+  if(cur === id){ cur = null; el('outCard').style.display='none' }
+  renderBatches();
+};
+window.copyCode = function(id, i, btn){
+  var b = getBatch(id); if(!b) return;
+  navigator.clipboard.writeText(b.codes[i].code).then(function(){ btn.textContent='اتنسخ ✓' });
+};
+function msgFor(b, c){
+  var name = el('custName').value.trim();
+  return 'أهلاً' + (name ? ' ' + name : '') + ' 👋\n' +
+    'كود تفعيل برنامج ' + b.programName + ' (' + (b.licType || licTypeOf(b.days)) + '):\n' + c.code + '\n' +
+    (b.exp ? 'الكود صالح لحد ' + b.exp + '.\n' : '') +
+    'طريقة التفعيل: افتح البرنامج ← الإعدادات ← «كود التفعيل» ← الصق الكود.\n' +
+    'أي حاجة تحتاجها كلمني على 01008219417 — م. هاني بكر.';
+}
+window.sendOne = function(id, i){
+  var b = getBatch(id); if(!b) return;
+  var phone = el('cust').value.trim();
+  if(!phone){ el('cust').focus(); el('err').textContent = 'اكتب رقم العميل الأول'; return }
+  var c = b.codes[i];
+  window.open(waLink(phone, msgFor(b, c)), '_blank');
+  c.sent = 1; c.sentAt = todayISO(); c.to = phone;
+  saveBatch(b); renderBatch(); renderBatches();
+};
+el('sendAll').addEventListener('click', function(){
+  var b = getBatch(cur); if(!b) return;
+  var phone = el('cust').value.trim();
+  if(!phone){ el('cust').focus(); el('err').textContent = 'اكتب رقم العميل الأول'; return }
+  var next = -1;
+  for(var i=0;i<b.codes.length;i++){ if(!b.codes[i].sent){ next = i; break } }
+  if(next < 0){ el('err').textContent = 'كل أكواد الدفعة اتبعتت'; return }
+  sendOne(b.id, next);
+});
+window.burnCode = function(id, i){
+  var b = getBatch(id); if(!b) return;
+  var c = b.codes[i];
+  if(!confirm('تأكيد إن الكود ' + c.code + ' اتفعّل عند العميل؟ هيتشال من القائمة نهائي ومش هيظهر تاني ولا يتصدّر.')) return;
+  b.burned = b.burned || [];
+  b.burned.push({code: c.code, at: todayISO(), to: c.to || ''});
+  b.codes.splice(i, 1);
+  saveBatch(b); renderBatch(); renderBatches();
+};
+window.checkCode = function(id, i){
+  var b = getBatch(id); if(!b) return;
+  var c = b.codes[i];
+  fetch('https://lic-api.pages.dev/api/validate?code=' + encodeURIComponent(c.code) + '&program=' + encodeURIComponent(b.program))
+    .then(function(r){ return r.json() })
+    .then(function(j){
+      c.used = j && j.ok ? true : (j && (j.error === 'not_found' || j.error === 'unused') ? false : null);
+      saveBatch(b); renderBatch();
+      alert('رد المولّد: ' + JSON.stringify(j));
+    })
+    .catch(function(){ alert('مفيش رد من المولّد') });
+};
+window.dlTxt = function(id){
+  var b = getBatch(id); if(!b) return;
+  var head = '# ' + b.label + ' — ' + b.programName + ' — ترخيص ' + (b.licType || licTypeOf(b.days)) + ' — ' + b.date + (b.exp ? ' — صالح لحد ' + b.exp : '') + '\n';
+  var t = head + b.codes.map(function(c){ return c.code }).join('\n') + '\n';
+  dl(b.label + '.txt', 'text/plain;charset=utf-8', t);
+};
+window.dlCsv = function(id){
+  var b = getBatch(id); if(!b) return;
+  var rows = [['الكود', 'البرنامج', 'نوع الترخيص', 'الدفعة', 'التاريخ', 'صالح لحد', 'اتبعت', 'تاريخ الإرسال', 'رقم العميل']];
+  b.codes.forEach(function(c){ rows.push([c.code, b.programName, (b.licType || licTypeOf(b.days)), b.label, b.date, b.exp || '', c.sent ? 'نعم' : 'لا', c.sentAt || '', c.to || '']) });
+  var csv = '\uFEFF' + rows.map(function(r){ return r.map(function(x){ return '"' + String(x).replace(/"/g,'""') + '"' }).join(',') }).join('\r\n');
+  dl(b.label + '.csv', 'text/csv;charset=utf-8', csv);
+};
+function dl(name, type, text){
+  var a = document.createElement('a');
+  a.href = 'data:' + type + ',' + encodeURIComponent(text);
+  a.download = name.replace(/[\\/:*?"<>|]/g, '-');
+  document.body.appendChild(a); a.click(); a.remove();
+}
+el('copyAll').addEventListener('click', function(){
+  var b = getBatch(cur); if(!b) return;
+  navigator.clipboard.writeText(b.codes.map(function(c){ return c.code }).join('\n')).then(function(){ el('copyAll').textContent='اتنسخ الكل ✓' });
+});
+el('dlTxt').addEventListener('click', function(){ dlTxt(cur) });
+el('dlCsv').addEventListener('click', function(){ dlCsv(cur) });
+el('refreshSt').addEventListener('click', function(){ refreshStatus(cur) });
+renderBatches();
+</script></body></html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/pharmacy/guide/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام برنامج الصيدلية — برمجة مهندس / هاني بكر</title>
+<meta name="description" content="دليل استخدام كامل بالصور لبرنامج الصيدلية: البيع بالباركود، الأصناف والرفوف وتواريخ الانتهاء، المشتريات والمرتجعات، التقارير، التفعيل والنسخ الاحتياطي.">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2612140559">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">ص</div>
+    <div>
+      <h1>دليل استخدام برنامج الصيدلية</h1>
+      <p class="sub">بيع ومخزن وتواريخ انتهاء في برنامج واحد — دليل التشغيل خطوة بخطوة من أول صنف لحد التفعيل</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+      <div><a class="pdfbtn" href="pharmacy-guide.pdf" download="دليل-برنامج-الصيدلية.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>حمّل الدليل PDF</span></a></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">أول فتح — شاشة البيع</a></li>
+      <li><a href="#s3">إتمام عملية بيع</a></li>
+      <li><a href="#s4">البحث والباركود والكاميرا</a></li>
+      <li><a href="#s5">الأصناف</a></li>
+      <li><a href="#s6">صنف جديد وتعديل صنف</a></li>
+      <li><a href="#s7">المشتريات والمرتجعات</a></li>
+      <li><a href="#s8">تواريخ الانتهاء والتنبيهات</a></li>
+      <li><a href="#s9">التقارير</a></li>
+      <li><a href="#s10">الإعدادات وبيانات الصيدلية</a></li>
+      <li><a href="#s11">الترخيص والتفعيل</a></li>
+      <li><a href="#s12">النسخ الاحتياطي والاسترجاع</a></li>
+      <li><a href="#s13">الشغل على أكتر من جهاز</a></li>
+      <li><a href="#s14">تسطيب البرنامج على الموبايل والكمبيوتر</a></li>
+      <li><a href="#s15">الشغل من غير نت</a></li>
+      <li><a href="#s16">أسئلة شائعة</a></li>
+      <li><a href="#s17">الدعم والتواصل</a></li>
+    </ol>
+    <a class="toc-cta" href="https://pharmacy-765.pages.dev/" target="_blank" rel="noopener">افتح البرنامج</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">برنامج الصيدلية بيفتح من المتصفح على الموبايل أو الكمبيوتر: بيع بالباركود، مخزن بأصناف ورفوف، مشتريات ومرتجعات، وتقارير — والأهم إنه بيتابع <b>تواريخ الانتهاء</b> وينبهك قبل ما الصنف يخلص.</p>
+      <h3>التابات الخمسة</h3>
+      <ul class="dots">
+        <li><b>بيع:</b> شاشة الكاشير — بحث، مسح بالكاميرا، سلة، خصم، وإتمام البيع.</li>
+        <li><b>الأصناف:</b> كل صنف بسعره وكميته ورفّه وتاريخ انتهائه، مع فلاتر للنواقص والمنتهي.</li>
+        <li><b>مشتريات:</b> إضافة كمية لصنف، مورد، تاريخ انتهاء جديد، ومرتجعات.</li>
+        <li><b>تقارير:</b> الإيراد والربح والمرتجعات وقيمة المخزون والمنتهي.</li>
+        <li><b>إعدادات:</b> بيانات الصيدلية، النسخ الاحتياطي، والترخيص.</li>
+      </ul>
+      <h3>قبل ما تبدأ — ٣ حاجات مهمة</h3>
+      <ol class="steps">
+        <li>النسخة اللي جاية <b>نسخة تجربة 7 أيام</b> بكل المميزات، وفيها أصناف تجريبية لـ«صيدلية الشفاء».</li>
+        <li>قبل التفعيل البيانات على الجهاز. بعد التفعيل بكود، البيانات بتتحفظ <b>على السيرفر</b> وترجع على أي جهاز بنفس الكود.</li>
+        <li>البرنامج بيشتغل على <b>تاريخ الانتهاء</b>: أي صنف قرب ينتهي بيظهر في تنبيه، والصيدلي بيشوفه وهو بيبيع.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> أول حاجة بعد الشراء: عدّل بيانات الصيدلية (الاسم والتليفون والعنوان) من الإعدادات، وبعدها دخّل أصنافك الحقيقية بالمادة الفعالة والباركود وتاريخ الانتهاء.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> أول فتح — شاشة البيع</h2>
+      <p class="lead">أول ما تفتح البرنامج بتدخل على شاشة البيع: أصنافك في كروت، والسلة على جنب، وزرار واحد لإتمام البيع.</p>
+      <figure><img src="images/01-sale.jpg" alt="شاشة البيع"><figcaption>شاشة البيع — الأصناف والسلة</figcaption></figure>
+      <h3>اللي في الشاشة</h3>
+      <table class="ref">
+        <tr><th>الجزء</th><th>وظيفته</th></tr>
+        <tr><td>الشريط العلوي</td><td>اسم الصيدلية والتاريخ، وحالة النسخة (تجربة / مفعّلة)</td></tr>
+        <tr><td>شريط التنبيهات</td><td>«تنبيهات: ٣ قرب ينتهي» — دوس عليه تشوف الأصناف</td></tr>
+        <tr><td>البحث والكاميرا</td><td>تدور بالاسم أو تمسح الباركود بكاميرا الموبايل</td></tr>
+        <tr><td>كروت الأصناف</td><td>الاسم، السعر، المتاح، الرف، وتاريخ الانتهاء لو قريب</td></tr>
+        <tr><td>السلة</td><td>الأصناف والكميات، الخصم، الإجمالي والمطلوب</td></tr>
+      </table>
+      <h3>على الموبايل</h3>
+      <figure class="phone"><img src="images/09-mobile.jpg" alt="شاشة البيع على الموبايل"><figcaption>شاشة البيع على الموبايل</figcaption></figure>
+      <p>نفس الشاشة بالظبط، بس الأصناف فوق والسلة تحت — تقدر تبيع من موبايلك أو تابلت في الصيدلية.</p>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> إتمام عملية بيع</h2>
+      <p class="lead">دور على الصنف، دوس عليه، وادفع — والكمية بتنقص من المخزن والفاتورة بتتسجل لوحدها.</p>
+      <figure><img src="images/02-cart.jpg" alt="السلة فيها أصناف"><figcaption>السلة — الإجمالي قبل الخصم والمطلوب</figcaption></figure>
+      <ol class="steps">
+        <li>دوّر على الصنف بالاسم في خانة البحث، أو امسح الباركود بالكاميرا.</li>
+        <li>دوس على الصنف — بيتحط في السلة بكمية ١.</li>
+        <li>عدّل الكمية من السلة لو العميل عايز أكتر من علبة.</li>
+        <li>لو فيه خصم، اكتبه في خانة <b>خصم</b>.</li>
+        <li>دوس <b>تم البيع</b> — الفاتورة بتتسجل والمخزون بينقص فوراً.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>لو الصنف خلص:</b> البرنامج بيقترحلك بدائل بنفس المادة الفعالة — مفيد لما العميل يسأل على دواء مش موجود.</div></div>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> البحث والباركود والكاميرا</h2>
+      <p class="lead">ثلاث طرق توصل بيها للصنف بسرعة في وش العميل.</p>
+      <ul class="dots">
+        <li><b>البالاسم:</b> اكتب أول حروف اسم الصنف أو المادة الفعالة.</li>
+        <li><b>بالباركود:</b> دوس على خانة البحث وخلي المؤشر فيها، وامسح بالاسكانر — الباركود بيدخل لوحده.</li>
+        <li><b>بالكاميرا:</b> زرار <b>مسح بالكاميرا</b> بيفتح كاميرا الموبايل — وجّهها على الباركود.</li>
+      </ul>
+      <p>الكاميرا بتطلب إذن المتصفح أول مرة. لو رفضت الإذن أو الكاميرا مش متاحة، اكتب الباركود في خانة البحث — نفس النتيجة.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> الأصناف</h2>
+      <p class="lead">شاشة الأصناف هي مخزنك بالتفصيل: كل صنف بمادته الفعالة وباركوده ورفّه وكميته وحد التنبيه وسعره وتاريخ انتهائه.</p>
+      <figure><img src="images/03-items.jpg" alt="شاشة الأصناف"><figcaption>الأصناف — كل صنف بكروت واضحة</figcaption></figure>
+      <h3>الفلاتر</h3>
+      <table class="ref">
+        <tr><th>الفلتر</th><th>بيوريك إيه</th></tr>
+        <tr><td>الكل</td><td>كل الأصناف</td></tr>
+        <tr><td>قرب ينتهي</td><td>أصناف تاريخ انتهائها قريب</td></tr>
+        <tr><td>منتهي</td><td>أصناف انتهت خلاص — لازم تتشال من الرف</td></tr>
+        <tr><td>نواقص</td><td>أصناف وصلت لحد التنبيه</td></tr>
+      </table>
+      <h3>كل كارت صنف</h3>
+      <ul class="dots">
+        <li>الاسم، والمادة الفعالة أو التصنيف (مضاد حيوي، مسكن، فيتامينات، مستلزمات، ألبان).</li>
+        <li>الباركود والرف.</li>
+        <li>المتاح وحد التنبيه، وسعر البيع وسعر الشراء.</li>
+        <li>تاريخ الانتهاء لو مسجل.</li>
+        <li>أزرار: <b>تعديل</b>، <b>+كمية</b>، <b>حذف</b>.</li>
+      </ul>
+      <p>وتحت في آخر الشاشة: <b>قيمة المخزون (بسعر الشراء)</b> — الفلوس اللي واقفة في الرفوف.</p>
+      <h3>الأصناف اللي قرب تنتهي</h3>
+      <figure><img src="images/04-expiring.jpg" alt="أصناف قرب تنتهي"><figcaption>فلتر «قرب ينتهي» — راجعها قبل ما تنتهي</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> صنف جديد وتعديل صنف</h2>
+      <p class="lead">زرار <b>صنف جديد</b> بيفتح نافذة فيها كل بيانات الصنف مرة واحدة.</p>
+      <figure><img src="images/05-item-new.jpg" alt="نافذة صنف جديد"><figcaption>صنف جديد</figcaption></figure>
+      <ol class="steps">
+        <li>اكتب <b>اسم الصنف</b> والمادة الفعالة أو التصنيف.</li>
+        <li>امسح أو اكتب <b>الباركود</b>.</li>
+        <li>اكتب <b>الرف</b> — عشان تلاقي الصنف بسرعة وأنت واقف.</li>
+        <li>اكتب <b>سعر البيع</b> و<b>سعر الشراء</b>.</li>
+        <li>اكتب <b>الكمية</b> و<b>حد التنبيه</b>.</li>
+        <li>اكتب <b>تاريخ الانتهاء</b> لو موجود — من غيره البرنامج مش هينبهك.</li>
+        <li>احفظ.</li>
+      </ol>
+      <p>وللتعديل: دوس <b>تعديل</b> على أي صنف، أو <b>+كمية</b> لو وصلت بضاعة جديدة لنفس التشغيلة.</p>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> المشتريات والمرتجعات</h2>
+      <p class="lead">شاشة المشتريات بتسجل اللي دخل المخزن من موردين، وبتسجل اللي رجع للمورد.</p>
+      <figure><img src="images/06-purchases.jpg" alt="المشتريات"><figcaption>المشتريات — إضافة كمية ومرتجعات</figcaption></figure>
+      <h3>إضافة كمية لصنف موجود</h3>
+      <ol class="steps">
+        <li>اختار <b>الصنف</b> من القايمة (جنبه المتاح الحالي).</li>
+        <li>اكتب <b>الكمية</b> و<b>سعر الشراء للوحدة</b>.</li>
+        <li>اكتب <b>تاريخ الانتهاء</b> الجديد و<b>المورد</b>.</li>
+        <li>دوس <b>ضيف للمخزن</b> — الكمية بتزيد والتاريخ بيتحدث.</li>
+      </ol>
+      <p>ولو الصنف جديد خالص ومش موجود في القايمة، دوس <b>صنف جديد</b> من نفس الشاشة.</p>
+      <h3>المرتجعات</h3>
+      <ol class="steps">
+        <li>في قسم <b>مرتجع جديد</b> اختار الصنف.</li>
+        <li>اكتب <b>الكمية الراجعة</b> و<b>السبب</b> (تالف، قريب ينتهي، طلب العميل...).</li>
+        <li>دوس <b>سجّل المرتجع</b> — الكمية بترجع للمخزن.</li>
+      </ol>
+      <p>و<b>آخر المشتريات</b> تحت بتوريك اللي دخل المخزن بتاريخه — تقدر تراجعها مع فواتير الموردين.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> تواريخ الانتهاء والتنبيهات</h2>
+      <p class="lead">ده أهم فرق بين برنامج صيدلية وبرنامج مخزن عادي: البرنامج بيراقب الانتهاء وينبهك قبلها.</p>
+      <ul class="dots">
+        <li><b>شريط التنبيهات</b> فوق في شاشة البيع: «تنبيهات: ٣ قرب ينتهي» — دوس عليه تروح للأصناف.</li>
+        <li><b>فلتر «قرب ينتهي»</b> في الأصناف: الأصناف اللي تاريخها قريب.</li>
+        <li><b>فلتر «منتهي»</b>: اللي انتهى خلاص — اشيله من الرف وسجّله مرتجع أو تالف.</li>
+        <li><b>تاريخ الانتهاء على كارت الصنف</b> في شاشة البيع: الصيدلي بيشوفه قبل ما يبيع.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> راجع «قرب ينتهي» كل أول أسبوع. الأصناف اللي قربت تنتهي ابيعها الأول أو رجّعها للمورد بدل ما تتحمل خسارتها.</div></div>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> التقارير</h2>
+      <p class="lead">التقارير بتجمع يومك: إيراد، ربح، مرتجعات، قيمة المخزون، وقيمة اللي انتهى.</p>
+      <figure><img src="images/07-reports.jpg" alt="التقارير"><figcaption>التقارير — إيراد وربح ومخزون ومنتهي</figcaption></figure>
+      <h3>الفترة</h3>
+      <p>فوق ٣ اختيارات: <b>النهاردة</b>، <b>الشهر</b>، <b>الكل</b>.</p>
+      <h3>الأرقام</h3>
+      <table class="ref">
+        <tr><th>الرقم</th><th>معناه</th></tr>
+        <tr><td>عدد الفواتير</td><td>عدد عمليات البيع في الفترة</td></tr>
+        <tr><td>إيراد الفترة</td><td>إجمالي المبيعات</td></tr>
+        <tr><td>ربح تقديري</td><td>سعر البيع ناقص سعر الشراء للأصناف اللي اتباعت</td></tr>
+        <tr><td>مرتجعات</td><td>قيمة المرتجعات المسجلة</td></tr>
+        <tr><td>قيمة المخزون</td><td>قيمة اللي في الرفوف بسعر الشراء</td></tr>
+        <tr><td>قيمة المنتهي</td><td>فلوس واقفة في أصناف انتهت — خسارة لازم تتشال</td></tr>
+        <tr><td>عدد الأصناف</td><td>عدد الأصناف في المخزن</td></tr>
+      </table>
+      <h3>تحت</h3>
+      <ul class="dots">
+        <li><b>الأكثر مبيعاً:</b> الأصناف اللي بتتحرك أكتر.</li>
+        <li><b>تنبيهات المخزن:</b> كام منتهي، كام قرب ينتهي، كام ناقص.</li>
+        <li><b>تصدير CSV:</b> أربع ملفات — المبيعات، المخزون، المنتهية، النواقص — بتفتح في Excel.</li>
+      </ul>
+    </section>
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> الإعدادات وبيانات الصيدلية</h2>
+      <p class="lead">من الإعدادات بتظبط اسم الصيدلية وبياناتها، وتنزّل نسخة احتياطية، وتفعّل النسخة.</p>
+      <figure><img src="images/08-settings.jpg" alt="الإعدادات"><figcaption>الإعدادات — بيانات الصيدلية والنسخ الاحتياطي والترخيص</figcaption></figure>
+      <h3>بيانات الصيدلية</h3>
+      <ul class="dots">
+        <li><b>الاسم</b> — بيظهر أعلى البرنامج وعلى الفاتورة.</li>
+        <li><b>التليفون</b> و<b>العنوان</b> — على الفاتورة.</li>
+        <li><b>العملة</b> — جنب كل الأسعار.</li>
+      </ul>
+      <p>بعد ما تكتبهم دوس <b>حفظ</b>، والتغيير بيظهر على طول.</p>
+      <h3>طريقة الاستخدام في سطرين</h3>
+      <p>في آخر الإعدادات ملخص سريع: ضيف أصنافك من تاب «الأصناف»، وبيع من تاب «بيع» بالاسم أو الباركود، واضغط «تم البيع» واطبع الفاتورة. وكل أول يوم بيطلعلك تنبيه لو محتاج تنزّل نسخة احتياطية.</p>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> الترخيص والتفعيل</h2>
+      <p class="lead">النسخة بتشتغل 7 أيام تجربة بكل المميزات. بعد كده البيع والطباعة بيقفوا لحد التفعيل، والبيانات بتفضل زي ما هي.</p>
+      <figure><img src="images/10-activate.jpg" alt="التفعيل"><figcaption>الترخيص — التجربة والتفعيل بكود</figcaption></figure>
+      <h3>خطوات التفعيل</h3>
+      <ol class="steps">
+        <li>من الإعدادات، قسم <b>الترخيص</b>، دوس <b>عندي كود</b>.</li>
+        <li>اكتب الكود اللي وصلك من م. هاني بكر.</li>
+        <li>لو مش معاك كود، كلّم <b style="direction:ltr;display:inline-block">0100 821 9417</b> على واتساب.</li>
+      </ol>
+      <p>الكود بيفتح النسخة <b>سنة كاملة</b> من يوم التفعيل، أو <b>دائم</b> من غير تاريخ انتهاء — حسب نوع الكود.</p>
+      <div class="tip"><span class="i">💡</span><div><b>ليه أفعّل بدري؟</b> قبل التفعيل البيانات على الجهاز بس. بعد التفعيل، البيانات بتتحفظ على السيرفر وترجع على أي جهاز بنفس الكود — يعني لو الموبايل ضاع أو اتغير، شغلك في أمان.</div></div>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">١٢</span> النسخ الاحتياطي والاسترجاع</h2>
+      <p class="lead">البرنامج بيحفظ نسخة داخلية تلقائية، وبيسمحلك تنزّل نسخة على جهازك وترجّع منها في أي وقت.</p>
+      <h3>نسخة على جهازك</h3>
+      <ol class="steps">
+        <li>من الإعدادات، قسم <b>النسخة الاحتياطية</b>، دوس <b>نزّل نسخة احتياطية</b>.</li>
+        <li>الملف بيتنزّل على جهازك — احفظه على واتساب أو جوجل درايف.</li>
+        <li>للرجوع: دوس <b>استرجع من ملف</b> واختار الملف.</li>
+      </ol>
+      <p>وجنب الزرار بيظهرلك <b>آخر نسخة نزّلتها</b> — لو مكتوب «ولا مرة»، يبقى لسه ما نزّلتش نسخة.</p>
+      <h3>النسخة التلقائية</h3>
+      <p>البرنامج بيحفظ نسخة داخلية كل يوم، وبيقولك تاريخها. لو حصلت مشكلة في نفس اليوم، النسخة دي بترجّعك لآخر نقطة.</p>
+      <div class="warn"><span class="i">⚠️</span><div><b>خد بالك:</b> النسخة اللي على السيرفر بتحميك لو غيّرت الجهاز، والنسخة اللي على جهازك بتحميك لو حصلت مشكلة في الحساب. اعمل الاتنين: فعّل بدري، ونزّل نسخة آخر كل يوم شغل.</div></div>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">١٣</span> الشغل على أكتر من جهاز</h2>
+      <p class="lead">قبل التفعيل كل جهاز ليه بياناته. بعد التفعيل، بياناتك بترتبط بالكود وبتظهر على أي جهاز تدخل عليه بنفس الكود.</p>
+      <ul class="dots">
+        <li><b>قبل التفعيل:</b> لو فتحت من جهاز تاني هتلاقي البيانات التجريبية.</li>
+        <li><b>بعد التفعيل:</b> افتح البرنامج على أي جهاز وادخل الكود — بياناتك موجودة.</li>
+        <li>لو أكتر من واحد بيبيع في نفس اللحظة، كلّمنا نتأكد من إعداد النسخة قبل ما تعتمد عليها.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">١٤</span> تسطيب البرنامج على الموبايل والكمبيوتر</h2>
+      <p class="lead">البرنامج بيشتغل من المتصفح، وتقدر تسطّبه عشان يفتح في نافذة لوحده وأيقونته على الشاشة.</p>
+      <h3>أندرويد (كروم)</h3>
+      <ol class="steps">
+        <li>افتح لينك البرنامج في كروم.</li>
+        <li>دوس النقط الثلاثة فوق على اليمين.</li>
+        <li>اختار <b>إضافة إلى الشاشة الرئيسية</b> أو <b>تثبيت التطبيق</b>.</li>
+      </ol>
+      <h3>آيفون (سفاري)</h3>
+      <ol class="steps">
+        <li>افتح اللينك في سفاري.</li>
+        <li>دوس زرار <b>المشاركة</b>.</li>
+        <li>اختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+      </ol>
+      <h3>كمبيوتر</h3>
+      <p>من أيقونة التسطيب في شريط العنوان في كروم أو إيدج، أو من قايمة المتصفح: <b>تثبيت</b> / <b>Install</b>.</p>
+      <div class="tip"><span class="i">💡</span><div><b>الكاميرا:</b> لو هتستخدم مسح الباركود بالكاميرا على الموبايل، لازم تفتح البرنامج من المتصفح أو من الأيقونة المثبتة وتوافق على إذن الكاميرا أول مرة.</div></div>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">١٥</span> الشغل من غير نت</h2>
+      <p class="lead">بعد أول فتحة، البرنامج بيكمّل شغل من غير إنترنت — لأن الأصناف والفواتير بتتحفظ على الجهاز.</p>
+      <ul class="dots">
+        <li>افتح البرنامج مرة وأنت متصل عشان الملفات تتحمل.</li>
+        <li>بعد كده تقدر تبيع وتسجل مشتريات من غير نت.</li>
+        <li>اللي محتاج نت: <b>التفعيل</b> أول مرة، ومزامنة السيرفر بعد التفعيل.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s16">
+      <h2><span class="n">١٦</span> أسئلة شائعة</h2>
+      <div class="faq"><b>الكمية في المخزن مش مطابقة للرف؟</b><p>دوس <b>تعديل</b> على الصنف واكتب الكمية الصح. ولو الفرق كبير، راجع المرتجعات والمشتريات المسجلة.</p></div>
+      <div class="faq"><b>البرنامج مش بينبهني على صنف قرب ينتهي؟</b><p>اتأكد إن تاريخ الانتهاء متسجل على الصنف. الأصناف اللي ملهاش تاريخ انتهاء مش بتظهر في التنبيه.</p></div>
+      <div class="faq"><b>بعت صنف منتهي بالغلط؟</b><p>سجّله مرتجع من شاشة المشتريات، وشيله من الرف. وراجع فلتر «منتهي» كل فترة.</p></div>
+      <div class="faq"><b>إزاي أعرف البدائل لما دواء يخلص؟</b><p>البرنامج بيقترح بدائل بنفس المادة الفعالة — اكتب المادة الفعالة صح في بيانات الصنف عشان الاقتراح يشتغل.</p></div>
+      <div class="faq"><b>الكاميرا مش شغالة؟</b><p>لازم تسمح للمتصفح بالكاميرا. لو مش متاحة، اكتب الباركود في خانة البحث أو دوّر بالاسم.</p></div>
+      <div class="faq"><b>الربح التقديري مش دقيق؟</b><p>الربح بيتحسب من (سعر البيع − سعر الشراء). لو سعر الشراء قديم، حدّثه في كل مشترية.</p></div>
+      <div class="faq"><b>ينفع أستخدمه على تابلت في الصيدلية؟</b><p>أيوه، البرنامج بيفتح على التابلت من المتصفح، وتقدر تسطّبه على الشاشة الرئيسية.</p></div>
+      <div class="faq"><b>الفاتورة بتطلع من طابعة الإيصالات؟</b><p>أيوه، من نافذة الطباعة اختار طابعة الإيصالات ٨٠ مم، أو طابعة A4 لو عايز فاتورة كبيرة.</p></div>
+    </section>
+
+    <section class="sec" id="s17">
+      <h2><span class="n">١٧</span> الدعم والتواصل</h2>
+      <p class="lead">أي مشكلة أو استفسار، كلّمنا على واتساب — وابعت صورة للشاشة لو الموضوع فيه رسالة خطأ.</p>
+      <table class="ref">
+        <tr><th>الموضوع</th><th>اللي تعمله</th></tr>
+        <tr><td>كود تفعيل</td><td>كلّمنا على واتساب وفعّل بكود في نفس اللحظة</td></tr>
+        <tr><td>مشكلة في البرنامج</td><td>ابعت صورة للشاشة + وصف قصير</td></tr>
+        <tr><td>نسخة احتياطية</td><td>نزّل نسخة وابعت الملف على واتساب لنفسك</td></tr>
+        <tr><td>أكتر من كاشير</td><td>كلّمنا قبل الشراء عشان نجهّز النسخة على مقاسك</td></tr>
+      </table>
+      <dl class="kv">
+        <dt>واتساب</dt><dd><b style="direction:ltr;display:inline-block">0100 821 9417</b></dd>
+        <dt>البرمجة</dt><dd>مهندس / هاني بكر — تطبيقات وأنظمة إدارية</dd>
+      </dl>
+      <p style="font-size:14.4px;color:var(--muted);margin-top:16px">هذا الدليل يشرح برنامج الصيدلية إصدار ١.٠. الشاشات والأرقام في الصور من النسخة التجريبية لـ«صيدلية الشفاء».</p>
+    </section>
+
+    <footer class="doc">برنامج الصيدلية — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

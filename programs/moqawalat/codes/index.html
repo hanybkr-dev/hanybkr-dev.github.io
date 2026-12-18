@@ -1,0 +1,109 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/moqawalat/codes/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>أكواد تفعيل برنامج المقاولات</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--b:#0d6b5f;--b2:#14a08c;--ink:#0f2b26}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);
+background:linear-gradient(160deg,#0b3b34 0%,#0d6b5f 45%,#14a08c 100%);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 18px 44px rgba(0,0,0,.22);margin-bottom:14px}
+h1{font-size:20px;margin:0 0 6px;font-weight:900}
+p.sub{margin:0 0 14px;font-size:13.5px;color:#5b6b66;line-height:1.7}
+label{display:block;font-size:13.5px;font-weight:800;margin:13px 0 6px}
+input,select{width:100%;padding:13px;border-radius:14px;border:1.5px solid #d7e0dd;background:#f8fbfa;font-size:16px;font-family:inherit;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--b2);background:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1.5px solid #cfe0dc;background:#f2f8f7;font:inherit;font-size:13.5px;font-weight:800;color:#0d6b5f;cursor:pointer}
+.pill.on{background:var(--b);border-color:var(--b);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button.go{width:100%;margin-top:16px;padding:16px;border:0;border-radius:999px;color:#fff;font:inherit;font-size:16.5px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,var(--b),var(--b2));box-shadow:0 10px 24px rgba(13,107,95,.28)}
+button.go:disabled{opacity:.55;box-shadow:none}
+.err{color:#b3261e;font-size:13.5px;font-weight:800;margin-top:12px;min-height:18px}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:14px;background:#f3f8f7;border:1px solid #dceae7;margin-bottom:8px}
+.code b{direction:ltr;font-family:ui-monospace,SFMono-Regular,monospace;font-size:17px;letter-spacing:1.5px;color:#0b4f46}
+.code button{border:0;border-radius:999px;padding:8px 14px;background:#e2efec;color:#0d6b5f;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+.meta{font-size:13px;color:#5b6b66;margin:2px 0 12px}
+.badge{display:inline-block;background:#fdf3e0;color:#8a5c0a;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
+.hint{font-size:12px;color:#7a8a86;margin-top:10px;line-height:1.7}
+</style><link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head><body><div class="wrap">
+<div class="card">
+  <h1>أكواد تفعيل برنامج المقاولات</h1>
+  <p class="sub">باسورد المولّد بتكتبه هنا وقت الاستخدام. مش بيتحفظ ولا بيتسجل في أي مكان — بيتأكد منه عند المولّد في اللحظة دي بس.</p>
+  <label for="pw">باسورد المولّد</label>
+  <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الباسورد">
+  <label for="days">مدة الترخيص</label>
+  <select id="days"><option value="365">سنة</option><option value="730">سنتين</option><option value="3650">دائم (10 سنين)</option></select>
+  <label>عدد الأكواد</label>
+  <div class="chips">
+    <button class="pill on" data-n="1" type="button">كود واحد</button>
+    <button class="pill" data-n="10" type="button">10 أكواد</button>
+    <button class="pill" data-n="50" type="button">50 كود</button>
+  </div>
+  <button class="go" id="go" type="button">طلّع الأكواد</button>
+  <div class="err" id="err"></div>
+  <div class="hint">كل كود بيتولّد ويتشاف على السيرفر قبل ما يظهر هنا. الكود شغال على برنامج المقاولات بس.</div>
+</div>
+<div class="card" id="outCard" style="display:none">
+  <div class="meta" id="meta"></div>
+  <div id="list"></div>
+  <div class="chips">
+    <button class="pill" id="copyAll" type="button">انسخ الكل</button>
+    <button class="pill" id="dl" type="button">نزّل ملف</button>
+  </div>
+</div>
+</div>
+<script>
+var count=1;
+function el(id){return document.getElementById(id)}
+document.querySelectorAll('.chips .pill[data-n]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.chips .pill[data-n]').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); count=+b.getAttribute('data-n');
+  });
+});
+el('go').addEventListener('click',async function(){
+  var pw=el('pw').value, err=el('err'), btn=el('go');
+  err.textContent='';
+  if(!pw){err.textContent='اكتب الباسورد الأول';return}
+  btn.disabled=true; var old=btn.textContent; btn.textContent='بيتولّد… ('+count+')';
+  try{
+    var r=await fetch('/api/mq/gen',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({password:pw,program:'contractor',days:+el('days').value,count:count})});
+    var j=await r.json();
+    if(!j.ok){
+      if(j.error==='bad_password')err.textContent='الباسورد غلط';
+      else if(j.error==='upstream_bad')err.textContent='المولّد مش راد — جرب تاني';
+      else err.textContent='حصلت مشكلة — جرب تاني'+(j.detail?(' · '+j.detail):'');
+      btn.disabled=false; btn.textContent=old; return;
+    }
+    el('meta').innerHTML='<span class="badge">'+j.name+'</span> · '+(j.codes||[]).length+' كود · صالح لحد '+j.exp_iso;
+    var list=el('list'); list.innerHTML='';
+    (j.codes||[]).forEach(function(c){
+      var d=document.createElement('div'); d.className='code';
+      var b=document.createElement('b'); b.textContent=c;
+      var cp=document.createElement('button'); cp.type='button'; cp.textContent='نسخ';
+      cp.addEventListener('click',function(){ navigator.clipboard.writeText(c).then(function(){cp.textContent='اتنسخ ✓'}) });
+      d.appendChild(b); d.appendChild(cp); list.appendChild(d);
+    });
+    el('outCard').style.display='block';
+    window.__codes=(j.codes||[]);
+  }catch(e){ err.textContent='مفيش نت — جرب تاني' }
+  btn.disabled=false; btn.textContent=old;
+});
+el('copyAll').addEventListener('click',function(){
+  var t=(window.__codes||[]).join('\n');
+  navigator.clipboard.writeText(t).then(function(){el('copyAll').textContent='اتنسخ الكل ✓'});
+});
+el('dl').addEventListener('click',function(){
+  var t=(window.__codes||[]).join('\n');
+  var a=document.createElement('a');
+  a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(t);
+  a.download='moqawalat-codes.txt'; a.click();
+});
+</script></body></html>

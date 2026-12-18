@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/santer/guide-en/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Centre — User Guide — Guide | Eng. Hany Bakr</title>
+<meta name="description" content="Complete illustrated guide to the Learning Centre program: students, groups, subscriptions and payments, attendance, grades, reports, WhatsApp messages to parents, activation and backup.">
+<style>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+@media print{
+  figure img{width:auto!important;max-width:100%!important;height:auto!important;max-height:104mm!important;display:block;margin:0 auto}
+  figure.phone{max-width:none;margin-inline:auto}
+  figure.phone img{width:auto!important;max-height:120mm!important;margin:0 auto}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">S</div>
+    <div>
+      <h1>Learning Centre — User Guide</h1>
+      <p class="sub">Students, groups and subscriptions — step by step from enrolment to the parent message</p>
+      <div class="by"><img src="assets/hany.webp?v=2612140559" alt="Eng. Hany Bakr"><span>Guide by Eng. Hany Bakr — +20 100 821 9417 · +20 122 290 3071</span></div>
+      <div><a class="pdfbtn" href="santer-guide-en.pdf" download="learning-centre-guide-en.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span>Download the PDF guide</span></a></div>
+    </div>
+    <div class="meta">Guide version<b>1.0</b>December 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Overview</a></li>
+      <li><a href="#s2">Home</a></li>
+      <li><a href="#s3">Students</a></li>
+      <li><a href="#s4">Groups</a></li>
+      <li><a href="#s5">Subscriptions and payments</a></li>
+      <li><a href="#s6">Attendance</a></li>
+      <li><a href="#s7">Grades</a></li>
+      <li><a href="#s8">Reports and export</a></li>
+      <li><a href="#s9">WhatsApp messages</a></li>
+      <li><a href="#s10">Settings and backup</a></li>
+      <li><a href="#s11">Licence and activation</a></li>
+      <li><a href="#s12">Installing the program</a></li>
+      <li><a href="#s13">FAQ</a></li>
+      <li><a href="#s14">Support</a></li>
+    </ol>
+    <a class="toc-cta" href="https://santer-765.pages.dev/" target="_blank" rel="noopener">Open the program</a>
+  </nav>
+
+  <main>
+    <section class="sec" id="s1">
+      <h2><span class="n">1</span> Overview</h2>
+      <p class="lead">The Learning Centre program keeps students, groups, subscriptions, attendance and grades in one place, and sends ready-made WhatsApp messages to the parent: absence, arrears, result.</p>
+      <div class="tip"><span class="i">ℹ️</span><div><b>About this guide:</b> the program's interface is in Arabic. This guide is in English and follows the screens in the same order, so you can match each step to what you see. The screenshots are the real program.</div></div>
+      <h3>The screens</h3>
+      <ul class="dots">
+        <li><b>Home:</b> students and groups, the month's revenue, arrears, and today's lessons.</li>
+        <li><b>Students:</b> each student with their parent, group and payment state.</li>
+        <li><b>Groups:</b> teacher, days and times, subscription price and number of lessons.</li>
+        <li><b>Subscriptions:</b> due, paid, overdue — and recording payments.</li>
+        <li><b>Attendance:</b> present and absent for each lesson.</li>
+        <li><b>Grades:</b> lesson and exam marks per group.</li>
+        <li><b>Reports:</b> revenue, arrears and attendance rates.</li>
+        <li><b>Settings:</b> centre details, WhatsApp templates and backup.</li>
+      </ul>
+      <div class="tip"><span class="i">💡</span><div><b>Where to start:</b> centre details in Settings → groups (teacher, days, price) → students → then subscriptions and attendance day by day.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">2</span> Home</h2>
+      <p class="lead">The centre's state today, plus the list of arrears that need chasing.</p>
+      <figure><img src="images/01-home.jpg" alt="Home"><figcaption>Home — figures, today's lessons and arrears</figcaption></figure>
+      <ul class="dots">
+        <li><b>Students / groups:</b> totals.</li>
+        <li><b>This month's revenue:</b> what you collected this month.</li>
+        <li><b>Arrears:</b> the total still owed by students.</li>
+        <li><b>Today's lessons:</b> lessons recorded on today's date.</li>
+        <li><b>Quick actions:</b> new student, new group, subscription, reports.</li>
+        <li><b>Arrears needing follow-up:</b> every student in arrears with a WhatsApp button that sends a ready message.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">3</span> Students</h2>
+      <p class="lead">Each student has a card: grade, parent's number, group, and payment state.</p>
+      <figure><img src="images/02-students.jpg" alt="Students"><figcaption>Students — grade, parent and payment state</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ Student</b>.</li>
+        <li>Type the student's name, the grade and the parent's number.</li>
+        <li>Save — the student appears on a card, and you can add them to a group from <b>Details</b>.</li>
+      </ol>
+      <p>A student in arrears shows the amount in a different colour, so you know who needs a call without opening a single screen.</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">4</span> Groups</h2>
+      <p class="lead">A group is the teacher plus the subject plus the lesson days plus the subscription price plus the number of lessons.</p>
+      <figure><img src="images/03-groups.jpg" alt="Groups"><figcaption>Groups — teacher, times and subscription</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ Group</b>.</li>
+        <li>Type the group name (grade — subject) and the teacher's name.</li>
+        <li>Set the lesson days and the time.</li>
+        <li>Type the subscription price and the number of lessons.</li>
+        <li>Save — then add students with the <b>Students</b> button inside the group.</li>
+      </ol>
+      <p><b>Edit</b> changes the teacher, the time or the price at any point.</p>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">5</span> Subscriptions and payments</h2>
+      <p class="lead">Every subscription shows what is due, what is paid, what is overdue, and its state: settled or overdue.</p>
+      <figure><img src="images/04-subs.jpg" alt="Subscriptions"><figcaption>Subscriptions — due, paid and overdue</figcaption></figure>
+      <ol class="steps">
+        <li>Press <b>+ Subscription</b> and choose the student and the group.</li>
+        <li>The program records the start date and takes the total from the group's price.</li>
+        <li>When the student pays, press <b>Payment</b> and type the amount.</li>
+        <li>The state updates by itself: if the paid amount is less than the due, it is overdue.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>If a student pays for two months at once,</b> the paid amount goes above the due and the overdue becomes zero — the extra stays recorded in their favour.</div></div>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">6</span> Attendance</h2>
+      <p class="lead">Mark present and absent for every lesson, per group.</p>
+      <figure><img src="images/05-attendance.jpg" alt="Attendance"><figcaption>Attendance per lesson</figcaption></figure>
+      <p>Attendance feeds the attendance rate in reports, and it is the trigger for the absence message to the parent.</p>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">7</span> Grades</h2>
+      <p class="lead">Lesson and exam marks per group.</p>
+      <figure><img src="images/06-grades.jpg" alt="Grades"><figcaption>Grades per group</figcaption></figure>
+      <p>Marks recorded here can be sent to the parent as a result message, which is what most centres are asked for at the end of a month.</p>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">8</span> Reports and export</h2>
+      <p class="lead">Revenue, arrears and attendance rates, with export.</p>
+      <figure><img src="images/07-reports.jpg" alt="Reports"><figcaption>Reports — revenue, arrears and attendance</figcaption></figure>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">9</span> WhatsApp messages</h2>
+      <p class="lead">Ready-made messages to the parent: absence, arrears, result.</p>
+      <figure><img src="images/08-whatsapp.jpg" alt="WhatsApp messages"><figcaption>Ready WhatsApp messages</figcaption></figure>
+      <p>The templates live in Settings, and each student's card has the button that sends the right one. You can change the wording once and every message follows it.</p>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">10</span> Settings and backup</h2>
+      <p class="lead">Centre details, the WhatsApp templates and the backup.</p>
+      <figure><img src="images/09-settings.jpg" alt="Settings"><figcaption>Settings — centre details and backup</figcaption></figure>
+      <p>The centre name and phone print on what you hand to parents. Download a backup copy regularly — a centre's student and payment history is the whole business.</p>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">11</span> Licence and activation</h2>
+      <p class="lead">The program runs a 7-day trial with every feature, then locks until you enter an activation code.</p>
+      <figure><img src="images/10-license.jpg" alt="Licence"><figcaption>The licence screen</figcaption></figure>
+      <ol class="steps">
+        <li>Open the licence screen and copy the device number.</li>
+        <li>Send it on WhatsApp to <b>+20 100 821 9417</b> or <b>+20 122 290 3071</b>.</li>
+        <li>Type the code you receive and activate.</li>
+      </ol>
+      <p>Your data stays as it is through activation.</p>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">12</span> Installing the program</h2>
+      <p class="lead">The program runs in the browser and installs to the home screen or desktop so it opens in its own window.</p>
+      <ul class="dots">
+        <li><b>Android (Chrome):</b> three dots → <b>Add to Home screen</b>.</li>
+        <li><b>iPhone (Safari):</b> <b>Share</b> → <b>Add to Home Screen</b>.</li>
+        <li><b>Computer (Chrome / Edge):</b> install icon in the address bar, or menu → <b>Install</b>.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">13</span> FAQ</h2>
+      <div class="faq">
+        <div class="q">Where do I start?</div>
+        <div class="a">Centre details, then groups (teacher, days, price, number of lessons), then students, then subscriptions and attendance.</div>
+        <div class="q">A student pays for two months at once — what do I do?</div>
+        <div class="a">Record the full amount as a payment; the overdue clears and the extra stays in the student's favour.</div>
+        <div class="q">How does the parent get the absence message?</div>
+        <div class="a">Mark the student absent in Attendance, then use the WhatsApp button on the student's card or in the arrears list — the message is already written.</div>
+        <div class="q">Can I change the message wording?</div>
+        <div class="a">Yes, the templates are in Settings.</div>
+        <div class="q">Does it work on a phone?</div>
+        <div class="a">Yes, and it installs to the home screen so it opens like an app.</div>
+        <div class="q">What happens after the trial?</div>
+        <div class="a">The program locks until you enter the activation code; your data stays as it is.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">14</span> Support</h2>
+      <p class="lead">Any question about setup, activation or a feature you need, message us on WhatsApp.</p>
+      <p><b>WhatsApp and phone:</b> +20 100 821 9417 · +20 122 290 3071<br><b>Eng. Hany Bakr</b> — business apps and systems.</p>
+      <p class="lead">This guide covers the Learning Centre program version 1.0. The screens and figures in the pictures come from the sample centre in the program.</p>
+    </section>
+
+    <footer class="doc">Learning Centre — <b>Eng. Hany Bakr</b> · +20 100 821 9417 · +20 122 290 3071</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

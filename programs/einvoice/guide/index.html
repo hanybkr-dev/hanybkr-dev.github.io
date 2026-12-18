@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل استخدام نظام الفاتورة الإلكترونية | م. هاني بكر</title>
+<meta name="description" content="دليل استخدام نظام الفاتورة الإلكترونية خطوة بخطوة: بيانات المنشأة، العملاء والأصناف، الفاتورة بضريبة ١٤٪، الطباعة، إشعارات الدائن، مستند ETA بصيغة JSON، التقارير، النسخ الاحتياطي، والتسطيب على الموبايل.">
+<link rel="canonical" href="https://hanybkr-dev.github.io/programs/einvoice/guide/">
+<link rel="icon" type="image/png" sizes="32x32" href="../app/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../app/assets/icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(../app/assets/fonts/cairo-1.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(../app/assets/fonts/cairo-2.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(../app/assets/fonts/cairo-3.woff2) format('woff2')}
+:root{--turq:#0d6b5f;--turq-l:#0f8a76;--turq-x:#e8f6f2;--gold:#c79a3e;--gold-l:#fdf3e0;--ink:#152238;--muted:#6b7c93;--line:#e3e9f1;--bg:#f5f7fa;--nav:#0d2740;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17.2px;line-height:1.9}
+a{color:var(--turq);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;gap:26px;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+/* الغلاف */
+.cover{background:radial-gradient(circle at 20% 10%,#157a6b,#0a2b25 70%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto -80px -140px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,154,62,.22),transparent 70%)}
+.cover-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;position:relative;z-index:2}
+.cover-logo{width:84px;height:84px;border-radius:22px;background:linear-gradient(140deg,#0d6b5f,#0f8a76);border:2px solid var(--gold);display:grid;place-items:center;font-size:48.3px;font-weight:800;color:var(--gold);flex:0 0 84px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cover h1{margin:0;font-size:35.6px;line-height:1.35}
+.cover .sub{margin:6px 0 0;font-size:16.7px;color:#cfe6df}
+.cover .by{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14.9px;color:#f4dca6}
+.cover .by img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.cover .meta{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(199,154,62,.4);border-radius:16px;padding:14px 18px;font-size:14.4px;color:#d9ece7}
+.cover .meta b{display:block;font-size:23px;color:var(--gold)}
+/* الفهرس */
+.toc{flex:0 0 280px;position:sticky;top:18px;align-self:flex-start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 2px 10px rgba(16,35,58,.05);margin-top:-28px;z-index:5}
+.toc h2{font-size:14.9px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;margin-bottom:1px}
+.toc a{display:block;padding:7px 8px 7px 30px;border-radius:9px;font-size:14.7px;color:#3c4d63;position:relative;line-height:1.45}
+.toc a::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:6px;top:7px;width:19px;height:19px;border-radius:6px;background:#eef3f9;color:#5a6b82;font-size:12.1px;display:grid;place-items:center;font-weight:700}
+.toc a:hover{background:var(--turq-x);color:var(--turq);text-decoration:none}
+.toc a.on{background:var(--turq);color:#fff}
+.toc a.on::before{background:rgba(255,255,255,.22);color:#fff}
+.toc .toc-cta{margin-top:12px;display:block;text-align:center;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:10px;padding:9px;font-size:14.4px;font-weight:800}
+.toc .toc-cta:hover{text-decoration:none;filter:brightness(1.05)}
+/* المحتوى */
+main{flex:1;min-width:0}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(16,35,58,.04)}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:23px;margin:0 0 6px;color:var(--nav)}
+.sec h2 .n{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--turq),var(--turq-l));color:#fff;font-size:17.2px;display:grid;place-items:center;flex:0 0 32px}
+.sec .lead{color:#4a5c72;font-size:16.1px;margin:0 0 14px}
+.sec h3{font-size:17.8px;margin:18px 0 8px;color:#22405c}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:34px;margin-bottom:9px;font-size:16.1px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:50%;background:var(--turq-x);color:var(--turq);font-weight:800;font-size:13.8px;display:grid;place-items:center;border:1px solid #cde8e0}
+ul.dots{margin:8px 0;padding-inline-start:20px;font-size:16.1px}
+ul.dots li{margin-bottom:5px}
+.tip,.warn{border-radius:12px;padding:11px 13px;font-size:15.3px;margin:12px 0;display:flex;gap:9px;align-items:flex-start}
+.tip{background:var(--turq-x);border:1px solid #cde8e0;color:#0b4f45}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;color:#7a5104}
+.tip b,.warn b{font-weight:800}
+.tip .i,.warn .i{font-size:18.4px;line-height:1.4}
+figure{margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f9fbfd}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13.8px;color:var(--muted);padding:8px 12px;background:#f7fafc;border-top:1px solid var(--line);text-align:center}
+figure.phone{max-width:340px;margin-inline:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+table.ref{width:100%;border-collapse:collapse;font-size:15.3px;margin:10px 0}
+table.ref th{background:#f2f6fb;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.8px;color:#4a5f78}
+table.ref td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--gold-l);color:#8a6519;border:1px solid #e6d6ae;border-radius:20px;padding:1px 9px;font-size:13.2px;font-weight:700}
+.faq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.faq:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.faq b{display:block;font-size:16.1px;color:#22405c;margin-bottom:3px}
+.faq p{margin:0;font-size:15.5px;color:#3f5166}
+footer.doc{text-align:center;font-size:14.4px;color:var(--muted);padding:24px 10px 0}
+footer.doc b{color:var(--turq)}
+@media (max-width:1000px){
+  .wrap{display:block;padding:0 12px 40px}
+  .toc{position:static;max-height:none;margin:12px 0 0;flex:none}
+  .toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+  .sec{padding:16px 14px;border-radius:14px}
+  .cover h1{font-size:26.4px}
+  .cover .meta{margin-inline-start:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.7}
+  .cover{background:#0d6b5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 18px}
+  .toc{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .sec{break-inside:auto;page-break-inside:auto;border:0;box-shadow:none;padding:0;margin:0 0 8pt}
+  .sec h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid;page-break-after:avoid;border-bottom:1px solid #d8e0ea;padding-bottom:4pt}
+  .sec .lead{margin-bottom:6pt}
+  h3{break-after:avoid;page-break-after:avoid;margin:10pt 0 3pt}
+  table.ref{break-inside:avoid;page-break-inside:avoid}
+  ol.steps>li{margin-bottom:4pt}
+  figure{break-inside:avoid;page-break-inside:avoid;margin:8px 0}
+  figure img{max-height:105mm;width:auto;max-width:100%;margin:0 auto}
+  figure.phone img{max-height:120mm}
+  .tip,.warn{break-inside:avoid}
+  a{color:#0d6b5f}
+  @page{size:A4;margin:12mm 12mm 14mm}
+}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95);transition:filter .18s ease,transform .18s ease}
+.pdfbtn:hover{filter:brightness(1.06);transform:translateY(-1px);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+.pdfbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#d6a94b,#c79a3e);color:#2a1f07;border-radius:999px;padding:11px 20px;font-size:16.1px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -14px rgba(199,154,62,.95)}
+.pdfbtn:hover{filter:brightness(1.06);text-decoration:none}
+.pdfbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pdfbtn{display:none}}
+</style>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="cover-logo">ف</div>
+    <div>
+      <h1>دليل استخدام نظام الفاتورة الإلكترونية</h1>
+<a class="pdfbtn" href="einvoice-guide.pdf" download="دليل-نظام-الفاتورة-الإلكترونية.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>حمّل الدليل PDF</a>
+      <p class="sub">فواتير بضريبة القيمة المضافة ١٤٪، إشعارات دائن، مستند جاهز بصيغة مصلحة الضرائب المصرية، وتقارير — خطوة بخطوة</p>
+      <div class="by"><img src="../app/assets/hany.webp" alt="م. هاني بكر"><span>إعداد وبرمجة مهندس / هاني بكر — 0100 821 9417 · 0122 290 3071</span></div>
+    </div>
+    <div class="meta">إصدار الدليل<b>١.٠</b>ديسمبر ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#taxnote">التسجيل الضريبي مش شرط للاستخدام</a></li>
+      <li><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><a href="#s2">أول فتح والبيانات التجريبية</a></li>
+      <li><a href="#s3">التنقل والقايمة الجانبية</a></li>
+      <li><a href="#s4">بيانات المنشأة في الإعدادات</a></li>
+      <li><a href="#s5">العملاء والرقم الضريبي</a></li>
+      <li><a href="#s6">الأصناف ونسبة الضريبة</a></li>
+      <li><a href="#s7">عمل فاتورة بيع</a></li>
+      <li><a href="#s8">طباعة الفاتورة</a></li>
+      <li><a href="#s9">تسجيل دفعة من العميل</a></li>
+      <li><a href="#s10">إشعار دائن (مرتجع)</a></li>
+      <li><a href="#s11">مستند الفاتورة الإلكترونية (ETA)</a></li>
+      <li><a href="#s12">التقارير وكشف الحساب</a></li>
+      <li><a href="#s13">النسخة الاحتياطية</a></li>
+      <li><a href="#s14">التسطيب على الموبايل</a></li>
+      <li><a href="#s15">التجربة وكود التفعيل</a></li>
+      <li><a href="#s16">أسئلة شائعة</a></li>
+      <li><a href="#s17">الدعم والتواصل</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section class="sec" id="taxnote">
+      <h2><span class="n">★</span> التسجيل الضريبي مش شرط للاستخدام</h2>
+      <p class="lead">البرنامج بيشتغل كبرنامج فواتير ومخزن عادي من غير أي تسجيل ضريبي. ميزة الإرسال لمنظومة الفاتورة الإلكترونية اختيارية: لو العميل عنده تسجيل في المنظومة، بيحط بياناته (TRN وClient ID/Secret) في الإعدادات ويشتغل. لو مش عنده، البرنامج بيفضل شغال ويطبع فواتير عادية.</p>
+      <p dir="ltr" style="text-align:left;color:var(--muted);font-size:15.5px;line-height:1.8;margin-top:10px">The program works as a normal invoicing and stock program with no tax registration required. Sending documents to the e-invoicing system is optional: if the customer is registered with the system, they enter their details (TRN and Client ID/Secret) in Settings and it works. If they are not registered, the program keeps working and prints ordinary invoices.</p>
+    </section>
+
+    <section class="sec" id="s1">
+      <h2><span class="n">١</span> نظرة عامة على البرنامج</h2>
+      <p class="lead">نظام الفاتورة الإلكترونية برنامج فاتورة وضريبة بيشتغل من المتصفح على الموبايل والكمبيوتر، من غير تنزيل برامج ولا سيرفر. كل بياناتك وفواتيرك بتتحفظ على جهازك، والبرنامج بيقفل بكود تفعيل بعد فترة تجربة 7 أيام.</p>
+      <h3>إيه اللي بتعمله فيه</h3>
+      <ul class="dots">
+        <li><b>البيانات:</b> عملاء برقمهم الضريبي وعنوانهم، وأصناف بكودها ووحدتها وسعرها ونسبة ضريبتها.</li>
+        <li><b>الفواتير:</b> فاتورة بيع بسطور، ضريبة ١٤٪ على كل سطر، خصم على الفاتورة، طباعة A4، وتسجيل دفعات.</li>
+        <li><b>المرتجعات:</b> إشعار دائن مرتبط بالفاتورة الأصلية، بيخصم من حساب العميل ومن ضريبة الشهر.</li>
+        <li><b>المستند الضريبي:</b> تصدير JSON بصيغة مصلحة الضرائب المصرية (ETA) لكل فاتورة وإشعار، مع UUID ورقم مستند متسلسل.</li>
+        <li><b>التقارير:</b> مبيعات، ملخص ضريبة شهر بشهر، الأصناف، وكشف حساب عميل، وكلهم طباعة و CSV.</li>
+      </ul>
+      <h3>قبل ما تبدأ — ٣ حاجات مهمة</h3>
+      <ol class="steps">
+        <li>البرنامج بيحفظ بياناته <b>جوه المتصفح اللي بتفتح بيه</b> (مش على سيرفر). لو مسحت بيانات المتصفح أو غيّرت الجهاز، البيانات مش هتنتقل لوحدها — عشان كده اعمل نسخة احتياطية كل فترة (القسم ١٣).</li>
+        <li>النسخة اللي جاية فيها <b>بيانات تجريبية</b> لشركة «النور للتجارة والتوريدات»: ١٦ فاتورة وإشعارين دائن. تقدر تمسحها من الإعدادات وتبدأ بأرقامك، أو تعدّل عليها.</li>
+        <li>البرنامج بيفتح من لينك زي <span class="pill">abni-bi-edak.pages.dev/programs/einvoice/app</span> — وتقدر تسطّبه على الشاشة الرئيسية عشان يفتح في نافذة لوحده (القسم ١٤).</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>نصيحة:</b> ابدأ بالترتيب ده لو هتشتغل على أرقامك الحقيقية: بيانات المنشأة في الإعدادات ← العملاء ← الأصناف ← بعد كده الفواتير يوم بيوم.</div></div>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2><span class="n">٢</span> أول فتح والبيانات التجريبية</h2>
+      <p class="lead">أول ما تفتح البرنامج بتلاقي لوحة التحكم: مبيعات الشهر، الضريبة المستحقة، المستحق على العملاء، وعدد المستندات الجاهزة للإرسال.</p>
+      <figure><img src="../shots/shot-dashboard.jpg" alt="لوحة التحكم"><figcaption>لوحة التحكم — مبيعات الشهر والضريبة والمستحق على العملاء</figcaption></figure>
+      <h3>المؤشرات (الكروت اللي فوق)</h3>
+      <table class="ref">
+        <tr><th>المؤشر</th><th>معناه</th></tr>
+        <tr><td>مبيعات الشهر</td><td>مجموع الفواتير الصادرة في الشهر الحالي قبل الضريبة، بعد خصم إشعارات الدائن</td></tr>
+        <tr><td>ضريبة الشهر (مستحقة)</td><td>ضريبة القيمة المضافة على فواتير الشهر ناقص ضريبة المرتجعات</td></tr>
+        <tr><td>مستحق على العملاء</td><td>مجموع المتبقي من كل الفواتير اللي لسه عليها فلوس</td></tr>
+        <tr><td>مستندات جاهزة للإرسال</td><td>عدد الفواتير والإشعارات اللي ليها مستند ETA جاهز</td></tr>
+      </table>
+      <div class="tip"><span class="i">💡</span><div><b>جرّب براحتك:</b> زر إعادة الضبط (السهم الدائري في الشريط العلوي) بيرجّع البيانات التجريبية زي ما كانت، فتقدر تجرب أي حاجة من غير خوف.</div></div>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2><span class="n">٣</span> التنقل والقايمة الجانبية</h2>
+      <p class="lead">القايمة الجانبية فيها أربع مجموعات: الرئيسية، الفواتير، البيانات، والإدارة.</p>
+      <ul class="dots">
+        <li><b>لوحة التحكم:</b> صورة سريعة عن الشهر وآخر الفواتير.</li>
+        <li><b>فواتير البيع:</b> كل الفواتير برقمها وعميلها وحالتها، ومنها تعمل فاتورة جديدة.</li>
+        <li><b>إشعارات دائن:</b> المرتجعات المرتبطة بفواتيرها.</li>
+        <li><b>الفاتورة الإلكترونية (ETA):</b> كل المستندات الجاهزة والتصدير.</li>
+        <li><b>العملاء</b> و<b>الأصناف والخدمات:</b> البيانات الأساسية.</li>
+        <li><b>التقارير والطباعة</b> و<b>الإعدادات والنسخ الاحتياطي.</b></li>
+      </ul>
+      <p>على الموبايل القايمة بتفتح من زر القايمة (☰) في الشريط العلوي. وفي خانة البحث فوق تقدر تكتب رقم فاتورة أو اسم عميل وتوصل له على طول.</p>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2><span class="n">٤</span> بيانات المنشأة في الإعدادات</h2>
+      <p class="lead">قبل أي فاتورة، اكتب بيانات منشأتك مرة واحدة، وهي اللي بتظهر في كل فاتورة ومستند.</p>
+      <ol class="steps">
+        <li>من القايمة: <b>الإعدادات والنسخ الاحتياطي</b>.</li>
+        <li>اكتب: اسم المنشأة، النشاط، <b>رقم التسجيل الضريبي</b>، السجل التجاري، الموبايل، الإيميل، المحافظة، المدينة، والعنوان بالتفصيل.</li>
+        <li>في قسم الترقيم: نسبة الضريبة الافتراضية (١٤)، بادئة رقم الفاتورة (INV)، بادئة إشعار الدائن (CN)، وملاحظة أسفل الفاتورة.</li>
+        <li>اضغط <b>حفظ الإعدادات</b>.</li>
+      </ol>
+      <div class="warn"><span class="i">!</span><div><b>مهم:</b> رقم التسجيل الضريبي هو اللي بيظهر في مستند ETA كرقم البائع. لو ناقص، المستند بيطلع بـ PENDING_TRN ومش هينفع يتحمّل على المنظومة.</div></div>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2><span class="n">٥</span> العملاء والرقم الضريبي</h2>
+      <p class="lead">من «العملاء» تضغط «عميل جديد» وتكتب: اسم العميل، الرقم الضريبي، اسم المسؤول، الموبايل، الإيميل، المحافظة، والعنوان.</p>
+      <ul class="dots">
+        <li><b>العميل التجاري</b> لازم رقمه الضريبي يظهر في الفاتورة.</li>
+        <li><b>البيع للاستهلاك النهائي</b> (فرد مش مسجل) مسموح من غير رقم ضريبي، والفاتورة بتطلع باسمه وكفاية.</li>
+        <li>من كل عميل تقدر تفتح <b>كشف حساب</b> فيه فواتيره وإشعاراته ورصيده.</li>
+        <li>العميل اللي عليه فواتير مش هينفع يتحذف، عشان مفيش مستند يضيع مرجعه.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2><span class="n">٦</span> الأصناف ونسبة الضريبة</h2>
+      <p class="lead">كل صنف أو خدمة لها كود ووحدة وسعر ونسبة ضريبة.</p>
+      <table class="ref">
+        <tr><th>الحقل</th><th>بيتستخدم في إيه</th></tr>
+        <tr><td>الكود</td><td>بيطلع في مستند ETA كـ itemCode، ويسهل البحث على الصنف</td></tr>
+        <tr><td>الوحدة</td><td>قطعة / كيلو / ساعة / زيارة — بتظهر في الفاتورة</td></tr>
+        <tr><td>السعر</td><td>السعر قبل الضريبة، وبتقدر تعدّله في الفاتورة نفسها</td></tr>
+        <tr><td>نسبة الضريبة</td><td>١٤٪ للنسبة العامة، وصفر لو الصنف أو الخدمة معفاة</td></tr>
+      </table>
+      <div class="tip"><span class="i">💡</span><div><b>السطر المعفى:</b> غيّر نسبة الضريبة على السطر نفسه لصفر، والبرنامج بيحسب الضريبة على كل سطر لوحده، فالإجمالي بيطلع مظبوط.</div></div>
+    </section>
+
+    <section class="sec" id="s7">
+      <h2><span class="n">٧</span> عمل فاتورة بيع</h2>
+      <figure><img src="../shots/shot-invoices.jpg" alt="شاشة فواتير البيع"><figcaption>فواتير البيع — رقم الفاتورة والعميل والضريبة والإجمالي</figcaption></figure>
+      <ol class="steps">
+        <li>من <b>فواتير البيع</b> اضغط <b>فاتورة جديدة</b>.</li>
+        <li>اختار <b>العميل</b> و<b>التاريخ</b> و<b>طريقة الدفع</b> (آجل / نقدي / تحويل بنكي).</li>
+        <li>في أول سطر اختار الصنف، وعدّل <b>الكمية</b> و<b>السعر</b> و<b>نسبة الضريبة</b> لو محتاج.</li>
+        <li>اضغط <b>إضافة سطر</b> لكل صنف جديد، وعلامة × بتمسح السطر.</li>
+        <li>لو فيه خصم على الفاتورة كلها، اكتبه في خانة <b>خصم على الفاتورة</b>، والبرنامج بيوزعه على السطور بالعدل عشان الضريبة تطلع صح.</li>
+        <li>اضغط <b>حفظ الفاتورة</b>. رقم المستند بيتولد تلقائي (INV-2026-0001، 0002، …) والـUUID بيتسجل معاه.</li>
+      </ol>
+      <div class="note"><span class="i">i</span><div>الإجمالي اللي تحت بيظهر لحظيًا: قبل الخصم، الخصم، الضريبة، والإجمالي، وتحته المبلغ مكتوب بالحروف.</div></div>
+    </section>
+
+    <section class="sec" id="s8">
+      <h2><span class="n">٨</span> طباعة الفاتورة</h2>
+      <p class="lead">من شاشة الفاتورة اضغط <b>طباعة</b>، أو من صفحة الفاتورة نفسها.</p>
+      <figure><img src="../shots/shot-invoice-print.jpg" alt="الفاتورة المطبوعة"><figcaption>الفاتورة على A4 — بيانات المنشأة والعميل وسطور الأصناف والإجمالي</figcaption></figure>
+      <ul class="dots">
+        <li>المقاس A4، والقايمة الجانبية والأزرار مش بتطلع في الطباعة.</li>
+        <li>لو عايز ملف بدل ورق، من نافذة الطباعة اختار <b>حفظ كـ PDF</b> وابعته على واتساب.</li>
+        <li>الفاتورة فيها رقم المستند والـUUID تحت، عشان أي حد يراجع المستند يعرف مرجعه.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s9">
+      <h2><span class="n">٩</span> تسجيل دفعة من العميل</h2>
+      <ol class="steps">
+        <li>افتح الفاتورة من القايمة.</li>
+        <li>اضغط <b>تسجيل دفعة</b>، واكتب المبلغ اللي اتحصّل فعلًا (كامل أو جزء).</li>
+        <li>حالة الفاتورة بتتغير لوحدها: آجلة ← مدفوع جزء ← مدفوعة، والمتبقي بيظهر في لوحة التحكم وكشف الحساب.</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s10">
+      <h2><span class="n">١٠</span> إشعار دائن (مرتجع)</h2>
+      <p class="lead">لو رجع صنف أو اتلغى جزء من الطلب، متحذفش الفاتورة — اعمل إشعار دائن.</p>
+      <ol class="steps">
+        <li>من <b>إشعارات دائن</b> اضغط <b>إشعار دائن جديد</b>.</li>
+        <li>اختار <b>الفاتورة الأصلية</b> — البرنامج بيجيب سطورها ويوريك الكمية المتبقية غير المرتجعة.</li>
+        <li>اكتب الكمية المرتجعة من كل سطر، واكتب <b>سبب المرتجع</b> (إجباري لأنه بيظهر في المستند الضريبي).</li>
+        <li>اضغط <b>حفظ الإشعار</b>: الإشعار بياخد رقم متسلسل (CN-2026-0001) وبيخصم من حساب العميل ومن ضريبة الشهر.</li>
+      </ol>
+      <div class="note"><span class="i">i</span><div>في مستند ETA الإشعار بيطلع بنوع مستند <b>C</b> وبيشاور على الفاتورة الأصلية بـ referenceDocumentGuid.</div></div>
+    </section>
+
+    <section class="sec" id="s11">
+      <h2><span class="n">١١</span> مستند الفاتورة الإلكترونية (ETA)</h2>
+      <figure><img src="../shots/shot-eta-json.jpg" alt="مستند ETA بصيغة JSON"><figcaption>مستند ETA — بيانات البائع والمشتري وسطور الفاتورة والإجماليات</figcaption></figure>
+      <p class="lead">شاشة «الفاتورة الإلكترونية (ETA)» فيها كل مستنداتك: كل فاتورة وكل إشعار، برقم المستند والـUUID.</p>
+      <div class="tip"><span class="i">💡</span><div><b>الميزة دي اختيارية:</b> لو منشأتك مش مسجلة في منظومة الفاتورة الإلكترونية، البرنامج شغال عادي كبرنامج فواتير ومخزن، وبتطبع فواتيرك زي أي برنامج فواتير. الشاشة دي بتبقى مفيدة لما يكون عندك تسجيل في المنظومة.</div></div>
+      <ul class="dots">
+        <li><b>JSON:</b> بيعرض المستند كامل زي ما هيتحمّل على المنظومة.</li>
+        <li><b>تصدير:</b> بينزّل المستند ملف JSON على جهازك.</li>
+        <li><b>تصدير كل المستندات:</b> ملف واحد فيه كل الفواتير والإشعارات.</li>
+      </ul>
+      <h3>اللي بيدخل في المستند</h3>
+      <table class="ref">
+        <tr><th>الجزء</th><th>فيه إيه</th></tr>
+        <tr><td>البائع (issuer)</td><td>اسم المنشأة، رقم التسجيل الضريبي، العنوان، كود النشاط</td></tr>
+        <tr><td>المشتري (receiver)</td><td>اسم العميل ورقمه الضريبي وعنوانه</td></tr>
+        <tr><td>السطور (invoiceLines)</td><td>كود الصنف، الوصف، الكمية، سعر الوحدة، الصافي، والضريبة بنسبتها على كل سطر</td></tr>
+        <tr><td>الإجماليات</td><td>قبل الخصم، الخصم، الصافي، الضريبة، الإجمالي</td></tr>
+        <tr><td>التوقيع</td><td>معلّم PENDING_ETA_CREDENTIALS لحد ما شهادة التوقيع الإلكتروني تتضاف</td></tr>
+      </table>
+      <div class="warn"><span class="i">!</span><div><b>الإرسال الفعلي:</b> البرنامج بيجهّز المستند ويصدّره، لكن الإرسال على منظومة المصلحة محتاج شهادة التوقيع الإلكتروني (USB token) وبيانات اعتماد المنشأة (Client ID و Client Secret) من بوابة مصلحة الضرائب. من غيرهم المستند جاهز للتحميل بس، مش للإرسال.</div></div>
+    </section>
+
+    <section class="sec" id="s12">
+      <h2><span class="n">١٢</span> التقارير وكشف الحساب</h2>
+      <figure><img src="../shots/shot-reports.jpg" alt="تقرير المبيعات"><figcaption>تقرير المبيعات — فواتير الفترة وإجمالياتها</figcaption></figure>
+      <table class="ref">
+        <tr><th>التقرير</th><th>بيوريك إيه</th></tr>
+        <tr><td>المبيعات</td><td>فواتير الفترة وإشعارات الدائن وصافي المبيعات والضريبة</td></tr>
+        <tr><td>ملخص الضريبة</td><td>الشهر بشهر: ضريبة المخرجات، ضريبة المرتجعات، وصافي المستحق</td></tr>
+        <tr><td>الأصناف</td><td>الكمية المبيعة لكل صنف وقيمتها وضريبتها</td></tr>
+        <tr><td>كشف حساب عميل</td><td>فواتير العميل وإشعاراته ورصيده بعد كل حركة</td></tr>
+      </table>
+      <p>كل تقرير فيه زر <b>طباعة</b> وزر <b>CSV</b> لو عايز تفتحه على Excel.</p>
+    </section>
+
+    <section class="sec" id="s13">
+      <h2><span class="n">١٣</span> النسخة الاحتياطية</h2>
+      <ol class="steps">
+        <li>من <b>الإعدادات</b> اضغط <b>تصدير نسخة JSON</b> — بينزل ملف فيه كل بياناتك.</li>
+        <li>احفظ الملف على واتساب أو الدرايف أو فلاشة.</li>
+        <li>على أي جهاز تاني: افتح البرنامج ← الإعدادات ← <b>استيراد نسخة</b> ← اختار الملف.</li>
+      </ol>
+      <div class="warn"><span class="i">!</span><div><b>خد بالك:</b> مفيش نسخة على أي سيرفر. لو مسحت بيانات المتصفح ومفيش نسخة احتياطية، البيانات مش هترجع. اعمل نسخة كل يوم شغل.</div></div>
+    </section>
+
+    <section class="sec" id="s14">
+      <h2><span class="n">١٤</span> التسطيب على الموبايل</h2>
+      <ol class="steps">
+        <li>افتح لينك البرنامج من <b>كروم</b> (أو إيدج على الكمبيوتر).</li>
+        <li>من قايمة المتصفح اختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+        <li>بعد كده البرنامج بيفتح في نافذة لوحده، ويفتح من غير نت.</li>
+      </ol>
+      <p>على الآيفون من سفاري: زر المشاركة ← <b>إضافة إلى الشاشة الرئيسية</b>.</p>
+    </section>
+
+    <section class="sec" id="s15">
+      <h2><span class="n">١٥</span> التجربة وكود التفعيل</h2>
+      <p class="lead">النسخة التجريبية 7 أيام من أول تشغيل على الجهاز. بعد كده البرنامج بيقفل شاشة تفعيل، وبياناتك بتفضل موجودة زي ما هي.</p>
+      <ol class="steps">
+        <li>هتلاقي <b>رقم الجهاز</b> في شاشة التفعيل (أو من الإعدادات ← النسخة والترخيص).</li>
+        <li>ابعت الرقم على واتساب 0100 821 9417 أو 0122 290 3071، وتستلم كود التفعيل.</li>
+        <li>اكتب الكود في شاشة التفعيل واضغط <b>تفعيل النسخة</b>.</li>
+      </ol>
+      <div class="tip"><span class="i">💡</span><div><b>التفعيل محتاج نت</b> لحظة إدخال الكود بس. بعد كده البرنامج بيشتغل من غير نت عادي.</div></div>
+    </section>
+
+    <section class="sec" id="s16">
+      <h2><span class="n">١٦</span> أسئلة شائعة</h2>
+      <div class="faq"><b>حذفت فاتورة بالغلط، أعمل إيه؟</b><p>لو الفاتورة راحت للعميل، متحذفهاش — اعمل إشعار دائن بقيمتها. الحذف متاح بس للفواتير اللي لسه ما اتحركتش.</p></div>
+      <div class="faq"><b>لازم أكون مسجل في منظومة الفاتورة الإلكترونية عشان أستخدم البرنامج؟</b><p>لأ. البرنامج بيشتغل كبرنامج فواتير ومخزن عادي من غير أي تسجيل ضريبي. الإرسال للمنظومة اختياري: لو عندك تسجيل، بتحط بياناتك (TRN و Client ID/Secret) في الإعدادات؛ ولو مش عندك، البرنامج بيفضل شغال ويطبع فواتير عادية.</p></div>
+      <div class="faq"><b>الفاتورة طلعت من غير رقم ضريبي للعميل، ينفع؟</b><p>ينفع لو البيع لاستهلاك نهائي. العميل التجاري لازم رقمه الضريبي، وبتقدر تضيفه من شاشة العملاء وتعدل الفاتورة.</p></div>
+      <div class="faq"><b>غيّرت نسبة الضريبة في الإعدادات، الفواتير القديمة هتتأثر؟</b><p>لأ. كل سطر محفوظ بنسبته وقت الحفظ، والتغيير بيسري على السطور الجديدة بس.</p></div>
+      <div class="faq"><b>الطباعة بتطلع على مقاس إيه؟</b><p>A4. ومن نافذة الطباعة اختار «حفظ كـ PDF» لو عايز ملف تبعته على واتساب.</p></div>
+      <div class="faq"><b>البرنامج بيدعم أكتر من مستخدم؟</b><p>النسخة الحالية لمستخدم واحد على الجهاز. لو محتاج صلاحيات لمستخدمين كتير، ده بيحتاج نسخة بسيرفر — كلّمنا.</p></div>
+      <div class="faq"><b>بستلم البرنامج إزاي؟</b><p>بعد الدفع بيوصلك لينك البرنامج وكود التفعيل وشرح الاستخدام على واتساب، وتقدر تسأل في أي وقت.</p></div>
+    </section>
+
+    <section class="sec" id="s17">
+      <h2><span class="n">١٧</span> الدعم والتواصل</h2>
+      <p class="lead">أي حاجة مش واضحة أو فيها مشكلة، كلّمنا على واتساب على طول — ومعاك رقم الجهاز لو الموضوع تفعيل.</p>
+      <table class="ref">
+        <tr><th>الموضوع</th><th>الرقم</th></tr>
+        <tr><td>واتساب (تفعيل ودعم)</td><td>0100 821 9417</td></tr>
+        <tr><td>واتساب (رقم تاني)</td><td>0122 290 3071</td></tr>
+        <tr><td>صفحة البرامج</td><td><a href="/programs/">abni-bi-edak.pages.dev/programs</a></td></tr>
+      </table>
+      <p style="margin-top:18px;color:var(--muted)">إعداد وبرمجة مهندس / هاني بكر — جميع الحقوق محفوظة.</p>
+    </section>
+
+    <footer class="doc">نظام الفاتورة الإلكترونية — <b>برمجة مهندس / هاني بكر</b> · 0100 821 9417 · 0122 290 3071</footer>
+  </main>
+</div>
+</body>
+</html>

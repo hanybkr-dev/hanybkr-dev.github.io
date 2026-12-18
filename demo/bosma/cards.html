@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كروت QR للموظفين</title>
+<script src="qrcode.js"></script>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;margin:0;padding:16px;background:#f1f5f9;color:#0f172a}
+h1{font-size:20px;margin:0 0 6px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+button{padding:12px 18px;font-size:16px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-weight:700}
+#st{color:#475569;font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:2px dashed #94a3b8;border-radius:12px;padding:12px;text-align:center;break-inside:avoid;page-break-inside:avoid}
+.card .lg{display:block;max-height:46px;max-width:100%;object-fit:contain;margin:0 auto 8px}
+.card .co{font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+.card .n{font-size:18px;font-weight:800;margin-top:6px}.card .d{font-size:13px;color:#475569}.card .c{font-size:15px;font-weight:700;direction:ltr;margin-top:4px;letter-spacing:1px}
+.card svg,.card img.qr{display:block;margin:0 auto;width:170px;height:170px}
+.lk{font-size:11px;color:#475569;direction:ltr;word-break:break-all;margin-top:6px}
+.btns{display:flex;gap:6px;margin-top:6px}.btns button,.btns a{flex:1;padding:8px;font-size:13px;border-radius:8px;border:0;background:#0f766e;color:#fff;text-decoration:none;font-weight:700;text-align:center}
+.btns a{background:#16a34a}
+.hint{font-size:12px;color:#64748b;margin-top:4px}
+#lock{max-width:420px;margin:40px auto;background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+#lock input{width:100%;padding:13px;font-size:17px;border-radius:10px;border:1px solid #cbd5e1;margin:10px 0;direction:ltr;text-align:center}
+#lock button{width:100%}
+#lockmsg{font-size:13px;color:#b91c1c;min-height:18px;text-align:center;margin-top:6px}
+@media print{body{background:#fff;padding:0}.tools,#lock{display:none}#grid{grid-template-columns:repeat(3,1fr);gap:8px}.btns,.lk{display:none}}
+</style><style>
+/* طبقة التنسيق الموحّدة v3 */
+body{max-width:1040px;margin:0 auto;padding:18px 16px 28px;background:#f6f8fb;color:#0f172a;line-height:1.55}
+h1{font-size:21px;font-weight:800;margin:0 0 12px}
+.tools{gap:10px;margin-bottom:14px}
+button{min-height:48px;border-radius:12px;font-size:16px;font-weight:800;background:#2f6fed}
+button:active{transform:translateY(1px)}
+#grid{gap:14px}
+.card{border:1.5px solid #cbd5e1;border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.card .n{font-size:18px}
+#lock{border-radius:16px;box-shadow:0 6px 24px rgba(15,23,42,.10);padding:20px}
+</style>
+<script src="/assets/licence/codes-bosma.js?v=2"></script>
+<script>window.LIC={program:"bosma",name:"نظام الحضور والانصراف بالـQR"};</script>
+<script src="/assets/licence/licence.js?v=9"></script>
+<script src="/assets/sw-refresh.js?v=1"></script>
+<link rel="stylesheet" href="/assets/scale.css?v=4">
+<script src="/chat.js" defer></script>
+</head><body>
+
+<div id="lock" style="display:none">
+  <h1>كروت QR — للمسؤول بس</h1>
+  <div class="hint">اكتب كود المسؤول عشان تشوف كروت الموظفين.</div>
+  <input type="text" id="pin" placeholder="••••" autocomplete="off">
+  <button id="go">دخول</button>
+  <div id="lockmsg"></div>
+</div>
+
+<div id="main" style="display:none">
+  <h1>كروت QR للموظفين</h1>
+  <div class="tools"><button id="pr">طباعة</button><span id="st">جاري تحميل الموظفين...</span></div>
+  <div id="grid"></div>
+</div>
+
+<script>
+var EXEC="https://script.google.com/macros/s/AKfycbwStbixHZfBoqCRrLnBYn2c1ZWkHeJT0IFh22B7v8PZXYUt8bmdydQAxpnyPNlRhOohNA/exec";
+var K_PIN='att_pin';
+var PIN='', BRAND={name:'',logo:''};
+function $(i){return document.getElementById(i)}
+function jget(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function get(params,done){
+  var cb='cb'+Date.now()+Math.floor(Math.random()*1e6),sc=document.createElement('script'),fin=false;
+  function end(r){if(fin)return;fin=true;try{delete window[cb]}catch(e){window[cb]=undefined}try{sc.remove()}catch(e){}done(r||null)}
+  window[cb]=function(r){end(r)};sc.onerror=function(){end(null)};
+  setTimeout(function(){end(null)},25000);
+  var q='action='+encodeURIComponent(params.action);
+  for(var k in params){if(k==='action')continue;q+='&'+k+'='+encodeURIComponent(params[k])}
+  sc.src=EXEC+'?'+q+'&callback='+cb+'&_='+Date.now();
+  document.body.appendChild(sc);
+}
+function draw(list){
+  var g=$('grid'); g.innerHTML='';
+  list.forEach(function(e){
+    var q=qrcode(0,'M'); q.addData(e.code); q.make();
+    var d=document.createElement('div'); d.className='card';
+    var head = BRAND.logo ? '<img class="lg" src="'+BRAND.logo+'" alt="">' : '<div class="co">'+esc(BRAND.name||'')+'</div>';
+    d.innerHTML=head+q.createSvgTag({cellSize:6,margin:2,scalable:true});
+    var n=document.createElement('div'); n.className='n'; n.textContent=e.name;
+    var p=document.createElement('div'); p.className='d'; p.textContent=e.dept||e.job||'';
+    var c=document.createElement('div'); c.className='c'; c.textContent=e.code;
+    var link=location.origin+'/?code='+encodeURIComponent(e.code);
+    var lk=document.createElement('div'); lk.className='lk'; lk.textContent=link;
+    var b=document.createElement('div'); b.className='btns';
+    var cp=document.createElement('button'); cp.textContent='نسخ اللينك';
+    cp.onclick=function(){ var ok=function(){cp.textContent='اتنسخ ✓';setTimeout(function(){cp.textContent='نسخ اللينك'},1500)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(ok,function(){fb()})}else fb();
+      function fb(){var t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(x){}t.remove()} };
+    var wa=document.createElement('a'); wa.textContent='واتساب'; wa.target='_blank'; wa.rel='noopener';
+    wa.href='https://wa.me/?text='+encodeURIComponent('أهلاً '+e.name+'، ده لينك تسجيل حضورك وانصرافك. دوس عليه كل مرة: '+link);
+    b.appendChild(cp); b.appendChild(wa);
+    d.appendChild(n); d.appendChild(p); d.appendChild(c); d.appendChild(lk); d.appendChild(b); g.appendChild(d);
+  });
+  $('st').textContent=list.length?('عدد الكروت: '+list.length):'مفيش موظفين نشطين. ضيف موظف من صفحة الإدارة.';
+}
+
+function load(){
+  $('st').textContent='جاري تحميل الموظفين...';
+  get({action:'brand'},function(b){
+    if(b&&b.ok){BRAND={name:b.name,logo:b.logo};}
+    get({action:'employees',pin:PIN},function(r){
+      if(!r){ $('st').textContent='مش قادر أوصل للسيرفر. اتأكد من النت وحدّث الصفحة.'; return; }
+      if(r.needPin){ lockScreen(); return; }
+      if(!r.ok){ $('st').textContent=r.message||'حصل خطأ في تحميل الموظفين.'; return; }
+      var list=(r.employees||[]).filter(function(e){return e.status==='نشط'});
+      draw(list);
+    });
+  });
+}
+function lockScreen(){
+  PIN=''; jset(K_PIN,'');
+  $('main').style.display='none'; $('lock').style.display='block';
+  $('lockmsg').textContent='';
+}
+function unlock(){
+  PIN=jget(K_PIN,'');
+  if(!PIN){ lockScreen(); return; }
+  $('lock').style.display='none'; $('main').style.display='block';
+  load();
+}
+$('go').onclick=function(){
+  var v=($('pin').value||'').replace(/\s+/g,'').toUpperCase();
+  if(!v){ $('lockmsg').textContent='اكتب كود المسؤول.'; return; }
+  $('go').disabled=true;
+  get({action:'settings',pin:v},function(r){
+    $('go').disabled=false;
+    if(!r){ $('lockmsg').textContent='مش قادر أوصل للسيرفر.'; return; }
+    if(!r.ok){ $('lockmsg').textContent='كود المسؤول غلط.'; return; }
+    PIN=v; jset(K_PIN,v); $('pin').value='';
+    unlock();
+  });
+};
+$('pin').addEventListener('keydown',function(e){ if(e.key==='Enter') $('go').click(); });
+$('pr').onclick=function(){window.print()};
+unlock();
+</script></body></html>
