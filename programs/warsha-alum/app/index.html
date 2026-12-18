@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الورشة — نظام ورش الألومنيوم</title>
+<meta name="description" content="نظام ورش الألومنيوم: عميل ومقاسات، عرض سعر، أمر تشغيل وقايمة قص بتحسب الهالك، خامات ومخزون، تسليم ومتبقي، وتكلفة وربح كل شغلانة.">
+<meta name="theme-color" content="#0f766e">
+
+
+<style>
+:root{
+  --bg:#eef2f4; --card:#fff; --ink:#152430; --muted:#5f7382; --line:#dbe3e8;
+  --brand:#0f766e; --brand-d:#0b5a54; --accent:#b45309; --accent-l:#fdf3e3;
+  --ok:#0f7a45; --warn:#a16207; --danger:#b3261e; --chip:#e8eff2;
+  --radius:14px; --shadow:0 1px 2px rgba(16,38,51,.06),0 8px 24px rgba(16,38,51,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0b0b0d; --card:#141518; --ink:#f2e6c8; --muted:#a79a7c; --line:#2a2b30;
+  --brand:#c9a227; --brand-d:#a9861c; --accent:#c9a227; --accent-l:#1d1a10;
+  --ok:#3fae72; --warn:#d4a017; --danger:#e05a4f; --chip:#1c1d21;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:15px;line-height:1.7}
+a{color:var(--brand);text-decoration:none}
+#app{max-width:1080px;margin:0 auto;padding:0 12px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px 8px;position:sticky;top:0;background:var(--bg);z-index:20}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:var(--shadow)}
+html[data-theme="dark"] .logo{color:#111}
+.brand b{display:block;font-size:17px;line-height:1.2}
+.brand small{color:var(--muted);font-size:12px}
+.top-actions{display:flex;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.nav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+html[data-theme="dark"] .nav button.on{color:#111}
+.view{min-height:60vh}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:0 0 10px;font-size:17px}
+.card h3{font-size:15px}
+.grid{display:grid;gap:12px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid.kpi{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.kpi .k{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
+.kpi .k b{display:block;font-size:22px;line-height:1.3}
+.kpi .k span{color:var(--muted);font-size:12.5px}
+.row{display:flex;gap:8px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.spacer{flex:1}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+.btn{border:0;border-radius:11px;background:var(--brand);color:#fff;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+html[data-theme="dark"] .btn{color:#111}
+.btn:active{transform:translateY(1px)}
+.btn.gray{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:#1faa54}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.55;cursor:default}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-family:inherit;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--brand) 40%,transparent);border-color:var(--brand)}
+input[type=number]{direction:ltr;text-align:right}
+textarea{min-height:64px;resize:vertical}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:520px){.f3{grid-template-columns:1fr 1fr}}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.item .main{flex:1;min-width:0}
+.item .main b{display:block;font-size:14.5px}
+.item .sub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--chip);color:var(--ink);white-space:nowrap}
+.badge.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.badge.low{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.badge.out{background:color-mix(in srgb,var(--danger) 18%,transparent);color:var(--danger)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--accent-l);border-color:var(--accent);color:var(--accent)}
+html[data-theme="dark"] .tabs button.on{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700;background:transparent}
+td.num,th.num{text-align:left;direction:ltr}
+tr.total td{font-weight:800;border-top:2px solid var(--line);border-bottom:0}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.licbar{border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--accent-l);color:var(--accent);font-size:13px;font-weight:700;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.licbar.stop{background:color-mix(in srgb,var(--danger) 12%,var(--card));color:var(--danger);border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+.licbar span{flex:1}
+.demo-bar{background:#0b3a36;color:#e8f5f2;border-radius:12px;padding:8px 12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:12.5px}
+.foot{margin-top:18px;border-top:1px solid var(--line);padding:14px 2px;color:var(--muted);font-size:12.5px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.foot .phones{display:flex;gap:12px}
+.foot .wa{color:#1faa54;font-weight:700}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;max-width:92%;width:max-content;background:#152430;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:80;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.toast.err{background:var(--danger)}
+.toast.ok{background:var(--ok)}
+.modal{position:fixed;inset:0;background:rgba(9,20,28,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:620px){.modal{align-items:center;padding:20px}}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px}
+@media(min-width:620px){.sheet{border-radius:18px}}
+.sheet h3{margin:0 0 12px;font-size:17px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.actions .btn{flex:1;min-width:120px}
+.hint{background:var(--chip);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--muted);margin:8px 0}
+.recipe-line{display:grid;grid-template-columns:1fr 90px 70px 34px;gap:6px;align-items:center;margin-bottom:6px}
+.bar{height:22px;border-radius:6px;background:var(--chip);position:relative;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar i.p{background:color-mix(in srgb,var(--brand) 75%,transparent)}
+.bar i.w{background:color-mix(in srgb,var(--accent) 60%,transparent)}
+.chip-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.stage-line{display:flex;gap:6px;flex-wrap:wrap}
+.stage{flex:1;min-width:92px;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--muted);background:var(--card)}
+.stage.done{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card));font-weight:700}
+.print-area{display:none}
+@media print{
+  body{background:#fff}
+  #app,.toast,.modal{display:none !important}
+  .print-area{display:block !important;color:#000;font-size:12px}
+  .print-area .p-head{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px}
+  .print-area table{font-size:11.5px}
+  .print-area th,.print-area td{border-bottom:1px solid #999;padding:5px 4px}
+  @page{size:A4;margin:12mm}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo">و</span>
+      <div>
+        <b id="shopName">الورشة</b>
+        <small id="shopSub">نظام ورش الألومنيوم</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnTheme" title="الوضع الليلي">🌙</button>
+      <button class="icon-btn" id="btnGuide" title="الدليل">؟</button>
+    </div>
+  </header>
+
+  <div id="demoBar" class="demo-bar" hidden>
+    <span>نسخة تجريبية ببيانات وهمية — جرّب براحتك</span>
+    <button class="btn sm gray" onclick="W.resetDemo()">ابدأ من الأول</button>
+  </div>
+
+  <nav id="nav" class="nav"></nav>
+  <div id="licbar"></div>
+  <main id="view" class="view"></main>
+  <footer class="foot">
+    <div>إعداد وبرمجة <b>هاني بكر</b></div>
+    <div class="phones">
+      <a href="tel:01008219417">01008219417</a>
+      <a href="tel:01222903071">01222903071</a>
+      <a class="wa" href="https://wa.me/201008219417" target="_blank" rel="noopener">واتساب</a>
+    </div>
+  </footer>
+</div>
+<div id="toast" class="toast" hidden></div>
+<div id="modal" class="modal" hidden><div class="sheet" id="sheet"></div></div>
+<div id="printArea" class="print-area"></div>
+<script>
+/* الورشة — النواة: حالة، تخزين، أدوات، ترخيص */
+'use strict';
+window.W = window.W || {};
+
+(function (W) {
+  /* ---------- أدوات ---------- */
+  W.esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  W.num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.\-]/g, '')); return isFinite(n) ? n : 0; };
+  W.money = n => Math.round(Number(n) || 0).toLocaleString('en-US');
+  W.m2 = n => (Math.round((Number(n) || 0) * 100) / 100).toFixed(2);
+  W.dims = (w, h) => '<span dir="ltr" style="unicode-bidi:isolate">' + W.num(w) + '×' + W.num(h) + '</span>';
+  W.uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
+  W.today = () => new Date().toISOString().slice(0, 10);
+  W.dstr = s => { if (!s) return '—'; try { return new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(s.length > 10 ? s : s + 'T12:00:00+02:00')); } catch (e) { return s; } };
+  W.dnum = s => { if (!s) return '—'; try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(s.length > 10 ? s : s + 'T12:00:00+02:00')); } catch (e) { return s; } };
+
+  /* ---------- تخزين ---------- */
+  W.demo = new URLSearchParams(location.search).has('demo');
+  W.KEY = () => (W.demo ? 'warsha.demo.v1' : 'warsha.v1');
+  W.load = () => { try { const s = localStorage.getItem(W.KEY()); return s ? JSON.parse(s) : null; } catch (e) { return null; } };
+  W.save = () => { try { localStorage.setItem(W.KEY(), JSON.stringify(W.db)); } catch (e) { W.toast('المساحة على الجهاز امتلت', 'err'); } };
+
+  W.db = null;
+
+  /* ---------- واجهة عامة ---------- */
+  W.toast = (msg, kind) => {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.className = 'toast ' + (kind || '');
+    t.hidden = false; clearTimeout(W._tt); W._tt = setTimeout(() => { t.hidden = true; }, 2600);
+  };
+  W.modal = html => { document.getElementById('sheet').innerHTML = html; document.getElementById('modal').hidden = false; };
+  W.closeModal = () => { document.getElementById('modal').hidden = true; document.getElementById('sheet').innerHTML = ''; };
+  W.confirmBox = (title, text, cb) => {
+    W.modal('<h3>' + W.esc(title) + '</h3><div class="small muted">' + W.esc(text) + '</div>' +
+      '<div class="actions"><button class="btn danger" onclick="W._conf()">أيوه</button><button class="btn gray" onclick="W.closeModal()">لا</button></div>');
+    W._conf = () => { W.closeModal(); cb(); };
+  };
+  W.val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  W.numVal = id => W.num(W.val(id));
+
+  /* ---------- الترخيص ---------- */
+  const TRIAL_DAYS = 7;
+  const API_BASE = 'https://lic-api.pages.dev';
+  const LIC_PUB = { kty: 'EC', crv: 'P-256', x: 'B9vYoa-jcFPWqLfkMGPJ0pUmOFE_Rh4Ez8UTqFStdFA', y: 'FnAPQwQ2AHRWLHvkdL9VYMe180llYwluIOXqY3b4Owo' };
+  let LIC_SIG_OK = false;
+
+  async function sha256hex(str) {
+    try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); }
+    catch (e) { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return 'f' + h.toString(16); }
+  }
+  function b64uDec(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const bin = atob(s), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+  async function verifySig(tok) {
+    if (!tok || String(tok).indexOf('.') < 0) return null;
+    try {
+      const p64 = String(tok).split('.')[0], sig = b64uDec(String(tok).split('.')[1]);
+      const key = await crypto.subtle.importKey('jwk', LIC_PUB, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, sig, new TextEncoder().encode(p64));
+      if (!ok) return null;
+      return JSON.parse(new TextDecoder().decode(b64uDec(p64)));
+    } catch (e) { return null; }
+  }
+  async function api(path, body) {
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const t = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 9000);
+    try {
+      const r = await fetch(API_BASE + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctl && ctl.signal } : { signal: ctl && ctl.signal });
+      clearTimeout(t); return await r.json();
+    } catch (e) { clearTimeout(t); return { ok: false, error: 'offline' }; }
+  }
+  W.fp = async function () {
+    if (W.db && W.db.fp) return W.db.fp;
+    const raw = [navigator.userAgent, navigator.language, screen.width + 'x' + screen.height, screen.colorDepth, new Date().getTimezoneOffset(), navigator.hardwareConcurrency || 0].join('|');
+    const fp = (await sha256hex('warsha|' + raw)).slice(0, 32);
+    if (W.db) { W.db.fp = fp; W.save(); }
+    return fp;
+  };
+  W.licInfo = function () {
+    const L = (W.db && W.db.lic) || null;
+    if (L && L.token && L.revoked) return { mode: 'lic', lic: L, exp: +L.exp || 0, days: 0, expired: true, revoked: true };
+    if (L && L.token && LIC_SIG_OK) {
+      if (L.perp) return { mode: 'lic', lic: L, exp: 0, days: 0, expired: false, perp: true };
+      const left = Math.ceil(((+L.exp || 0) - Date.now()) / 86400000);
+      return { mode: 'lic', lic: L, exp: +L.exp || 0, days: Math.max(0, left), expired: left <= 0, warn: left > 0 && left <= 7 };
+    }
+    const st = (W.db && W.db.trialStart) || Date.now();
+    const dLeft = Math.ceil((st + TRIAL_DAYS * 86400000 - Date.now()) / 86400000);
+    return { mode: 'trial', days: Math.max(0, dLeft), expired: dLeft <= 0 };
+  };
+  W.locked = () => W.licInfo().expired;
+  W.guard = function () {
+    if (!W.locked()) return true;
+    W.openActivate(); return false;
+  };
+  W.licBoot = async function () {
+    if (W.db.lic && W.db.lic.token) {
+      const pay = await verifySig(W.db.lic.token);
+      if (pay && (pay.exp || pay.perp)) { W.db.lic.perp = pay.perp ? 1 : 0; W.db.lic.exp = pay.exp ? +pay.exp : 0; W.db.lic.code = pay.lic || W.db.lic.code; LIC_SIG_OK = true; W.save(); }
+      else LIC_SIG_OK = false;
+    }
+    try {
+      const tr = await api('/api/trial', { fp: await W.fp(), shop: (W.db.shop && W.db.shop.name) || '' });
+      if (tr && tr.ok && tr.started_at && (!W.db.trialStart || tr.started_at < W.db.trialStart)) { W.db.trialStart = tr.started_at; W.save(); }
+    } catch (e) {}
+    if (W.db.lic && W.db.lic.code) {
+      try {
+        const st = await api('/api/status?code=' + encodeURIComponent(W.db.lic.code));
+        if (st && st.ok && st.revoked) { W.db.lic.revoked = true; LIC_SIG_OK = false; W.save(); }
+      } catch (e) {}
+    }
+    W.renderLic();
+  };
+  W.licBar = function () {
+    const s = W.licInfo();
+    if (s.mode === 'lic') {
+      if (s.expired) return '<div class="licbar stop"><span>الترخيص خلص — البيانات كلها زي ما هي، بس إصدار عروض الأسعار وأوامر التشغيل والطباعة موقوفين.</span><button class="btn sm" onclick="W.openActivate()">تجديد بكود</button></div>';
+      if (s.warn) return '<div class="licbar"><span>الترخيص بينتهي بعد <b>' + s.days + '</b> يوم (' + W.dnum(s.exp) + ')</span><button class="btn sm" onclick="W.openActivate()">تجديد</button></div>';
+      return '';
+    }
+    if (s.expired) return '<div class="licbar stop"><span>انتهت فترة التجربة — البيانات كلها زي ما هي، بس إصدار عروض الأسعار وأوامر التشغيل والطباعة موقوفين.</span><button class="btn sm" onclick="W.openActivate()">تفعيل بكود</button></div>';
+    return '<div class="licbar"><span>نسخة تجربة — فاضل <b>' + s.days + '</b> يوم</span><button class="btn sm gray" onclick="W.openActivate()">تفعيل</button></div>';
+  };
+  W.renderLic = function () {
+    const el = document.getElementById('licbar');
+    if (!el) return;
+    el.innerHTML = W.demo ? '' : W.licBar();
+  };
+  W.licHelp = function () {
+    return '<div class="card" style="background:var(--accent-l);border-color:var(--accent)">' +
+      '<div style="font-weight:800;color:var(--accent)">للتفعيل اتصل على</div>' +
+      '<div style="font-size:22px;font-weight:800;direction:ltr;text-align:right">01008219417</div>' +
+      '<div class="small" style="direction:ltr;text-align:right">01222903071</div>' +
+      '<div class="actions"><a class="btn wa" href="https://wa.me/201008219417" target="_blank" rel="noopener">واتساب</a>' +
+      '<button class="btn gray" onclick="W.openActivate()">عندي كود</button></div>' +
+      '<div class="small muted" style="margin-top:8px">الكود بيفتح النسخة سنة من يوم التفعيل أو دائم (حسب الكود).</div></div>';
+  };
+  W.openActivate = function () {
+    const nm = (W.db.shop && W.db.shop.name) || '';
+    W.modal('<h3>تفعيل النسخة</h3>' +
+      '<div class="field"><label>كود التفعيل</label><input id="licIn" placeholder="XXXX-XXXX" autocomplete="off" style="direction:ltr;text-align:center;letter-spacing:2px;font-size:18px"></div>' +
+      '<div id="licMsg" class="small" style="color:var(--danger);font-weight:700;min-height:16px"></div>' +
+      '<div class="small muted">لو معندكش كود، كلّم هاني: <b>01008219417</b> أو <b>01222903071</b></div>' +
+      '<div class="actions"><button class="btn" id="licBtn" onclick="W.doActivate()">تفعيل</button>' +
+      '<a class="btn wa" href="https://wa.me/201008219417?text=' + encodeURIComponent('عايز كود تفعيل برنامج الورشة') + '" target="_blank" rel="noopener">واتساب</a>' +
+      '<button class="btn gray" onclick="W.closeModal()">بعدين</button></div>' +
+      '<div class="small muted" style="margin-top:10px">إعداد وبرمجة هاني بكر — الكود بيفتح سنة من يوم التفعيل أو نسخة دائمة حسب الكود.</div>');
+    setTimeout(() => { const el = document.getElementById('licIn'); if (el) el.focus(); }, 80);
+  };
+  W.doActivate = async function () {
+    const code = String(W.val('licIn')).toUpperCase().replace(/[^0-9A-Z]/g, '');
+    const msg = document.getElementById('licMsg'), btn = document.getElementById('licBtn');
+    if (code.length < 6) { msg.textContent = 'اكتب الكود كامل'; return; }
+    btn.disabled = true; btn.textContent = 'بيتفعّل...'; msg.textContent = '';
+    const r = await api('/api/activate', { code, shop: (W.db.shop && W.db.shop.name) || '', device: await W.fp(), ua: navigator.userAgent, program: 'warsha' });
+    btn.disabled = false; btn.textContent = 'تفعيل';
+    if (!r || !r.ok) {
+      const m = { not_found: 'الكود مش موجود — راجع الحروف أو كلّم هاني', revoked: 'الكود ده ملغي — كلّم هاني', bad_code: 'الكود ناقص', offline: 'التفعيل محتاج نت. وصّل النت وجرب تاني' }[r && r.error] || 'حصلت مشكلة — جرب تاني';
+      msg.textContent = m; return;
+    }
+    W.db.lic = { token: r.token, code: r.code, shop: r.shop, exp: r.perpetual ? 0 : r.expires_at, perp: r.perpetual ? 1 : 0 };
+    LIC_SIG_OK = true; W.save(); W.closeModal(); W.renderLic();
+    W.toast(r.perpetual ? 'اتفعّل — نسخة دائمة' : 'اتفعّل لحد ' + W.dnum(r.expires_at), 'ok');
+  };
+
+  /* ---------- إعدادات الجهاز ---------- */
+  W.theme = function (on) {
+    const dark = on === undefined ? localStorage.getItem('warsha.theme') === 'dark' : on;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    localStorage.setItem('warsha.theme', dark ? 'dark' : 'light');
+    const b = document.getElementById('btnTheme'); if (b) b.textContent = dark ? '☀️' : '🌙';
+  };
+})(window.W);
+
+</script>
+<script>
+/* الورشة — البيانات الافتراضية ووصفات القطع */
+'use strict';
+(function (W) {
+
+  W.KINDS = [
+    { id: 'sliding', n: 'شباك جرار' },
+    { id: 'casement', n: 'شباك مفصلي' },
+    { id: 'door', n: 'باب' },
+    { id: 'guard', n: 'حماية / شبك' },
+    { id: 'kitchen', n: 'مطبخ' },
+    { id: 'custom', n: 'قطعة بالمقاس (بدون وصفة)' }
+  ];
+  W.kindName = id => (W.KINDS.find(k => k.id === id) || { n: id }).n;
+
+  /* وصفة القطع: كل سطر قطعة، الطول بالسنتيمتر كمعادلة في العرض W والارتفاع H.
+     دي أرقام مبدئية — كل ورشة ليها زياداتها، وبتتعدل من الإعدادات. */
+  W.DEFAULT_RECIPES = {
+    sliding: [
+      { n: 'إطار — عرض', e: 'W', q: 2, a: 45 },
+      { n: 'إطار — ارتفاع', e: 'H', q: 2, a: 45 },
+      { n: 'ضلفة — عرض', e: 'W/2+7', q: 4, a: 45 },
+      { n: 'ضلفة — ارتفاع', e: 'H-9', q: 4, a: 45 }
+    ],
+    casement: [
+      { n: 'إطار — عرض', e: 'W', q: 2, a: 45 },
+      { n: 'إطار — ارتفاع', e: 'H', q: 2, a: 45 },
+      { n: 'ضلفة — عرض', e: 'W-7', q: 2, a: 45 },
+      { n: 'ضلفة — ارتفاع', e: 'H-9', q: 2, a: 45 }
+    ],
+    door: [
+      { n: 'إطار — عرض', e: 'W', q: 2, a: 45 },
+      { n: 'إطار — ارتفاع', e: 'H', q: 2, a: 45 },
+      { n: 'ضلفة — عرض', e: 'W-8', q: 2, a: 45 },
+      { n: 'ضلفة — ارتفاع', e: 'H-10', q: 2, a: 45 }
+    ],
+    guard: [
+      { n: 'إطار — عرض', e: 'W', q: 2, a: 90 },
+      { n: 'إطار — ارتفاع', e: 'H', q: 2, a: 90 }
+    ],
+    kitchen: [],
+    custom: []
+  };
+
+  W.emptyDB = function () {
+    return {
+      v: 1,
+      setup: false,
+      shop: { name: '', phone: '', address: '' },
+      settings: { barLen: 600, kerf: 0.5, kgPrice: 0, labourM2: 0, wasteWarn: 10, currency: 'ج.م', notes: '' },
+      recipes: JSON.parse(JSON.stringify(W.DEFAULT_RECIPES)),
+      profiles: [], glasses: [], accessories: [],
+      customers: [], orders: [], stock: [], moves: [],
+      seq: { order: 1, cust: 1 },
+      trialStart: Date.now(),
+      fp: null,
+      lic: null
+    };
+  };
+
+  /* ---------- بيانات وهمية للتجربة ---------- */
+  W.demoDB = function () {
+    const d = W.emptyDB();
+    d.setup = true;
+    d.shop = { name: 'ورشة النور للألومنيوم', phone: '01001234567', address: 'المنطقة الصناعية — العبور' };
+    d.settings = { barLen: 600, kerf: 0.5, kgPrice: 210, labourM2: 260, wasteWarn: 10, currency: 'ج.م', notes: 'أرقام المثال وهمية — عدّلها من الإعدادات' };
+
+    d.profiles = [
+      { id: 'p1', n: 'سيماتك 4300', kg: 1.15, price: 2900, color: 'شمبانيا' },
+      { id: 'p2', n: 'ألوميتال باب', kg: 1.35, price: 3300, color: 'أبيض' },
+      { id: 'p3', n: 'قطاع حماية خفيف', kg: 0.85, price: 1700, color: 'أسود' }
+    ];
+    d.glasses = [
+      { id: 'g1', n: 'سيكوريت 6 مم', price: 380 },
+      { id: 'g2', n: 'دوبل 6+6', price: 640 },
+      { id: 'g3', n: 'عادي 4 مم', price: 220 }
+    ];
+    d.accessories = [
+      { id: 'a1', n: 'كالون', price: 180, unit: 'قطعة' },
+      { id: 'a2', n: 'طقم مفصلات', price: 240, unit: 'طقم' },
+      { id: 'a3', n: 'سلك حماية', price: 95, unit: 'م²' },
+      { id: 'a4', n: 'سيلكون', price: 45, unit: 'أنبوبة' }
+    ];
+    d.stock = [
+      { id: 's1', n: 'بارة سيماتك جرار 6 م', unit: 'بارة', qty: 24, min: 10, cost: 1450 },
+      { id: 's2', n: 'بارة ألوميتال باب 6 م', unit: 'بارة', qty: 8, min: 6, cost: 1780 },
+      { id: 's3', n: 'زجاج سيكوريت 6 مم', unit: 'م²', qty: 18, min: 6, cost: 380 },
+      { id: 's4', n: 'كالون', unit: 'قطعة', qty: 12, min: 6, cost: 180 },
+      { id: 's5', n: 'سيلكون', unit: 'أنبوبة', qty: 5, min: 6, cost: 45 }
+    ];
+    d.customers = [
+      { id: 'c1', n: 'م. أحمد سيد', phone: '01098765432', place: 'فيلا 12 — شارع 9، المعادي', note: 'بيسأل كتير عن ميعاد التركيب', created: '2026-12-10' },
+      { id: 'c2', n: 'شركة النور للمقاولات', phone: '0223456789', place: 'كمبوند الياسمين — العاصمة الإدارية', note: 'شغل بالمشروع، الحساب آخر الشهر', created: '2026-12-12' },
+      { id: 'c3', n: 'عم رمضان', phone: '01112223344', place: 'محل 4 — سوق العبور', note: '', created: '2026-12-15' }
+    ];
+
+    const mk = (id, no, custId, place, date, install, items, st, pay, mats) => ({
+      id, no, customerId: custId, place, date, installDate: install, notes: '',
+      items,
+      quote: { discount: 0, transport: 500, taxPct: 0, status: st, validDays: 7 },
+      stages: { measure: date, cut: date, assembly: '', delivery: '', install: '' },
+      payments: pay || [], materials: mats || [], createdAt: date
+    });
+
+    d.orders = [
+      mk('o1', 'WS-0001', 'c1', 'فيلا 12 — شارع 9، المعادي', '2026-12-14', '2026-12-22', [
+        { id: 'i1', kind: 'sliding', profileId: 'p1', color: 'شمبانيا', w: 180, h: 140, qty: 3, glassId: 'g1', mesh: 0, acc: [{ id: 'a1', q: 3 }, { id: 'a4', q: 2 }], mode: 'm2', price: 2900, note: 'الشباك على الشارع' },
+        { id: 'i2', kind: 'door', profileId: 'p2', color: 'أبيض', w: 100, h: 220, qty: 1, glassId: 'g1', mesh: 0, acc: [{ id: 'a2', q: 1 }, { id: 'a4', q: 1 }], mode: 'm2', price: 3300, note: 'باب الشقة' },
+        { id: 'i3', kind: 'guard', profileId: 'p3', color: 'أسود', w: 120, h: 140, qty: 2, glassId: '', mesh: 1, acc: [{ id: 'a3', q: 2 }], mode: 'm2', price: 1700, note: '' }
+      ], 'accepted',
+        [{ id: 'pay1', date: '2026-12-14', amount: 5000, method: 'كاش', note: 'مقدم' }],
+        [
+          { id: 'm1', date: '2026-12-15', stockId: 's1', name: 'بارة سيماتك جرار 6 م', qty: 9, unit: 'بارة', cost: 1450 },
+          { id: 'm2', date: '2026-12-15', stockId: 's2', name: 'بارة ألوميتال باب 6 م', qty: 2, unit: 'بارة', cost: 1780 },
+          { id: 'm3', date: '2026-12-15', stockId: 's3', name: 'زجاج سيكوريت 6 مم', qty: 9.5, unit: 'م²', cost: 380 },
+          { id: 'm4', date: '2026-12-15', stockId: '', name: 'مصنعية قص وتجميع', qty: 1, unit: 'شغلانة', cost: 2400 }
+        ]),
+      mk('o2', 'WS-0002', 'c2', 'كمبوند الياسمين — العاصمة الإدارية', '2026-12-16', '2026-12-28', [
+        { id: 'i4', kind: 'sliding', profileId: 'p1', color: 'رمادي', w: 240, h: 160, qty: 6, glassId: 'g2', mesh: 0, acc: [{ id: 'a1', q: 6 }], mode: 'm2', price: 3400, note: 'دوبل زجاج' }
+      ], 'sent', [], []),
+      mk('o3', 'WS-0003', 'c3', 'محل 4 — سوق العبور', '2026-12-17', '', [
+        { id: 'i5', kind: 'casement', profileId: 'p1', color: 'أبيض', w: 90, h: 120, qty: 2, glassId: 'g3', mesh: 0, acc: [], mode: 'm2', price: 2600, note: '' }
+      ], 'draft', [], [])
+    ];
+    d.seq = { order: 4, cust: 4 };
+    return d;
+  };
+})(window.W);
+
+</script>
+<script>
+/* الورشة — الحسابات: عرض السعر، قايمة القص، الهالك، التكلفة والربح */
+'use strict';
+(function (W) {
+
+  const S = () => W.db.settings || {};
+
+  /* ---------- عرض السعر ---------- */
+  W.area = it => (W.num(it.w) * W.num(it.h) / 10000) * Math.max(1, W.num(it.qty) || 1);
+
+  W.accTotal = it => {
+    let t = 0;
+    (it.acc || []).forEach(a => { const acc = (W.db.accessories || []).find(x => x.id === a.id); if (acc) t += W.num(acc.price) * W.num(a.q); });
+    return t;
+  };
+  W.meshPrice = () => { const a = (W.db.accessories || []).find(x => x.n.indexOf('سلك') >= 0); return a ? W.num(a.price) : 0; };
+
+  W.linePrice = function (it) {
+    const q = Math.max(1, W.num(it.qty) || 1), ar = W.area(it);
+    let base = it.mode === 'piece' ? W.num(it.price) * q : ar * W.num(it.price);
+    const g = (W.db.glasses || []).find(x => x.id === it.glassId);
+    const glass = g ? ar * W.num(g.price) : 0;
+    const mesh = W.num(it.mesh) ? ar * W.meshPrice() : 0;
+    const acc = W.accTotal(it);
+    return { qty: q, area: ar, base, glass, mesh, acc, total: base + glass + mesh + acc };
+  };
+
+  W.orderTotals = function (o) {
+    let sub = 0, area = 0;
+    (o.items || []).forEach(it => { const l = W.linePrice(it); sub += l.total; area += l.area; });
+    const q = o.quote || {};
+    const disc = W.num(q.discount), transport = W.num(q.transport), taxPct = W.num(q.taxPct);
+    const afterDisc = Math.max(0, sub - disc);
+    const tax = afterDisc * taxPct / 100;
+    const total = afterDisc + transport + tax;
+    const paid = (o.payments || []).reduce((s, p) => s + W.num(p.amount), 0);
+    return { sub, area, disc, transport, tax, taxPct, total, paid, due: total - paid };
+  };
+
+  /* ---------- قايمة القص ---------- */
+  function evalExpr(e, Wd, H) {
+    try {
+      const clean = String(e).replace(/[^0-9WH+\-*/(). ]/gi, '');
+      const v = Function('W', 'H', 'return (' + (clean || '0') + ');')(Wd, H);
+      return isFinite(v) ? Math.max(0, Math.round(v * 10) / 10) : 0;
+    } catch (err) { return 0; }
+  }
+  W.evalExpr = evalExpr;
+
+  /* قطع الأمر مجمّعة على القطاع */
+  W.cutPieces = function (o) {
+    const byProfile = {};
+    (o.items || []).forEach(it => {
+      const rec = (W.db.recipes || {})[it.kind] || [];
+      if (!rec.length) return;
+      const pid = it.profileId || 'none';
+      byProfile[pid] = byProfile[pid] || { profileId: pid, pieces: {}, skipped: 0 };
+      const qty = Math.max(1, W.num(it.qty) || 1);
+      rec.forEach(r => {
+        const len = evalExpr(r.e, W.num(it.w), W.num(it.h));
+        if (!len) return;
+        const key = r.n + '|' + len + '|' + (r.a || '');
+        const p = byProfile[pid].pieces[key] || (byProfile[pid].pieces[key] = { n: r.n, len, a: r.a || '', qty: 0 });
+        p.qty += W.num(r.q) * qty;
+      });
+    });
+    return Object.values(byProfile).map(g => ({ profileId: g.profileId, pieces: Object.values(g.pieces).sort((a, b) => b.len - a.len) }));
+  };
+
+  /* رص الأطوال على البارات — أول حاجة تناسب، الأطول الأول */
+  W.pack = function (lengths, barLen, kerf) {
+    const bl = barLen || 600, k = kerf || 0;
+    const items = lengths.slice().sort((a, b) => b - a);
+    const bars = [];
+    items.forEach(len => {
+      let placed = false;
+      for (const b of bars) {
+        if (b.used + len + k <= bl + 0.001) { b.items.push(len); b.used += len + k; placed = true; break; }
+      }
+      if (!placed) bars.push({ items: [len], used: len + k });
+    });
+    const totalLen = bars.length * bl;
+    const waste = bars.reduce((s, b) => s + Math.max(0, bl - b.used), 0);
+    const offcuts = bars.map(b => Math.max(0, Math.round((bl - b.used) * 10) / 10)).filter(x => x >= 30);
+    return { bars, totalBars: bars.length, totalLen, waste: Math.round(waste * 10) / 10, wastePct: totalLen ? Math.round(waste / totalLen * 1000) / 10 : 0, offcuts };
+  };
+
+  /* القايمة النهائية للقص + الهالك */
+  W.cutList = function (o) {
+    const st = S();
+    const groups = W.cutPieces(o);
+    return groups.map(g => {
+      const lengths = [];
+      g.pieces.forEach(p => { for (let i = 0; i < p.qty; i++) lengths.push(p.len); });
+      const pack = W.pack(lengths, W.num(st.barLen) || 600, W.num(st.kerf));
+      const prof = (W.db.profiles || []).find(p => p.id === g.profileId) || null;
+      const barWeight = (W.num(st.barLen) / 100) * W.num(prof && prof.kg);
+      const barCost = barWeight * W.num(st.kgPrice);
+      return {
+        profileId: g.profileId, profile: prof, pieces: g.pieces, pack,
+        piecesCount: lengths.length, totalLength: Math.round(lengths.reduce((s, x) => s + x, 0)),
+        barWeight, barCost: Math.round(barCost), barsCost: Math.round(barCost * pack.totalBars),
+        wasteCost: Math.round(barCost * pack.totalBars * (pack.wastePct / 100))
+      };
+    });
+  };
+
+  /* ---------- التكلفة والربح ---------- */
+  W.orderCost = function (o) {
+    const st = S();
+    const t = W.orderTotals(o);
+    const mats = (o.materials || []).reduce((s, m) => s + W.num(m.qty) * W.num(m.cost), 0);
+    const list = W.cutList(o);
+    const estBars = list.reduce((s, g) => s + g.barsCost, 0);
+    const estGlass = (o.items || []).reduce((s, it) => { const g = (W.db.glasses || []).find(x => x.id === it.glassId); return s + (g ? W.area(it) * W.num(g.price) : 0); }, 0);
+    const estAcc = (o.items || []).reduce((s, it) => s + W.accTotal(it) + (W.num(it.mesh) ? W.area(it) * W.meshPrice() : 0), 0);
+    const estimated = estBars + estGlass + estAcc;
+    const materials = mats || estimated;
+    const labour = t.area * W.num(st.labourM2);
+    const transport = W.num((o.quote || {}).transport);
+    const cost = materials + labour + transport;
+    const profit = t.total - cost;
+    return { materials, fromActual: mats > 0, estimated, labour, transport, cost, profit, margin: t.total ? Math.round(profit / t.total * 1000) / 10 : 0, revenue: t.total, area: t.area };
+  };
+
+  /* ---------- الاقتراح للمخزن ---------- */
+  W.suggestMaterials = function (o) {
+    const out = [];
+    W.cutList(o).forEach(g => {
+      if (!g.profile) return;
+      const s = (W.db.stock || []).find(x => x.n.indexOf(g.profile.n.split('—')[0].trim()) >= 0 && x.unit === 'بارة');
+      out.push({ stockId: s ? s.id : '', name: (s ? s.n : 'بارة ' + g.profile.n), qty: g.pack.totalBars, unit: 'بارة', cost: s ? W.num(s.cost) : g.barCost });
+    });
+    const area = W.orderTotals(o).area;
+    (o.items || []).forEach(it => {
+      const g = (W.db.glasses || []).find(x => x.id === it.glassId);
+      if (g) out.push({ stockId: ((W.db.stock || []).find(x => x.n.indexOf(g.n) >= 0) || {}).id || '', name: g.n, qty: Math.round(W.area(it) * 10) / 10, unit: 'م²', cost: W.num(g.price) });
+    });
+    const acc = {};
+    (o.items || []).forEach(it => (it.acc || []).forEach(a => { const A = (W.db.accessories || []).find(x => x.id === a.id); if (A) acc[A.n] = (acc[A.n] || 0) + W.num(a.q); }));
+    Object.keys(acc).forEach(n => { const A = (W.db.accessories || []).find(x => x.n === n); out.push({ stockId: ((W.db.stock || []).find(x => x.n === n) || {}).id || '', name: n, qty: acc[n], unit: A.unit || 'قطعة', cost: W.num(A.price) }); });
+    return out;
+  };
+})(window.W);
+
+</script>
+<script>
+/* الورشة — الشاشات: الرئيسية، العملاء، الأوامر، القياس، عرض السعر */
+'use strict';
+(function (W) {
+
+  W.route = 'home';
+  W.go = function (r) { W.route = r; if (location.hash.slice(1) !== r) location.hash = r; W.render(); window.scrollTo(0, 0); };
+  W.orderById = id => (W.db.orders || []).find(o => o.id === id);
+  W.custById = id => (W.db.customers || []).find(c => c.id === id);
+  W.statusName = s => ({ draft: 'مسودة', sent: 'عرض سعر مرسل', accepted: 'مقبول', done: 'خلص' }[s] || s);
+  W.statusCls = s => ({ draft: '', sent: 'low', accepted: 'ok', done: 'ok' }[s] || '');
+
+  const NAV = [
+    ['home', 'الرئيسية'], ['customers', 'العملاء'], ['orders', 'الأوامر'],
+    ['stock', 'الخامات'], ['settings', 'الإعدادات']
+  ];
+
+  W.render = function () {
+    const nav = document.getElementById('nav');
+    const cur = W.route.split(':')[0];
+    nav.innerHTML = NAV.map(([r, n]) => '<button class="' + (cur === r ? 'on' : '') + '" onclick="W.go(\'' + r + '\')">' + n + '</button>').join('');
+    document.getElementById('demoBar').hidden = !W.demo;
+    const el = document.getElementById('view');
+    const parts = W.route.split(':');
+    if (parts[0] === 'order') el.innerHTML = W.viewOrder(parts[1], parts[2] || 'measure');
+    else if (W['view_' + parts[0]]) el.innerHTML = W['view_' + parts[0]]();
+    else el.innerHTML = W.view_home();
+    W.renderLic();
+  };
+
+  /* ---------- الرئيسية ---------- */
+  W.view_home = function () {
+    const orders = W.db.orders || [];
+    const open = orders.filter(o => o.quote.status !== 'done');
+    let due = 0, profit = 0, month = new Date().getMonth();
+    orders.forEach(o => {
+      const t = W.orderTotals(o); due += Math.max(0, t.due);
+      if (o.quote.status === 'accepted' || o.quote.status === 'done') profit += W.orderCost(o).profit;
+    });
+    const kpi = (v, l, extra) => '<div class="k"><b>' + v + '</b><span>' + l + '</span>' + (extra || '') + '</div>';
+    const rows = open.slice(0, 6).map(o => {
+      const c = W.custById(o.customerId), t = W.orderTotals(o);
+      return '<div class="item" onclick="W.go(\'order:' + o.id + ':measure\')">' +
+        '<div class="main"><b>' + W.esc(o.no) + ' · ' + W.esc(c ? c.n : 'بدون عميل') + '</b>' +
+        '<div class="sub">' + W.esc(o.place || '') + ' · ' + W.m2(t.area) + ' م² · ' + W.money(t.total) + ' ' + W.db.settings.currency + '</div></div>' +
+        '<span class="badge ' + W.statusCls(o.quote.status) + '">' + W.statusName(o.quote.status) + '</span></div>';
+    }).join('') || '<div class="muted small">مفيش أوامر لسه — ابدأ بعميل جديد.</div>';
+
+    return '<div class="grid kpi">' +
+      kpi(open.length, 'أمر شغال') +
+      kpi(W.money(due), 'متبقي على العملاء', '<div class="tiny muted">' + W.db.settings.currency + '</div>') +
+      kpi(W.money(profit), 'ربح تقديري للمقبول', '<div class="tiny muted">' + W.db.settings.currency + '</div>') +
+      kpi((W.db.customers || []).length, 'عميل') +
+      '</div>' +
+      '<div class="card"><div class="row wrap" style="gap:8px">' +
+      '<button class="btn" onclick="W.guard()&&W.newOrder()">+ أمر تشغيل جديد</button>' +
+      '<button class="btn gray" onclick="W.newCustomer()">+ عميل جديد</button>' +
+      '<button class="btn gray" onclick="W.go(\'orders\')">كل الأوامر</button></div></div>' +
+      (W.db.setup ? '' : W.setupCard()) +
+      '<div class="card"><h3>الأوامر الشغالة</h3><div class="list">' + rows + '</div></div>';
+  };
+
+  W.setupCard = function () {
+    return '<div class="card" style="border-color:var(--accent)"><h3>قبل ما تبدأ — ٤ أرقام بتخص ورشتك</h3>' +
+      '<div class="small muted">البرنامج مش بيفترض أرقام من عنده. اكتب طول البارة، سعر كيلو الألومنيوم، سعر المصنعية، وأوزان قطاعاتك مرة واحدة، وكل الحسابات تبقى بتاعتك انت.</div>' +
+      '<div class="actions"><button class="btn" onclick="W.go(\'settings\')">افتح الإعدادات</button></div></div>';
+  };
+
+  /* ---------- العملاء ---------- */
+  W.view_customers = function () {
+    const rows = (W.db.customers || []).map(c => {
+      const os = (W.db.orders || []).filter(o => o.customerId === c.id);
+      const due = os.reduce((s, o) => s + Math.max(0, W.orderTotals(o).due), 0);
+      return '<div class="item"><div class="main"><b>' + W.esc(c.n) + '</b>' +
+        '<div class="sub">' + W.esc(c.place || '') + (c.phone ? ' · ' + W.esc(c.phone) : '') + ' · ' + os.length + ' أمر' + (due > 0 ? ' · متبقي ' + W.money(due) : '') + '</div></div>' +
+        '<button class="btn sm gray" onclick="W.newOrder(\'' + c.id + '\')">أمر</button>' +
+        '<button class="btn sm gray" onclick="W.custForm(\'' + c.id + '\')">تعديل</button></div>';
+    }).join('') || '<div class="muted small">مفيش عملاء لسه.</div>';
+    return '<div class="card"><div class="row between"><h3>العملاء</h3><button class="btn sm" onclick="W.newCustomer()">+ عميل</button></div><div class="list">' + rows + '</div></div>';
+  };
+
+  W.newCustomer = function () { W.custForm(); };
+  W.custForm = function (id) {
+    const c = id ? W.custById(id) : null;
+    W.modal('<h3>' + (c ? 'تعديل عميل' : 'عميل جديد') + '</h3>' +
+      '<div class="field"><label>اسم العميل</label><input id="cN" value="' + W.esc(c ? c.n : '') + '" placeholder="مثال: م. أحمد سيد"></div>' +
+      '<div class="f2"><div class="field"><label>التليفون</label><input id="cP" inputmode="tel" value="' + W.esc(c ? c.phone || '' : '') + '"></div>' +
+      '<div class="field"><label>مكان التركيب</label><input id="cL" value="' + W.esc(c ? c.place || '' : '') + '" placeholder="العنوان أو اسم الموقع"></div></div>' +
+      '<div class="field"><label>ملاحظات</label><textarea id="cNote">' + W.esc(c ? c.note || '' : '') + '</textarea></div>' +
+      '<div class="actions"><button class="btn" onclick="W.saveCustomer(\'' + (c ? c.id : '') + '\')">حفظ</button>' +
+      (c ? '<button class="btn danger" onclick="W.delCustomer(\'' + c.id + '\')">حذف</button>' : '') +
+      '<button class="btn gray" onclick="W.closeModal()">إلغاء</button></div>');
+    setTimeout(() => { const e = document.getElementById('cN'); if (e) e.focus(); }, 80);
+  };
+  W.saveCustomer = function (id) {
+    const n = W.val('cN').trim();
+    if (!n) { W.toast('اكتب اسم العميل', 'err'); return; }
+    const o = { n, phone: W.val('cP').trim(), place: W.val('cL').trim(), note: W.val('cNote').trim() };
+    if (id) { const c = W.custById(id); Object.assign(c, o); }
+    else { W.db.customers.push(Object.assign({ id: W.uid(), created: W.today() }, o)); }
+    W.save(); W.closeModal(); W.render(); W.toast('اتحفظ', 'ok');
+  };
+  W.delCustomer = function (id) {
+    W.confirmBox('حذف عميل', 'هيتشال العميل، وأوامره تفضل موجودة باسمه.', () => {
+      W.db.customers = W.db.customers.filter(c => c.id !== id); W.save(); W.render(); W.toast('اتحذف');
+    });
+  };
+
+  /* ---------- الأوامر ---------- */
+  W.view_orders = function () {
+    const orders = (W.db.orders || []).slice().reverse();
+    const rows = orders.map(o => {
+      const c = W.custById(o.customerId), t = W.orderTotals(o);
+      return '<div class="item" onclick="W.go(\'order:' + o.id + ':measure\')">' +
+        '<div class="main"><b>' + W.esc(o.no) + ' · ' + W.esc(c ? c.n : 'بدون عميل') + '</b>' +
+        '<div class="sub">' + W.dnum(o.date) + ' · ' + (o.items || []).length + ' بند · ' + W.m2(t.area) + ' م² · ' + W.money(t.total) + ' · متبقي ' + W.money(t.due) + '</div></div>' +
+        '<span class="badge ' + W.statusCls(o.quote.status) + '">' + W.statusName(o.quote.status) + '</span></div>';
+    }).join('') || '<div class="muted small">مفيش أوامر لسه.</div>';
+    return '<div class="card"><div class="row between"><h3>أوامر التشغيل</h3><button class="btn sm" onclick="W.guard()&&W.newOrder()">+ أمر</button></div><div class="list">' + rows + '</div></div>';
+  };
+
+  W.newOrder = function (custId) {
+    if (W.locked()) { W.openActivate(); return; }
+    const no = 'WS-' + String(W.db.seq.order || 1).padStart(4, '0');
+    W.db.seq.order = (W.db.seq.order || 1) + 1;
+    const o = {
+      id: W.uid(), no, customerId: custId || '', place: '', date: W.today(), installDate: '', notes: '',
+      items: [], quote: { discount: 0, transport: 0, taxPct: 0, status: 'draft', validDays: 7 },
+      stages: { measure: W.today(), cut: '', assembly: '', delivery: '', install: '' },
+      payments: [], materials: [], createdAt: W.today()
+    };
+    W.db.orders.push(o); W.save(); W.go('order:' + o.id + ':measure');
+    W.toast('أمر جديد ' + no, 'ok');
+  };
+
+  /* ---------- شاشة الأمر ---------- */
+  W.viewOrder = function (id, tab) {
+    const o = W.orderById(id);
+    if (!o) return '<div class="card">الأمر مش موجود</div>';
+    const c = W.custById(o.customerId), t = W.orderTotals(o);
+    const TABS = [['measure', 'القياس'], ['quote', 'عرض السعر'], ['cut', 'التشغيل والقايمة'], ['mats', 'الخامات'], ['deliver', 'التسليم والمتبقي'], ['cost', 'التكلفة والربح']];
+    const head = '<div class="card"><div class="row between wrap">' +
+      '<div><b style="font-size:17px">' + W.esc(o.no) + '</b> <span class="badge ' + W.statusCls(o.quote.status) + '">' + W.statusName(o.quote.status) + '</span>' +
+      '<div class="small muted">' + W.esc(c ? c.n : 'بدون عميل') + (o.place ? ' · ' + W.esc(o.place) : '') + '</div></div>' +
+      '<div style="text-align:left"><b>' + W.money(t.total) + ' ' + W.db.settings.currency + '</b><div class="small muted">متبقي ' + W.money(t.due) + '</div></div></div>' +
+      '<div class="tabs" style="margin-top:10px">' + TABS.map(([k, n]) => '<button class="' + (tab === k ? 'on' : '') + '" onclick="W.go(\'order:' + o.id + ':' + k + '\')">' + n + '</button>').join('') + '</div></div>';
+    const body = W['tab_' + tab] ? W['tab_' + tab](o) : W.tab_measure(o);
+    return head + body;
+  };
+
+  /* ---------- ١) القياس ---------- */
+  W.tab_measure = function (o) {
+    const c = W.custById(o.customerId);
+    const rows = (o.items || []).map((it, i) => {
+      const p = (W.db.profiles || []).find(x => x.id === it.profileId);
+      const l = W.linePrice(it);
+      return '<tr><td>' + (i + 1) + '</td><td>' + W.kindName(it.kind) + '<div class="tiny muted">' + W.esc(p ? p.n : '') + (it.color ? ' · ' + W.esc(it.color) : '') + '</div></td>' +
+        '<td class="num">' + W.dims(it.w, it.h) + '</td><td class="num">' + W.num(it.qty) + '</td>' +
+        '<td class="num">' + W.m2(l.area) + '</td><td class="num">' + W.money(l.total) + '</td>' +
+        '<td><button class="btn sm gray" onclick="W.itemForm(\'' + o.id + '\',' + i + ')">تعديل</button></td></tr>';
+    }).join('');
+    return '<div class="card"><div class="row between wrap"><h3>القياس والبنود</h3><button class="btn sm" onclick="W.guard()&&W.itemForm(\'' + o.id + '\')">+ بند</button></div>' +
+      '<div class="f2" style="margin-bottom:10px">' +
+      '<div class="field" style="margin:0"><label>العميل</label><select onchange="W.setOrder(\'' + o.id + '\',\'customerId\',this.value)">' +
+      '<option value="">— اختار عميل —</option>' + (W.db.customers || []).map(x => '<option value="' + x.id + '"' + (x.id === o.customerId ? ' selected' : '') + '>' + W.esc(x.n) + '</option>').join('') + '</select></div>' +
+      '<div class="field" style="margin:0"><label>مكان التركيب</label><input value="' + W.esc(o.place || (c ? c.place : '') || '') + '" onchange="W.setOrder(\'' + o.id + '\',\'place\',this.value)"></div></div>' +
+      '<div class="f2" style="margin-bottom:10px">' +
+      '<div class="field" style="margin:0"><label>تاريخ الأمر</label><input type="date" value="' + (o.date || '') + '" onchange="W.setOrder(\'' + o.id + '\',\'date\',this.value)"></div>' +
+      '<div class="field" style="margin:0"><label>ميعاد التركيب</label><input type="date" value="' + (o.installDate || '') + '" onchange="W.setOrder(\'' + o.id + '\',\'installDate\',this.value)"></div></div>' +
+      (rows ? '<div class="tbl-wrap"><table><thead><tr><th>#</th><th>النوع</th><th class="num">عرض×ارتفاع</th><th class="num">عدد</th><th class="num">م²</th><th class="num">الإجمالي</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="hint">ضيف أول بند: النوع والمقاس والعدد.</div>') +
+      '<div class="field" style="margin-top:10px"><label>ملاحظات الأمر</label><textarea onchange="W.setOrder(\'' + o.id + '\',\'notes\',this.value)">' + W.esc(o.notes || '') + '</textarea></div>' +
+      '<div class="actions"><button class="btn" onclick="W.go(\'order:' + o.id + ':quote\')">التالي: عرض السعر</button></div></div>';
+  };
+
+  W.setOrder = function (id, k, v) { const o = W.orderById(id); o[k] = v; W.save(); };
+
+  W.itemForm = function (orderId, idx) {
+    if (W.locked()) { W.openActivate(); return; }
+    const o = W.orderById(orderId);
+    const it = idx === undefined ? null : o.items[idx];
+    const profs = W.db.profiles || [], glasses = W.db.glasses || [], accs = W.db.accessories || [];
+    W.modal('<h3>' + (it ? 'تعديل بند' : 'بند جديد') + '</h3>' +
+      '<div class="f2"><div class="field"><label>النوع</label><select id="iKind" onchange="W.iKindChange()">' +
+      W.KINDS.map(k => '<option value="' + k.id + '"' + (it && it.kind === k.id ? ' selected' : '') + '>' + k.n + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label>القطاع</label><select id="iProf" onchange="W.iProfChange()">' +
+      '<option value="">— بدون —</option>' + profs.map(p => '<option value="' + p.id + '"' + (it && it.profileId === p.id ? ' selected' : '') + '>' + W.esc(p.n) + '</option>').join('') + '</select></div></div>' +
+      '<div class="f3"><div class="field"><label>العرض (سم)</label><input id="iW" inputmode="decimal" value="' + (it ? it.w : '') + '"></div>' +
+      '<div class="field"><label>الارتفاع (سم)</label><input id="iH" inputmode="decimal" value="' + (it ? it.h : '') + '"></div>' +
+      '<div class="field"><label>العدد</label><input id="iQ" inputmode="numeric" value="' + (it ? it.qty : 1) + '"></div></div>' +
+      '<div class="f2"><div class="field"><label>اللون</label><input id="iColor" value="' + W.esc(it ? it.color || '' : '') + '" placeholder="شمبانيا / أبيض / أسود"></div>' +
+      '<div class="field"><label>الزجاج</label><select id="iGlass"><option value="">— بدون —</option>' +
+      glasses.map(g => '<option value="' + g.id + '"' + (it && it.glassId === g.id ? ' selected' : '') + '>' + W.esc(g.n) + '</option>').join('') + '</select></div></div>' +
+      '<div class="f2"><div class="field"><label>شبك / سلك حماية</label><select id="iMesh"><option value="0">لا</option><option value="1"' + (it && W.num(it.mesh) ? ' selected' : '') + '>أيوه</option></select></div>' +
+      '<div class="field"><label>طريقة السعر</label><select id="iMode"><option value="m2"' + (it && it.mode === 'piece' ? '' : ' selected') + '>بالمتر المربع</option><option value="piece"' + (it && it.mode === 'piece' ? ' selected' : '') + '>بالقطعة</option></select></div></div>' +
+      '<div class="field"><label>السعر (للمتر أو للقطعة حسب الاختيار)</label><input id="iPrice" inputmode="decimal" value="' + (it ? it.price : '') + '"></div>' +
+      '<div class="field"><label>إكسسوارات على البند</label><div id="iAcc">' +
+      accs.map(a => '<div class="row" style="gap:8px;margin-bottom:6px"><span style="flex:1">' + W.esc(a.n) + ' <span class="tiny muted">(' + W.esc(a.unit || '') + ' · ' + W.money(a.price) + ')</span></span>' +
+        '<input style="width:90px" inputmode="numeric" data-acc="' + a.id + '" value="' + ((it && (it.acc || []).find(x => x.id === a.id) || {}).q || '') + '" placeholder="0"></div>').join('') + '</div></div>' +
+      '<div class="field"><label>ملاحظة البند</label><input id="iNote" value="' + W.esc(it ? it.note || '' : '') + '"></div>' +
+      '<div class="actions"><button class="btn" onclick="W.saveItem(\'' + orderId + '\',' + (idx === undefined ? -1 : idx) + ')">حفظ البند</button>' +
+      (it ? '<button class="btn danger" onclick="W.delItem(\'' + orderId + '\',' + idx + ')">حذف</button>' : '') +
+      '<button class="btn gray" onclick="W.closeModal()">إلغاء</button></div>');
+  };
+  W.iKindChange = function () { };
+  W.iProfChange = function () {
+    const p = (W.db.profiles || []).find(x => x.id === W.val('iProf'));
+    const pr = document.getElementById('iPrice');
+    if (p && pr && !pr.value) { pr.value = p.price; const c = document.getElementById('iColor'); if (c && !c.value) c.value = p.color || ''; }
+  };
+  W.saveItem = function (orderId, idx) {
+    const o = W.orderById(orderId);
+    const acc = [];
+    document.querySelectorAll('#iAcc input[data-acc]').forEach(el => { if (W.num(el.value) > 0) acc.push({ id: el.getAttribute('data-acc'), q: W.num(el.value) }); });
+    const it = {
+      id: idx >= 0 ? o.items[idx].id : W.uid(), kind: W.val('iKind'), profileId: W.val('iProf'), color: W.val('iColor').trim(),
+      w: W.numVal('iW'), h: W.numVal('iH'), qty: Math.max(1, W.numVal('iQ')), glassId: W.val('iGlass'),
+      mesh: W.numVal('iMesh') ? 1 : 0, acc, mode: W.val('iMode'), price: W.numVal('iPrice'), note: W.val('iNote').trim()
+    };
+    if (!it.w || !it.h) { W.toast('اكتب العرض والارتفاع', 'err'); return; }
+    if (idx >= 0) o.items[idx] = it; else o.items.push(it);
+    W.save(); W.closeModal(); W.render(); W.toast('اتحفظ البند', 'ok');
+  };
+  W.delItem = function (orderId, idx) {
+    const o = W.orderById(orderId); o.items.splice(idx, 1); W.save(); W.closeModal(); W.render();
+  };
+
+  /* ---------- ٢) عرض السعر ---------- */
+  W.tab_quote = function (o) {
+    const rows = (o.items || []).map((it, i) => {
+      const l = W.linePrice(it);
+      return '<tr><td>' + (i + 1) + '</td><td>' + W.kindName(it.kind) + '<div class="tiny muted">' + W.num(it.w) + '×' + W.num(it.h) + ' × ' + W.num(it.qty) + '</div></td>' +
+        '<td class="num">' + W.m2(l.area) + '</td><td class="num">' + W.money(it.price) + '</td><td class="num">' + W.money(l.base) + '</td>' +
+        '<td class="num">' + (l.glass ? W.money(l.glass) : '—') + '</td><td class="num">' + ((l.mesh || l.acc) ? W.money(l.mesh + l.acc) : '—') + '</td>' +
+        '<td class="num"><b>' + W.money(l.total) + '</b></td></tr>';
+    }).join('');
+    const t = W.orderTotals(o);
+    return '<div class="card"><h3>عرض السعر</h3>' +
+      '<div class="tbl-wrap"><table><thead><tr><th>#</th><th>البند</th><th class="num">م²</th><th class="num">السعر/م²</th><th class="num">أساسي</th><th class="num">زجاج</th><th class="num">إكسسوار</th><th class="num">الإجمالي</th></tr></thead><tbody>' + rows +
+      '<tr class="total"><td colspan="2">الإجمالي قبل الخصم</td><td class="num">' + W.m2(t.area) + '</td><td></td><td></td><td></td><td></td><td class="num">' + W.money(t.sub) + '</td></tr></tbody></table></div>' +
+      '<div class="f3" style="margin-top:12px">' +
+      '<div class="field"><label>خصم</label><input inputmode="decimal" value="' + W.num(o.quote.discount) + '" onchange="W.setQuote(\'' + o.id + '\',\'discount\',this.value)"></div>' +
+      '<div class="field"><label>نقل وتركيب</label><input inputmode="decimal" value="' + W.num(o.quote.transport) + '" onchange="W.setQuote(\'' + o.id + '\',\'transport\',this.value)"></div>' +
+      '<div class="field"><label>ضريبة %</label><input inputmode="decimal" value="' + W.num(o.quote.taxPct) + '" onchange="W.setQuote(\'' + o.id + '\',\'taxPct\',this.value)"></div></div>' +
+      '<div class="row between" style="border-top:2px solid var(--line);padding-top:10px;margin-top:6px"><b>الإجمالي</b><b style="font-size:20px">' + W.money(t.total) + ' ' + W.db.settings.currency + '</b></div>' +
+      '<div class="row between small muted" style="margin-top:4px"><span>مدفوع ' + W.money(t.paid) + '</span><span>متبقي ' + W.money(t.due) + '</span></div>' +
+      '<div class="actions"><button class="btn" onclick="W.printQuote(\'' + o.id + '\')">طباعة / PDF</button>' +
+      '<button class="btn wa" onclick="W.waQuote(\'' + o.id + '\')">واتساب</button>' +
+      '<button class="btn gray" onclick="W.setStatus(\'' + o.id + '\',\'sent\')">اتعلم كمرسل</button>' +
+      '<button class="btn gray" onclick="W.setStatus(\'' + o.id + '\',\'accepted\')">العميل وافق</button></div></div>';
+  };
+  W.setQuote = function (id, k, v) { const o = W.orderById(id); o.quote[k] = W.num(v); W.save(); W.render(); };
+  W.setStatus = function (id, s) { const o = W.orderById(id); o.quote.status = s; W.save(); W.render(); W.toast('الحالة: ' + W.statusName(s), 'ok'); };
+})(window.W);
+
+</script>
+<script>
+/* الورشة — الشاشات: القايمة، الخامات، التسليم، التكلفة، المخزن، الإعدادات، الطباعة */
+'use strict';
+(function (W) {
+
+  /* ---------- ٣) التشغيل وقايمة القص ---------- */
+  W.tab_cut = function (o) {
+    const list = W.cutList(o);
+    const st = W.db.settings;
+    const noRecipe = (o.items || []).filter(it => !((W.db.recipes || {})[it.kind] || []).length);
+    const blocks = list.map(g => {
+      const rows = g.pieces.map(p => '<tr><td>' + W.esc(p.n) + '</td><td class="num">' + p.len + '</td><td class="num">' + (p.a ? p.a + '°' : '—') + '</td><td class="num">' + p.qty + '</td></tr>').join('');
+      const bars = g.pack.bars.map((b, i) => {
+        const used = Math.min(100, b.used / (W.num(st.barLen) || 600) * 100);
+        return '<div class="row" style="gap:6px;margin-bottom:3px"><span class="tiny muted" style="width:38px">' + (i + 1) + '</span>' +
+          '<div class="bar" style="flex:1"><i class="p" style="width:' + used + '%"></i><i class="w" style="width:' + (100 - used) + '%"></i></div>' +
+          '<span class="tiny" style="width:76px;text-align:left;direction:ltr">' + b.items.join(' + ') + '</span></div>';
+      }).join('');
+      const warn = g.pack.wastePct > W.num(st.wasteWarn);
+      return '<div class="card"><div class="row between wrap"><h3>' + W.esc(g.profile ? g.profile.n : 'بدون قطاع محدد') + '</h3>' +
+        '<span class="badge ' + (warn ? 'low' : 'ok') + '">هالك ' + g.pack.wastePct + '%</span></div>' +
+        '<div class="tbl-wrap"><table><thead><tr><th>القطعة</th><th class="num">الطول سم</th><th class="num">الزاوية</th><th class="num">العدد</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<div class="row between small" style="margin-top:8px"><span><b>' + g.pack.totalBars + '</b> بارة × ' + W.num(st.barLen) + ' سم</span>' +
+        '<span class="muted">إجمالي القص ' + g.totalLength + ' سم · هالك ' + g.pack.waste + ' سم</span></div>' +
+        (g.barCost ? '<div class="small muted">تكلفة البارات التقديرية ' + W.money(g.barsCost) + ' ' + st.currency + ' — منها هالك بحوالي ' + W.money(g.wasteCost) + '</div>' : '<div class="hint">مش محدد وزن القطاع أو سعر الكيلو، فالتكلفة مش محسوبة. حددهم من الإعدادات.</div>') +
+        '<div style="margin-top:8px">' + bars + '</div>' +
+        (g.pack.offcuts.length ? '<div class="small muted">قطع زيادة تنفع تاني: ' + g.pack.offcuts.join(' · ') + ' سم</div>' : '') +
+        '</div>';
+    }).join('') || '<div class="hint">مفيش بنود لسه، أو البنود من نوع «قطعة بالمقاس» من غير وصفة قطع.</div>';
+
+    return '<div class="card"><div class="row between wrap"><h3>أمر التشغيل ' + W.esc(o.no) + '</h3>' +
+      '<div class="row" style="gap:6px"><button class="btn sm gray" onclick="W.printCut(\'' + o.id + '\')">طباعة القايمة</button>' +
+      '<button class="btn sm" onclick="W.pullStock(\'' + o.id + '\')">اصرف من المخزن</button></div></div>' +
+      '<div class="small muted">القايمة بتترص على طول البارة (' + W.num(st.barLen) + ' سم) وبتخصم سماكة القص (' + W.num(st.kerf) + ' سم) لكل قطعة. الترتيب «الأول يناسب» — راجعها قبل القص وعدّل لو عندك ترتيب أحسن.</div></div>' +
+      (noRecipe.length ? '<div class="licbar"><span>فيه ' + noRecipe.length + ' بند من نوع من غير وصفة قطع (زي المطبخ أو قطعة بالمقاس) — بيتحسب في السعر والتكلفة، بس مش بيطلع في القايمة.</span></div>' : '') +
+      blocks;
+  };
+
+  /* ---------- ٤) الخامات ---------- */
+  W.tab_mats = function (o) {
+    const rows = (o.materials || []).map((m, i) => '<tr><td>' + W.esc(m.name) + '</td><td class="num">' + W.num(m.qty) + ' ' + W.esc(m.unit || '') + '</td><td class="num">' + W.money(m.cost) + '</td><td class="num">' + W.money(W.num(m.qty) * W.num(m.cost)) + '</td>' +
+      '<td><button class="btn sm gray" onclick="W.delMat(\'' + o.id + '\',' + i + ')">حذف</button></td></tr>').join('');
+    const total = (o.materials || []).reduce((s, m) => s + W.num(m.qty) * W.num(m.cost), 0);
+    return '<div class="card"><div class="row between wrap"><h3>الخامات المصروفة على الأمر</h3>' +
+      '<div class="row" style="gap:6px"><button class="btn sm gray" onclick="W.suggestMat(\'' + o.id + '\')">اقترح من القايمة</button>' +
+      '<button class="btn sm" onclick="W.matForm(\'' + o.id + '\')">+ خامة</button></div></div>' +
+      (rows ? '<div class="tbl-wrap"><table><thead><tr><th>الخامة</th><th class="num">الكمية</th><th class="num">سعر الوحدة</th><th class="num">الإجمالي</th><th></th></tr></thead><tbody>' + rows +
+        '<tr class="total"><td colspan="3">الإجمالي</td><td class="num">' + W.money(total) + '</td><td></td></tr></tbody></table></div>'
+        : '<div class="hint">لسه مفيش خامات مصروفة على الأمر. اضغط «اقترح من القايمة» و البرنامج يحسب البارات والزجاج والإكسسوار من المقاسات.</div>') +
+      '<div class="small muted" style="margin-top:8px">كل خامة بتتخصم من المخزن لو مربوطة بصنف فيه.</div></div>';
+  };
+  W.matForm = function (orderId, pre) {
+    const p = pre || {};
+    W.modal('<h3>خامة على الأمر</h3>' +
+      '<div class="field"><label>الخامة</label><select id="mStock" onchange="W.mStockChange()"><option value="">— اكتبها بنفسك —</option>' +
+      (W.db.stock || []).map(s => '<option value="' + s.id + '"' + (p.stockId === s.id ? ' selected' : '') + '>' + W.esc(s.n) + ' (' + W.esc(s.unit) + ')</option>').join('') + '</select></div>' +
+      '<div class="field"><label>الاسم</label><input id="mName" value="' + W.esc(p.name || '') + '"></div>' +
+      '<div class="f3"><div class="field"><label>الكمية</label><input id="mQty" inputmode="decimal" value="' + (p.qty || '') + '"></div>' +
+      '<div class="field"><label>الوحدة</label><input id="mUnit" value="' + W.esc(p.unit || '') + '"></div>' +
+      '<div class="field"><label>سعر الوحدة</label><input id="mCost" inputmode="decimal" value="' + (p.cost || '') + '"></div></div>' +
+      '<div class="actions"><button class="btn" onclick="W.saveMat(\'' + orderId + '\')">حفظ</button><button class="btn gray" onclick="W.closeModal()">إلغاء</button></div>');
+  };
+  W.mStockChange = function () {
+    const s = (W.db.stock || []).find(x => x.id === W.val('mStock')); if (!s) return;
+    document.getElementById('mName').value = s.n; document.getElementById('mUnit').value = s.unit; document.getElementById('mCost').value = s.cost;
+  };
+  W.saveMat = function (orderId) {
+    const o = W.orderById(orderId);
+    const m = { id: W.uid(), date: W.today(), stockId: W.val('mStock'), name: W.val('mName').trim(), qty: W.numVal('mQty'), unit: W.val('mUnit').trim(), cost: W.numVal('mCost') };
+    if (!m.name || !m.qty) { W.toast('اكتب الخامة والكمية', 'err'); return; }
+    o.materials = o.materials || []; o.materials.push(m);
+    if (m.stockId) W.moveStock(m.stockId, -m.qty, orderId, 'صرف على ' + o.no);
+    W.save(); W.closeModal(); W.render(); W.toast('اتضافت', 'ok');
+  };
+  W.delMat = function (orderId, i) {
+    const o = W.orderById(orderId), m = o.materials[i];
+    if (m && m.stockId) W.moveStock(m.stockId, m.qty, orderId, 'مرتجع من ' + o.no);
+    o.materials.splice(i, 1); W.save(); W.render();
+  };
+  W.suggestMat = function (orderId) {
+    const o = W.orderById(orderId);
+    const sug = W.suggestMaterials(o);
+    if (!sug.length) { W.toast('مفيش حاجة تتقترح', 'err'); return; }
+    W.modal('<h3>من قايمة القص</h3><div class="list">' + sug.map((s, i) =>
+      '<div class="item"><div class="main"><b>' + W.esc(s.name) + '</b><div class="sub">' + W.num(s.qty) + ' ' + W.esc(s.unit) + ' · ' + W.money(s.cost) + ' للوحدة</div></div></div>').join('') + '</div>' +
+      '<div class="actions"><button class="btn" onclick="W.applySuggest(\'' + orderId + '\')">ضيف الكل</button><button class="btn gray" onclick="W.closeModal()">إلغاء</button></div>');
+    W._sug = sug;
+  };
+  W.applySuggest = function (orderId) {
+    const o = W.orderById(orderId);
+    (W._sug || []).forEach(s => {
+      o.materials.push({ id: W.uid(), date: W.today(), stockId: s.stockId, name: s.name, qty: s.qty, unit: s.unit, cost: s.cost });
+      if (s.stockId) W.moveStock(s.stockId, -s.qty, orderId, 'صرف على ' + o.no);
+    });
+    W.save(); W.closeModal(); W.render(); W.toast('اتضافت الخامات', 'ok');
+  };
+  W.moveStock = function (stockId, delta, orderId, note) {
+    const s = (W.db.stock || []).find(x => x.id === stockId); if (!s) return;
+    s.qty = Math.round((W.num(s.qty) + delta) * 100) / 100;
+    W.db.moves = W.db.moves || [];
+    W.db.moves.unshift({ id: W.uid(), date: W.today(), stockId, qty: delta, orderId: orderId || '', note: note || '' });
+    if (W.db.moves.length > 400) W.db.moves.length = 400;
+  };
+
+  /* ---------- ٥) التسليم والمتبقي ---------- */
+  W.tab_deliver = function (o) {
+    const st = o.stages || {};
+    const ST = [['measure', 'القياس'], ['cut', 'القص'], ['assembly', 'التجميع'], ['delivery', 'التسليم'], ['install', 'التركيب']];
+    const t = W.orderTotals(o);
+    const stageHtml = ST.map(([k, n]) => '<div class="field" style="margin:0"><label>' + n + '</label><input type="date" value="' + (st[k] || '') + '" onchange="W.setStage(\'' + o.id + '\',\'' + k + '\',this.value)"></div>').join('');
+    const pays = (o.payments || []).map((p, i) => '<tr><td>' + W.dnum(p.date) + '</td><td class="num">' + W.money(p.amount) + '</td><td>' + W.esc(p.method || '') + '</td><td>' + W.esc(p.note || '') + '</td>' +
+      '<td><button class="btn sm gray" onclick="W.delPay(\'' + o.id + '\',' + i + ')">حذف</button></td></tr>').join('');
+    return '<div class="card"><h3>مراحل الشغلانة</h3><div class="f3">' + stageHtml + '</div></div>' +
+      '<div class="card"><div class="row between wrap"><h3>الدفعات والمتبقي</h3><button class="btn sm" onclick="W.payForm(\'' + o.id + '\')">+ دفعة</button></div>' +
+      (pays ? '<div class="tbl-wrap"><table><thead><tr><th>التاريخ</th><th class="num">المبلغ</th><th>طريقة</th><th>ملاحظة</th><th></th></tr></thead><tbody>' + pays + '</tbody></table></div>' : '<div class="hint">مفيش دفعات مسجلة.</div>') +
+      '<div class="row between" style="margin-top:10px;border-top:2px solid var(--line);padding-top:8px"><span>الإجمالي ' + W.money(t.total) + '</span><span>مدفوع ' + W.money(t.paid) + '</span><b style="color:' + (t.due > 0 ? 'var(--danger)' : 'var(--ok)') + '">متبقي ' + W.money(t.due) + '</b></div>' +
+      '<div class="actions"><button class="btn gray" onclick="W.setStatus(\'' + o.id + '\',\'done\')">الشغلانة خلصت</button>' +
+      '<button class="btn wa" onclick="W.waRemind(\'' + o.id + '\')">تذكير واتساب بالمتبقي</button></div></div>';
+  };
+  W.setStage = function (id, k, v) { const o = W.orderById(id); o.stages[k] = v; W.save(); };
+  W.payForm = function (orderId) {
+    if (W.locked()) { W.openActivate(); return; }
+    W.modal('<h3>دفعة جديدة</h3>' +
+      '<div class="f2"><div class="field"><label>المبلغ</label><input id="pAmt" inputmode="decimal"></div>' +
+      '<div class="field"><label>التاريخ</label><input id="pDate" type="date" value="' + W.today() + '"></div></div>' +
+      '<div class="f2"><div class="field"><label>طريقة الدفع</label><select id="pMethod"><option>كاش</option><option>فودافون كاش</option><option>إنستا باي</option><option>تحويل بنكي</option><option>شيك</option></select></div>' +
+      '<div class="field"><label>ملاحظة</label><input id="pNote" placeholder="مقدم / دفعة تحت الحساب"></div></div>' +
+      '<div class="actions"><button class="btn" onclick="W.savePay(\'' + orderId + '\')">حفظ</button><button class="btn gray" onclick="W.closeModal()">إلغاء</button></div>');
+  };
+  W.savePay = function (orderId) {
+    const o = W.orderById(orderId), amt = W.numVal('pAmt');
+    if (!amt) { W.toast('اكتب المبلغ', 'err'); return; }
+    o.payments.push({ id: W.uid(), date: W.val('pDate') || W.today(), amount: amt, method: W.val('pMethod'), note: W.val('pNote').trim() });
+    W.save(); W.closeModal(); W.render(); W.toast('اتسجلت الدفعة', 'ok');
+  };
+  W.delPay = function (orderId, i) { const o = W.orderById(orderId); o.payments.splice(i, 1); W.save(); W.render(); };
+
+  /* ---------- ٦) التكلفة والربح ---------- */
+  W.tab_cost = function (o) {
+    const c = W.orderCost(o), st = W.db.settings;
+    const line = (n, v, note) => '<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>' + n + (note ? ' <span class="tiny muted">' + note + '</span>' : '') + '</span><b>' + W.money(v) + '</b></div>';
+    return '<div class="card"><h3>تكلفة الشغلانة</h3>' +
+      line('خامات ' + (c.fromActual ? '(المصروف الفعلي)' : '(تقديري من القايمة)'), c.materials) +
+      line('مصنعية', c.labour, W.m2(c.area) + ' م² × ' + W.money(st.labourM2)) +
+      line('نقل وتركيب', c.transport) +
+      '<div class="row between" style="padding:8px 0"><b>إجمالي التكلفة</b><b>' + W.money(c.cost) + '</b></div>' +
+      '<div class="hint">الهالك مش سطر لوحده: هو محسوب جوّه تمن البارات اللي اشتريتها كاملة. البرنامج بيوريك نسبته في قايمة القص.</div></div>' +
+      '<div class="card"><h3>الربح</h3>' +
+      line('إيراد الأمر', c.revenue) + line('التكلفة', c.cost) +
+      '<div class="row between" style="padding:10px 0"><b>الربح</b><b style="font-size:20px;color:' + (c.profit >= 0 ? 'var(--ok)' : 'var(--danger)') + '">' + W.money(c.profit) + '</b></div>' +
+      '<div class="row between small muted"><span>نسبة الربح</span><span>' + c.margin + '%</span></div>' +
+      (c.fromActual ? '' : '<div class="hint">التكلفة تقديرية لأن مفيش خامات مصروفة على الأمر. صرف الخامات من تبويب «الخامات» يخلي الرقم حقيقي.</div>') + '</div>';
+  };
+
+  /* ---------- المخزن ---------- */
+  W.view_stock = function () {
+    const rows = (W.db.stock || []).map(s => {
+      const low = W.num(s.qty) <= W.num(s.min);
+      return '<div class="item"><div class="main"><b>' + W.esc(s.n) + '</b><div class="sub">' + W.num(s.qty) + ' ' + W.esc(s.unit) + ' · أقل حد ' + W.num(s.min) + ' · ' + W.money(s.cost) + ' للوحدة</div></div>' +
+        (low ? '<span class="badge out">قرب يخلص</span>' : '<span class="badge ok">متاح</span>') +
+        '<button class="btn sm gray" onclick="W.stockMove(\'' + s.id + '\',1)">+</button>' +
+        '<button class="btn sm gray" onclick="W.stockMove(\'' + s.id + '\',-1)">−</button>' +
+        '<button class="btn sm gray" onclick="W.stockForm(\'' + s.id + '\')">تعديل</button></div>';
+    }).join('') || '<div class="muted small">مفيش أصناف في المخزن.</div>';
+    const moves = (W.db.moves || []).slice(0, 12).map(m => {
+      const s = (W.db.stock || []).find(x => x.id === m.stockId);
+      return '<div class="item"><div class="main"><b>' + W.esc(s ? s.n : 'صنف محذوف') + '</b><div class="sub">' + W.dnum(m.date) + ' · ' + (m.qty > 0 ? 'دخول ' : 'صرف ') + Math.abs(m.qty) + ' · ' + W.esc(m.note || '') + '</div></div></div>';
+    }).join('');
+    return '<div class="card"><div class="row between"><h3>الخامات والمخزون</h3><button class="btn sm" onclick="W.stockForm()">+ صنف</button></div><div class="list">' + rows + '</div></div>' +
+      '<div class="card"><h3>آخر الحركة</h3><div class="list">' + (moves || '<div class="muted small">مفيش حركة.</div>') + '</div></div>';
+  };
+  W.stockForm = function (id) {
+    const s = id ? (W.db.stock || []).find(x => x.id === id) : null;
+    W.modal('<h3>' + (s ? 'تعديل صنف' : 'صنف جديد') + '</h3>' +
+      '<div class="field"><label>اسم الصنف</label><input id="sN" value="' + W.esc(s ? s.n : '') + '" placeholder="بارة سيماتك 6 م"></div>' +
+      '<div class="f3"><div class="field"><label>الرصيد</label><input id="sQ" inputmode="decimal" value="' + (s ? s.qty : '') + '"></div>' +
+      '<div class="field"><label>الوحدة</label><input id="sU" value="' + W.esc(s ? s.unit : 'بارة') + '"></div>' +
+      '<div class="field"><label>أقل حد</label><input id="sM" inputmode="decimal" value="' + (s ? s.min : '') + '"></div></div>' +
+      '<div class="field"><label>سعر الوحدة</label><input id="sC" inputmode="decimal" value="' + (s ? s.cost : '') + '"></div>' +
+      '<div class="actions"><button class="btn" onclick="W.saveStock(\'' + (s ? s.id : '') + '\')">حفظ</button>' +
+      (s ? '<button class="btn danger" onclick="W.delStock(\'' + s.id + '\')">حذف</button>' : '') +
+      '<button class="btn gray" onclick="W.closeModal()">إلغاء</button></div>');
+  };
+  W.saveStock = function (id) {
+    const o = { n: W.val('sN').trim(), qty: W.numVal('sQ'), unit: W.val('sU').trim() || 'وحدة', min: W.numVal('sM'), cost: W.numVal('sC') };
+    if (!o.n) { W.toast('اكتب اسم الصنف', 'err'); return; }
+    if (id) Object.assign((W.db.stock || []).find(x => x.id === id), o); else W.db.stock.push(Object.assign({ id: W.uid() }, o));
+    W.save(); W.closeModal(); W.render(); W.toast('اتحفظ', 'ok');
+  };
+  W.delStock = function (id) { W.db.stock = W.db.stock.filter(x => x.id !== id); W.save(); W.closeModal(); W.render(); };
+  W.stockMove = function (id, sign) {
+    const s = (W.db.stock || []).find(x => x.id === id);
+    W.modal('<h3>' + (sign > 0 ? 'دخول' : 'صرف') + ' — ' + W.esc(s.n) + '</h3>' +
+      '<div class="field"><label>الكمية (' + W.esc(s.unit) + ')</label><input id="mvQ" inputmode="decimal"></div>' +
+      '<div class="field"><label>ملاحظة</label><input id="mvN" placeholder="' + (sign > 0 ? 'فاتورة مورد' : 'صرف لورشة') + '"></div>' +
+      '<div class="actions"><button class="btn" onclick="W.doStockMove(\'' + id + '\',' + sign + ')">حفظ</button><button class="btn gray" onclick="W.closeModal()">إلغاء</button></div>');
+  };
+  W.doStockMove = function (id, sign) {
+    const q = W.numVal('mvQ'); if (!q) { W.toast('اكتب الكمية', 'err'); return; }
+    W.moveStock(id, sign * q, '', W.val('mvN'));
+    W.save(); W.closeModal(); W.render();
+  };
+})(window.W);
+
+</script>
+<script>
+/* الورشة — الإعدادات والطباعة والواتساب */
+'use strict';
+(function (W) {
+
+  W.view_settings = function () {
+    const st = W.db.settings, shop = W.db.shop;
+    const profRows = (W.db.profiles || []).map((p, i) => '<tr><td>' + W.esc(p.n) + '</td><td class="num">' + p.kg + '</td><td class="num">' + W.money(p.price) + '</td><td>' + W.esc(p.color || '') + '</td>' +
+      '<td><button class="btn sm gray" onclick="W.profForm(' + i + ')">تعديل</button></td></tr>').join('');
+    const glassRows = (W.db.glasses || []).map((g, i) => '<tr><td>' + W.esc(g.n) + '</td><td class="num">' + W.money(g.price) + '</td><td><button class="btn sm gray" onclick="W.glassForm(' + i + ')">تعديل</button></td></tr>').join('');
+    const accRows = (W.db.accessories || []).map((a, i) => '<tr><td>' + W.esc(a.n) + '</td><td class="num">' + W.money(a.price) + '</td><td>' + W.esc(a.unit || '') + '</td><td><button class="btn sm gray" onclick="W.accForm(' + i + ')">تعديل</button></td></tr>').join('');
+    const recOpts = W.KINDS.map(k => '<option value="' + k.id + '">' + k.n + '</option>').join('');
+    const s = W.licInfo();
+
+    return '<div class="card"><h3>بيانات الورشة</h3>' +
+      '<div class="field"><label>اسم الورشة</label><input value="' + W.esc(shop.name) + '" onchange="W.setShop(\'name\',this.value)"></div>' +
+      '<div class="f2"><div class="field"><label>تليفون</label><input value="' + W.esc(shop.phone || '') + '" onchange="W.setShop(\'phone\',this.value)"></div>' +
+      '<div class="field"><label>العنوان</label><input value="' + W.esc(shop.address || '') + '" onchange="W.setShop(\'address\',this.value)"></div></div></div>' +
+
+      '<div class="card"><h3>أرقام الشغل</h3>' +
+      '<div class="small muted">دي أرقام ورشتك انت. البرنامج مش بيفترضها من عنده — عدّلها وقت ما تتغير.</div>' +
+      '<div class="f2" style="margin-top:8px">' +
+      '<div class="field"><label>طول البارة (سم)</label><input inputmode="decimal" value="' + W.num(st.barLen) + '" onchange="W.setNum(\'barLen\',this.value)"></div>' +
+      '<div class="field"><label>سماكة القص (سم)</label><input inputmode="decimal" value="' + W.num(st.kerf) + '" onchange="W.setNum(\'kerf\',this.value)"></div></div>' +
+      '<div class="f2"><div class="field"><label>سعر كيلو الألومنيوم</label><input inputmode="decimal" value="' + W.num(st.kgPrice) + '" onchange="W.setNum(\'kgPrice\',this.value)"></div>' +
+      '<div class="field"><label>سعر المصنعية للمتر المربع</label><input inputmode="decimal" value="' + W.num(st.labourM2) + '" onchange="W.setNum(\'labourM2\',this.value)"></div></div>' +
+      '<div class="field"><label>تنبيه لو الهالك زاد عن (%)</label><input inputmode="decimal" value="' + W.num(st.wasteWarn) + '" onchange="W.setNum(\'wasteWarn\',this.value)"></div></div>' +
+
+      '<div class="card"><div class="row between"><h3>القطاعات</h3><button class="btn sm" onclick="W.profForm()">+ قطاع</button></div>' +
+      (profRows ? '<div class="tbl-wrap"><table><thead><tr><th>القطاع</th><th class="num">كجم/م</th><th class="num">سعر المتر</th><th>اللون</th><th></th></tr></thead><tbody>' + profRows + '</tbody></table></div>' : '<div class="hint">ضيف قطاعاتك: اسم القطاع ووزنه بالمتر وسعر المتر.</div>') + '</div>' +
+
+      '<div class="card"><div class="row between"><h3>الزجاج</h3><button class="btn sm" onclick="W.glassForm()">+ زجاج</button></div>' +
+      (glassRows ? '<div class="tbl-wrap"><table><thead><tr><th>النوع</th><th class="num">سعر المتر²</th><th></th></tr></thead><tbody>' + glassRows + '</tbody></table></div>' : '<div class="hint">ضيف أنواع الزجاج وأسعارها.</div>') + '</div>' +
+
+      '<div class="card"><div class="row between"><h3>الإكسسوارات</h3><button class="btn sm" onclick="W.accForm()">+ إكسسوار</button></div>' +
+      (accRows ? '<div class="tbl-wrap"><table><thead><tr><th>الاسم</th><th class="num">السعر</th><th>الوحدة</th><th></th></tr></thead><tbody>' + accRows + '</tbody></table></div>' : '<div class="hint">كالون، مفصلات، سلك، سيلكون…</div>') + '</div>' +
+
+      '<div class="card"><h3>وصفات القطع</h3><div class="small muted">كل نوع شباك بيتقسم لكام قطعة وكل قطعة طولها معادلة في العرض W والارتفاع H. دي أرقام مبدئية — ظبطها على قطاعاتك.</div>' +
+      '<div class="field" style="margin-top:8px"><label>النوع</label><select id="recKind" onchange="W.recPreview()">' + recOpts + '</select></div>' +
+      '<div id="recBox"></div>' +
+      '<div class="actions"><button class="btn gray" onclick="W.recReset()">رجّع الوصفة الافتراضية للنوع ده</button></div></div>' +
+
+      '<div class="card"><h3>النسخة والترخيص</h3>' +
+      '<div class="small">' + (s.mode === 'lic' ? (s.perp ? 'نسخة دائمة — كود ' + W.esc((s.lic && s.lic.code) || '') : 'مفعّلة لحد ' + W.dnum(s.exp)) : (s.expired ? 'انتهت التجربة' : 'نسخة تجربة — فاضل ' + s.days + ' يوم')) + '</div>' +
+      '<div class="actions"><button class="btn gray" onclick="W.openActivate()">كود التفعيل</button>' +
+      '<button class="btn gray" onclick="W.backup()">نزّل نسخة احتياطية</button>' +
+      '<button class="btn gray" onclick="W.restore()">رجّع نسخة</button></div>' +
+      '<div class="actions"><button class="btn danger" onclick="W.wipe()">امسح كل البيانات</button></div></div>' +
+
+      '<div class="card"><h3>الدليل</h3><div class="actions"><button class="btn gray" onclick="W.go(\'guide\')">الدليل بالعربي</button><button class="btn gray" onclick="W.go(\'guide_en\')">English guide</button></div></div>';
+  };
+
+  W.setShop = function (k, v) { W.db.shop[k] = v; W.save(); W.render(); };
+  W.setNum = function (k, v) { W.db.settings[k] = W.num(v); W.save(); W.render(); };
+
+  /* قطاعات / زجاج / إكسسوارات */
+  W.profForm = function (i) {
+    const p = i === undefined ? null : W.db.profiles[i];
+    W.modal('<h3>' + (p ? 'تعديل قطاع' : 'قطاع جديد') + '</h3>' +
+      '<div class="field"><label>اسم القطاع</label><input id="prN" value="' + W.esc(p ? p.n : '') + '" placeholder="سيماتك — شباك جرار"></div>' +
+      '<div class="f3"><div class="field"><label>كجم/متر</label><input id="prK" inputmode="decimal" value="' + (p ? p.kg : '') + '"></div>' +
+      '<div class="field"><label>سعر المتر</label><input id="prP" inputmode="decimal" value="' + (p ? p.price : '') + '"></div>' +
+      '<div class="field"><label>اللون</label><input id="prC" value="' + W.esc(p ? p.color || '' : '') + '"></div></div>' +
+      '<div class="actions"><button class="btn" onclick="W.saveProf(' + (i === undefined ? -1 : i) + ')">حفظ</button>' +
+      (p ? '<button class="btn danger" onclick="W.delProf(' + i + ')">حذف</button>' : '') +
+      '<button class="btn gray" onclick="W.closeModal()">إلغاء</button></div>');
+  };
+  W.saveProf = function (i) {
+    const o = { n: W.val('prN').trim(), kg: W.numVal('prK'), price: W.numVal('prP'), color: W.val('prC').trim() };
+    if (!o.n) { W.toast('اكتب اسم القطاع', 'err'); return; }
+    if (i >= 0) Object.assign(W.db.profiles[i], o); else W.db.profiles.push(Object.assign({ id: W.uid() }, o));
+    W.save(); W.closeModal(); W.render(); W.toast('اتحفظ', 'ok');
+  };
+  W.delProf = function (i) { W.db.profiles.splice(i, 1); W.save(); W.closeModal(); W.render(); };
+
+  W.glassForm = function (i) {
+    const g = i === undefined ? null : W.db.glasses[i];
+    W.modal('<h3>' + (g ? 'تعديل زجاج' : 'زجاج جديد') + '</h3>' +
+      '<div class="f2"><div class="field"><label>النوع</label><input id="gN" value="' + W.esc(g ? g.n : '') + '" placeholder="سيكوريت 6 مم"></div>' +
+      '<div class="field"><label>سعر المتر المربع</label><input id="gP" inputmode="decimal" value="' + (g ? g.price : '') + '"></div></div>' +
+      '<div class="actions"><button class="btn" onclick="W.saveGlass(' + (i === undefined ? -1 : i) + ')">حفظ</button>' +
+      (g ? '<button class="btn danger" onclick="W.delGlass(' + i + ')">حذف</button>' : '') +
+      '<button class="btn gray" onclick="W.closeModal()">إلغاء</button></div>');
+  };
+  W.saveGlass = function (i) {
+    const o = { n: W.val('gN').trim(), price: W.numVal('gP') };
+    if (!o.n) { W.toast('اكتب النوع', 'err'); return; }
+    if (i >= 0) Object.assign(W.db.glasses[i], o); else W.db.glasses.push(Object.assign({ id: W.uid() }, o));
+    W.save(); W.closeModal(); W.render();
+  };
+  W.delGlass = function (i) { W.db.glasses.splice(i, 1); W.save(); W.closeModal(); W.render(); };
+
+  W.accForm = function (i) {
+    const a = i === undefined ? null : W.db.accessories[i];
+    W.modal('<h3>' + (a ? 'تعديل إكسسوار' : 'إكسسوار جديد') + '</h3>' +
+      '<div class="f3"><div class="field"><label>الاسم</label><input id="aN" value="' + W.esc(a ? a.n : '') + '"></div>' +
+      '<div class="field"><label>السعر</label><input id="aP" inputmode="decimal" value="' + (a ? a.price : '') + '"></div>' +
+      '<div class="field"><label>الوحدة</label><input id="aU" value="' + W.esc(a ? a.unit || '' : '') + '"></div></div>' +
+      '<div class="actions"><button class="btn" onclick="W.saveAcc(' + (i === undefined ? -1 : i) + ')">حفظ</button>' +
+      (a ? '<button class="btn danger" onclick="W.delAcc(' + i + ')">حذف</button>' : '') +
+      '<button class="btn gray" onclick="W.closeModal()">إلغاء</button></div>');
+  };
+  W.saveAcc = function (i) {
+    const o = { n: W.val('aN').trim(), price: W.numVal('aP'), unit: W.val('aU').trim() };
+    if (!o.n) { W.toast('اكتب الاسم', 'err'); return; }
+    if (i >= 0) Object.assign(W.db.accessories[i], o); else W.db.accessories.push(Object.assign({ id: W.uid() }, o));
+    W.save(); W.closeModal(); W.render();
+  };
+  W.delAcc = function (i) { W.db.accessories.splice(i, 1); W.save(); W.closeModal(); W.render(); };
+
+  /* وصفات القطع */
+  W.recPreview = function () {
+    const k = W.val('recKind'), rec = W.db.recipes[k] || [];
+    document.getElementById('recBox').innerHTML = (rec.length ? rec.map((r, i) =>
+      '<div class="recipe-line"><input value="' + W.esc(r.n) + '" onchange="W.recSet(\'' + k + '\',' + i + ',\'n\',this.value)">' +
+      '<input value="' + W.esc(r.e) + '" onchange="W.recSet(\'' + k + '\',' + i + ',\'e\',this.value)" style="direction:ltr;text-align:center">' +
+      '<input inputmode="numeric" value="' + r.q + '" onchange="W.recSet(\'' + k + '\',' + i + ',\'q\',this.value)">' +
+      '<button class="btn sm gray" onclick="W.recDel(\'' + k + '\',' + i + ')">✕</button></div>').join('') : '<div class="hint">مفيش وصفة للنوع ده — بيتحسب في السعر بس.</div>') +
+      '<div class="row" style="margin-top:6px"><button class="btn sm gray" onclick="W.recAdd(\'' + k + '\')">+ قطعة</button><span class="tiny muted">الترتيب: اسم القطعة · الطول (W أو H أو معادلة) · العدد في الوحدة</span></div>';
+  };
+  W.recSet = function (k, i, f, v) { W.db.recipes[k][i][f] = f === 'q' ? W.num(v) : v; W.save(); };
+  W.recDel = function (k, i) { W.db.recipes[k].splice(i, 1); W.save(); W.recPreview(); };
+  W.recAdd = function (k) { (W.db.recipes[k] = W.db.recipes[k] || []).push({ n: 'قطعة', e: 'W', q: 1, a: 45 }); W.save(); W.recPreview(); };
+  W.recReset = function () { const k = W.val('recKind'); W.db.recipes[k] = JSON.parse(JSON.stringify(W.DEFAULT_RECIPES[k] || [])); W.save(); W.recPreview(); W.toast('رجعت الافتراضية', 'ok'); };
+
+  /* نسخة احتياطية */
+  W.backup = function () {
+    const blob = new Blob([JSON.stringify(W.db, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'warsha-backup-' + W.today() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  W.restore = function () {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json';
+    inp.onchange = () => {
+      const f = inp.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { const d = JSON.parse(r.result); if (!d.orders) throw 0; W.db = d; W.save(); W.render(); W.toast('رجعت النسخة', 'ok'); } catch (e) { W.toast('الملف مش نسخة من البرنامج', 'err'); } };
+      r.readAsText(f);
+    };
+    inp.click();
+  };
+  W.wipe = function () {
+    W.confirmBox('مسح كل البيانات', 'هيتشال كل حاجة: العملاء والأوامر والمخزن. متأكد؟', () => {
+      localStorage.removeItem(W.KEY()); location.reload();
+    });
+  };
+  W.resetDemo = function () {
+    W.confirmBox('تجربة من الأول', 'هيمسح اللي عملته في النسخة التجريبية ويرجّع البيانات الوهمية.', () => {
+      localStorage.removeItem(W.KEY()); location.reload();
+    });
+  };
+
+  /* ---------- الطباعة ---------- */
+  W.printDoc = function (html, silent) {
+    document.getElementById('printArea').innerHTML = html;
+    if (!silent) setTimeout(() => { window.print(); }, 60);
+  };
+  W.docHead = function (title, o) {
+    const shop = W.db.shop, c = W.custById(o.customerId);
+    return '<div class="p-head"><div><b style="font-size:16px">' + W.esc(shop.name || 'الورشة') + '</b>' +
+      '<div class="small">' + W.esc(shop.address || '') + (shop.phone ? ' · ' + W.esc(shop.phone) : '') + '</div></div>' +
+      '<div style="text-align:left"><b>' + title + ' ' + W.esc(o.no) + '</b><div class="small">' + W.dnum(o.date) + '</div></div></div>' +
+      '<div class="small" style="margin-bottom:10px"><b>العميل:</b> ' + W.esc(c ? c.n : '—') + (c && c.phone ? ' · ' + W.esc(c.phone) : '') + ' — <b>مكان التركيب:</b> ' + W.esc(o.place || '—') + '</div>';
+  };
+  W.printQuote = function (id, silent) {
+    const o = W.orderById(id), t = W.orderTotals(o), st = W.db.settings;
+    const rows = o.items.map((it, i) => {
+      const l = W.linePrice(it), p = (W.db.profiles || []).find(x => x.id === it.profileId);
+      return '<tr><td>' + (i + 1) + '</td><td>' + W.kindName(it.kind) + (p ? ' — ' + W.esc(p.n) : '') + (it.color ? ' / ' + W.esc(it.color) : '') +
+        (it.glassId ? ' / ' + W.esc(((W.db.glasses || []).find(g => g.id === it.glassId) || {}).n || '') : '') + '</td>' +
+        '<td>' + W.dims(it.w, it.h) + ' × ' + W.num(it.qty) + '</td><td>' + W.m2(l.area) + '</td><td>' + W.money(it.price) + '</td><td>' + W.money(l.total) + '</td></tr>';
+    }).join('');
+    W.printDoc(W.docHead('عرض سعر', o) +
+      '<table><thead><tr><th>#</th><th>البند</th><th>المقاس</th><th>م²</th><th>سعر المتر</th><th>الإجمالي</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<table style="margin-top:10px;width:auto;margin-inline-start:auto"><tbody>' +
+      '<tr><td>الإجمالي</td><td>' + W.money(t.sub) + '</td></tr>' +
+      (t.disc ? '<tr><td>خصم</td><td>' + W.money(t.disc) + '</td></tr>' : '') +
+      (t.transport ? '<tr><td>نقل وتركيب</td><td>' + W.money(t.transport) + '</td></tr>' : '') +
+      (t.tax ? '<tr><td>ضريبة ' + t.taxPct + '%</td><td>' + W.money(t.tax) + '</td></tr>' : '') +
+      '<tr><td><b>المطلوب</b></td><td><b>' + W.money(t.total) + ' ' + st.currency + '</b></td></tr>' +
+      '<tr><td>مدفوع</td><td>' + W.money(t.paid) + '</td></tr>' +
+      '<tr><td>متبقي</td><td>' + W.money(t.due) + '</td></tr></tbody></table>' +
+      '<div class="small" style="margin-top:12px">عرض السعر ساري ' + W.num(o.quote.validDays || 7) + ' يوم من تاريخه. المواعيد بتتأكد بعد المعاينة النهائية على الطبيعة.</div>' +
+      '<div class="small" style="margin-top:22px">إعداد وبرمجة هاني بكر — 01008219417 · 01222903071</div>', silent);
+  };
+  W.printCut = function (id, silent) {
+    const o = W.orderById(id), st = W.db.settings;
+    const blocks = W.cutList(o).map(g => {
+      const rows = g.pieces.map(p => '<tr><td>' + W.esc(p.n) + '</td><td>' + p.len + '</td><td>' + (p.a || '—') + '</td><td>' + p.qty + '</td></tr>').join('');
+      return '<div style="margin-bottom:12px"><b>' + W.esc(g.profile ? g.profile.n : 'بدون قطاع') + '</b> — ' + g.pack.totalBars + ' بارة، هالك ' + g.pack.wastePct + '%' +
+        '<table><thead><tr><th>القطعة</th><th>الطول سم</th><th>الزاوية</th><th>العدد</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div class="small">توزيع البارات: <span dir="ltr" style="unicode-bidi:isolate">' + g.pack.bars.map((b, i) => (i + 1) + ') ' + b.items.join('+')).join(' | ') + '</span></div></div>';
+    }).join('');
+    W.printDoc(W.docHead('قايمة قص', o) + blocks +
+      '<div class="small">بارة ' + W.num(st.barLen) + ' سم · سماكة القص ' + W.num(st.kerf) + ' سم · إعداد وبرمجة هاني بكر — 01008219417</div>', silent);
+  };
+
+  /* ---------- واتساب ---------- */
+  W.waQuote = function (id) {
+    const o = W.orderById(id), t = W.orderTotals(o), c = W.custById(o.customerId), shop = W.db.shop;
+    let txt = 'عرض سعر ' + o.no + ' من ' + (shop.name || 'الورشة') + '\n';
+    o.items.forEach((it, i) => { const l = W.linePrice(it); txt += (i + 1) + ') ' + W.kindName(it.kind) + ' ' + W.num(it.w) + 'x' + W.num(it.h) + ' سم × ' + W.num(it.qty) + ' = ' + W.money(l.total) + '\n'; });
+    if (t.disc) txt += 'خصم: ' + W.money(t.disc) + '\n';
+    if (t.transport) txt += 'نقل وتركيب: ' + W.money(t.transport) + '\n';
+    txt += 'الإجمالي: ' + W.money(t.total) + ' ' + W.db.settings.currency + '\n';
+    if (o.installDate) txt += 'ميعاد التركيب: ' + W.dnum(o.installDate) + '\n';
+    txt += 'للاستفسار: ' + (shop.phone || '01008219417');
+    const phone = (c && c.phone || '').replace(/[^\d]/g, '').replace(/^0/, '20');
+    window.open('https://wa.me/' + (phone ? phone : '') + '?text=' + encodeURIComponent(txt), '_blank');
+  };
+  W.waRemind = function (id) {
+    const o = W.orderById(id), t = W.orderTotals(o), c = W.custById(o.customerId);
+    const txt = 'أهلاً ' + (c ? c.n : '') + '، تذكير بسيط من ' + (W.db.shop.name || 'الورشة') + ':\n' +
+      'أمر ' + o.no + ' — المتبقي ' + W.money(t.due) + ' ' + W.db.settings.currency + '.\n' +
+      'شكراً لتعاملك معانا.';
+    const phone = (c && c.phone || '').replace(/[^\d]/g, '').replace(/^0/, '20');
+    window.open('https://wa.me/' + (phone ? phone : '') + '?text=' + encodeURIComponent(txt), '_blank');
+  };
+})(window.W);
+
+</script>
+<script>
+/* الورشة — الدليل بالعربي */
+'use strict';
+(function (W) {
+
+  W.view_guide = function () {
+    const st = W.db.settings;
+    return '<div class="card"><div class="row between wrap"><h2>دليل «الورشة»</h2><a class="btn sm gray" href="#guide_en">English</a></div>' +
+      '<div class="small muted">اقرأه مرة واحدة، وبعدها البرنامج يبقى سهل. مفيش مصطلحات برمجة — الكلام كله بلغة الورشة.</div></div>' +
+
+      '<div class="card"><h3>البرنامج بيعمل ايه</h3>' +
+      '<div class="small">من أول ما العميل يجيلك، لحد ما تسلّمه وتعرف كسبت كام. ستة مراحل، وكل مرحلة بتنفع لوحدها:</div>' +
+      '<ol class="small" style="padding-inline-start:18px;line-height:2">' +
+      '<li><b>العميل والقياس</b> — بيانات العميل ومكان التركيب، والبنود بمقاساتها ونوع القطاع واللون والزجاج.</li>' +
+      '<li><b>عرض السعر</b> — بيتطلع لوحده من المقاسات، بالقطعة والمتر، وتقدر تعدّله وتطبعه PDF أو تبعته واتساب.</li>' +
+      '<li><b>أمر التشغيل وقايمة القص</b> — كل أمر ليه رقم، والقايمة بتقسم القطاعات وتحصّر البارات والهالك قبل ما تقص.</li>' +
+      '<li><b>الخامات والمخزون</b> — اللي دخل واللي اتصرف على كل أمر، والرصيد بيقل لوحده.</li>' +
+      '<li><b>التسليم والمتبقي</b> — مراحل الشغلانة (قياس، قص، تجميع، تسليم، تركيب)، والدفعات والمتبقي على العميل.</li>' +
+      '<li><b>التكلفة والربح</b> — تكلفة كل شغلانة خامة ومصنعية ونقل، وربحها الحقيقي.</li></ol></div>' +
+
+      '<div class="card"><h3>قبل ما تبدأ — أربع أرقام</h3>' +
+      '<div class="small">البرنامج مش بيعرف أوزان قطاعاتك ولا أسعار السوق، ومش بيفترضها من عنده. اكتبها مرة واحدة في <b>الإعدادات</b>:</div>' +
+      '<ul class="small" style="padding-inline-start:18px;line-height:2">' +
+      '<li><b>طول البارة</b> — اللي بتشتري بيه (افتراضي ' + W.num(st.barLen) + ' سم).</li>' +
+      '<li><b>سماكة القص</b> — قد ايه بتضيع في كل قطعة (افتراضي ' + W.num(st.kerf) + ' سم).</li>' +
+      '<li><b>سعر كيلو الألومنيوم</b> — سعر النهاردة من موردك.</li>' +
+      '<li><b>وزن القطاع (كجم/متر)</b> — لكل قطاع في تاب «القطاعات»، و<b>سعر المتر</b> اللي انت بتبيعه بيه.</li></ul>' +
+      '<div class="hint">الأسعار والأوزان اللي بتشوفها في النسخة التجريبية وهمية — دي بس عشان تشوف الشكل.</div></div>' +
+
+      '<div class="card"><h3>١. العميل والقياس</h3>' +
+      '<div class="small">اضغط «+ عميل» واكتب الاسم والتليفون ومكان التركيب. بعدها «+ أمر تشغيل جديد» واختار العميل، وضيف البنود بند بند:</div>' +
+      '<ul class="small" style="padding-inline-start:18px;line-height:2">' +
+      '<li><b>النوع</b> — شباك جرار، شباك مفصلي، باب، حماية، مطبخ، أو قطعة بالمقاس.</li>' +
+      '<li><b>القطاع واللون</b> — من اللي انت ضفته في الإعدادات.</li>' +
+      '<li><b>العرض والارتفاع بالسنتيمتر والعدد</b> — البرنامج بيحسب المتر المربع لوحده.</li>' +
+      '<li><b>الزجاج والشبك والإكسسوارات</b> — كل واحد بسعره من الإعدادات.</li>' +
+      '<li><b>طريقة السعر</b> — بالمتر المربع أو بالقطعة، وانت اللي تكتب السعر.</li></ul>' +
+      '<div class="small muted">نصيحة: اكتب القياس على الطبيعة مرة تانية قبل الأمر. البرنامج بيحسب اللي انت كتبته.</div></div>' +
+
+      '<div class="card"><h3>٢. عرض السعر</h3>' +
+      '<div class="small">التبويب التاني بيوريك كل بند: المتر المربع، سعر المتر، الأساسي، الزجاج، الإكسسوار، والإجمالي. تحت كده الخصم والنقل والتركيب والضريبة (لو بتتعامل بيها).</div>' +
+      '<ul class="small" style="padding-inline-start:18px;line-height:2">' +
+      '<li><b>طباعة / PDF</b> — يطلع العرض بورقة مرتبة فيها اسم الورشة وبيانات العميل والمقاسات.</li>' +
+      '<li><b>واتساب</b> — يفتحلك رسالة جاهزة على رقم العميل فيها البنود والإجمالي.</li>' +
+      '<li><b>اتعلم كمرسل</b> — لما تبعته، و<b>العميل وافق</b> لما يقول أيوه. الأمر المقبول هو اللي بيدخل في ربحك.</li></ul></div>' +
+
+      '<div class="card"><h3>٣. أمر التشغيل وقايمة القص</h3>' +
+      '<div class="small">ده أهم جزء. البرنامج بياخد مقاسات كل بند ويطلّع قطع لكل قطاع، وبيرصها على طول البارة:</div>' +
+      '<ul class="small" style="padding-inline-start:18px;line-height:2">' +
+      '<li><b>البارة</b> = ' + W.num(st.barLen) + ' سم، وكل قطعة بتاخد سماكة قص ' + W.num(st.kerf) + ' سم.</li>' +
+      '<li><b>الرص</b> «الأول يناسب، الأطول الأول» — يعني بيرص أطول قطعة الأول، ولو فيه بارة فيها مكان يناسب القطعة بيدخلها. الترتيب ده مش الوحيد، لو عندك ترتيب أحسن اقص بنفسك — القايمة دي مساعدة مش أمر.</li>' +
+      '<li><b>الهالك</b> بيتحسب لكل قطاع بالنسبة المئوية، ولو زاد عن ' + W.num(st.wasteWarn) + '% بيطلعلك تنبيه أحمر. الهالك مش سطر في التكلفة: هو جوّه تمن البارات اللي اشتريتها كاملة.</li>' +
+      '<li><b>القطع الزيادة</b> — البرنامج بيوريك البواقي اللي تنفع تاني (أكبر من ٣٠ سم).</li>' +
+      '<li><b>طباعة القايمة</b> — ورقة للورشة فيها القطع وعدد البارات وتوزيعها.</li></ul>' +
+      '<div class="hint">المقاسات اللي البرنامج بيطلّعها مبنية على «وصفات القطع» اللي في الإعدادات. ظبطها على قطاعاتك انت (شوف تحت).</div></div>' +
+
+      '<div class="card"><h3>وصفات القطع — إزاي تظبطها</h3>' +
+      '<div class="small">كل نوع شباك ليه وصفة: كل سطر قطعة، وطولها معادلة في العرض <b>W</b> والارتفاع <b>H</b> بالسنتيمتر. مثال وصفة الشباك الجرار:</div>' +
+      '<div class="tbl-wrap"><table><thead><tr><th>القطعة</th><th>الطول</th><th>العدد في الوحدة</th></tr></thead><tbody>' +
+      '<tr><td>إطار — عرض</td><td>W</td><td>٢</td></tr><tr><td>إطار — ارتفاع</td><td>H</td><td>٢</td></tr>' +
+      '<tr><td>ضلفة — عرض</td><td>W/2+7</td><td>٤ (ضلفتين × ٢)</td></tr><tr><td>ضلفة — ارتفاع</td><td>H-9</td><td>٤</td></tr></tbody></table></div>' +
+      '<div class="small" style="margin-top:8px">الـ +7 والـ −9 دول زيادات ونقصانات بتاعت التراكب والإدخال — وكل ورشة ليها أرقامها. غيّرها من <b>الإعدادات ← وصفات القطع</b>، ولو خربتها اضغط «رجّع الوصفة الافتراضية».</div></div>' +
+
+      '<div class="card"><h3>٤. الخامات والمخزون</h3>' +
+      '<div class="small">في تبويب «الخامات» اضغط <b>«اقترح من القايمة»</b> — البرنامج بيقترح عدد البارات لكل قطاع، والمتر المربع زجاج، والإكسسوارات. راجع الاقتراح وضيفه، وكل حاجة مربوطة بصنف في المخزن بتتخصم لوحدها. تقدر تضيف خامة بإيدك (مصنعية، نقل، سيلكون…).</div>' +
+      '<div class="small muted">في تاب «الخامات» في القايمة الرئيسية بتشوف أرصدة كل الأصناف، وكل صنف قرب يخلص بيطلعلك عليه تنبيه.</div></div>' +
+
+      '<div class="card"><h3>٥. التسليم والمتبقي</h3>' +
+      '<div class="small">سجّل تاريخ كل مرحلة (قياس، قص، تجميع، تسليم، تركيب). تحت كده الدفعات: المقدم وكل دفعة بتاريخها وطريقتها. البرنامج بيحسب المتبقي لوحده، وفي زرار «تذكير واتساب» بيجهز رسالة بالمتبقي.</div></div>' +
+
+      '<div class="card"><h3>٦. التكلفة والربح</h3>' +
+      '<div class="small">التكلفة = الخامات (المصروف الفعلي لو سجلته، وإلا تقديري من القايمة) + المصنعية (المتر المربع × سعر المصنعية اللي كتبته) + النقل والتركيب. الربح = الإيراد − التكلفة، ونسبته بتظهر جنبه.</div>' +
+      '<div class="hint">لو شفت الربح بالسالب يبقى السعر اللي كتبته أقل من تكلفتك الحقيقية. ده مش خطأ في البرنامج — ده الرقم اللي بيوفر عليك شغلانة خسرانة.</div></div>' +
+
+      '<div class="card"><h3>بدون إنترنت وعلى الموبايل</h3>' +
+      '<div class="small">البرنامج بيشتغل أوفلاين بعد أول فتح. على الموبايل: افتحه من كروم، وبعدين «إضافة إلى الشاشة الرئيسية» — يبقى أيقونة زي أي تطبيق. البيانات بتتخزن على جهازك، وبتنزل نسخة احتياطية من الإعدادات ← «نزّل نسخة احتياطية».</div></div>' +
+
+      '<div class="card"><h3>التجربة والتفعيل</h3>' +
+      '<div class="small">التجربة ٧ أيام من أول تشغيل، وكل البيانات بتفضل مكانها بعدها. لما تخلص، البرنامج بيقفل إصدار عروض الأسعار وأوامر التشغيل والطباعة لحد ما تدخل كود التفعيل — والكود بيفتح سنة أو نسخة دائمة حسب اللي هاني بعتهولك.</div>' +
+      '<div class="small muted">لو نسيت تكتب حاجة، كل بياناتك محفوظة على جهازك — التفعيل مش بيمسح حاجة.</div></div>' +
+
+      '<div class="card"><h3>أسئلة بتتكرر</h3>' +
+      '<div class="small" style="line-height:2">' +
+      '<b>البرنامج بيحسب أسعار السوق؟</b> لا. كل رقم بيتحسب بيه انت اللي كتبته في الإعدادات.<br>' +
+      '<b>ينفع أغير مقاس بعد ما طلعت القايمة؟</b> أيوه، عدّل البند والقايمة بتتحدث.<br>' +
+      '<b>البيانات بتضيع لو مسحت بيانات المتصفح؟</b> أيوه — نزّل نسخة احتياطية كل فترة من الإعدادات.<br>' +
+      '<b>ينفع أكتر من مستخدم؟</b> النسخة دي لجهاز واحد. لو عايز أكتر من جهاز، كلّم هاني.</div></div>' +
+
+      '<div class="card" style="text-align:center"><div style="font-weight:800">إعداد وبرمجة هاني بكر</div>' +
+      '<div class="small" style="direction:ltr">01008219417 · 01222903071</div>' +
+      '<div class="actions" style="justify-content:center"><a class="btn wa" href="https://wa.me/201008219417" target="_blank" rel="noopener">واتساب</a><button class="btn gray" onclick="W.go(\'home\')">رجوع للبرنامج</button></div></div>';
+  };
+})(window.W);
+
+</script>
+<script>
+/* الورشة — English guide */
+'use strict';
+(function (W) {
+  W.view_guide_en = function () {
+    const st = W.db.settings;
+    return '<div dir="ltr" style="text-align:left">' +
+      '<div class="card"><div class="row between wrap"><h2>Aluminium Workshop — Guide</h2><a class="btn sm gray" href="#guide">العربي</a></div>' +
+      '<div class="small muted">Read it once. No software words — it is written the way a workshop talks.</div></div>' +
+
+      '<div class="card"><h3>What the program does</h3>' +
+      '<div class="small">From the first phone call from a customer to delivery and profit. Six stages, each one usable on its own:</div>' +
+      '<ol class="small" style="padding-inline-start:18px;line-height:2">' +
+      '<li><b>Customer and measurement</b> — customer, installation site, and line items with size, section type, colour and glass.</li>' +
+      '<li><b>Quotation</b> — built from the measurements, per square metre or per piece, editable, then print to PDF or send on WhatsApp.</li>' +
+      '<li><b>Work order and cut list</b> — every job gets a number; the cut list splits pieces per section and works out bars and waste before you cut.</li>' +
+      '<li><b>Materials and stock</b> — what came in and what each order used; stock goes down by itself.</li>' +
+      '<li><b>Delivery and balance</b> — stage dates (measure, cut, assemble, deliver, install), payments and what the customer still owes.</li>' +
+      '<li><b>Cost and profit</b> — material, labour and transport per job, and the real profit.</li></ol></div>' +
+
+      '<div class="card"><h3>Before you start — four numbers</h3>' +
+      '<div class="small">The program does not know your section weights or today\'s market prices, and it does not invent them. Enter them once in <b>Settings</b>:</div>' +
+      '<ul class="small" style="padding-inline-start:18px;line-height:2">' +
+      '<li><b>Bar length</b> — what you buy (default ' + W.num(st.barLen) + ' cm).</li>' +
+      '<li><b>Cut thickness</b> — what each cut takes off (default ' + W.num(st.kerf) + ' cm).</li>' +
+      '<li><b>Aluminium price per kg</b> — today\'s price from your supplier.</li>' +
+      '<li><b>Weight per metre (kg/m)</b> for each section, plus the <b>selling price per m²</b> you use.</li></ul>' +
+      '<div class="hint">The numbers in the demo copy are fake — they are only there to show the shape of the screens.</div></div>' +
+
+      '<div class="card"><h3>1. Customer and measurement</h3>' +
+      '<div class="small">Tap “+ عميل” for a new customer: name, phone, installation address. Then “+ أمر تشغيل جديد”, pick the customer and add line items:</div>' +
+      '<ul class="small" style="padding-inline-start:18px;line-height:2">' +
+      '<li><b>Type</b> — sliding window, casement, door, guard, kitchen, or a custom piece.</li>' +
+      '<li><b>Section and colour</b> — from the ones you entered in Settings.</li>' +
+      '<li><b>Width and height in cm, and quantity</b> — square metres are calculated for you.</li>' +
+      '<li><b>Glass, mesh and accessories</b> — each priced from Settings.</li>' +
+      '<li><b>Pricing mode</b> — per m² or per piece, and you type the price.</li></ul>' +
+      '<div class="small muted">Measure on site a second time before the order. The program only calculates what you typed.</div></div>' +
+
+      '<div class="card"><h3>2. Quotation</h3>' +
+      '<div class="small">Each line shows square metres, price per m², base price, glass, accessories and the line total. Below: discount, transport and installation, and tax if you use it.</div>' +
+      '<ul class="small" style="padding-inline-start:18px;line-height:2">' +
+      '<li><b>Print / PDF</b> — a clean sheet with the workshop name, customer details and sizes.</li>' +
+      '<li><b>WhatsApp</b> — opens a ready message to the customer\'s number.</li>' +
+      '<li><b>Mark as sent</b>, then <b>customer accepted</b>. Only accepted orders count towards profit.</li></ul></div>' +
+
+      '<div class="card"><h3>3. Work order and cut list</h3>' +
+      '<div class="small">The most important part. Every line item is broken into pieces per section, then packed onto bars:</div>' +
+      '<ul class="small" style="padding-inline-start:18px;line-height:2">' +
+      '<li><b>Bar</b> = ' + W.num(st.barLen) + ' cm; every piece uses ' + W.num(st.kerf) + ' cm of cut thickness.</li>' +
+      '<li><b>Packing</b> is “first fit, longest first”: the longest piece goes first, and a piece goes into the first bar that still has room. It is not the only possible layout — if you have a better one, cut your way. The list is a helper, not an order.</li>' +
+      '<li><b>Waste</b> is shown per section as a percentage, and flagged above ' + W.num(st.wasteWarn) + '%. Waste is not a separate cost line: it is already inside the price of the bars you bought whole.</li>' +
+      '<li><b>Offcuts</b> longer than 30 cm are listed so you can reuse them.</li>' +
+      '<li><b>Print the list</b> for the shop floor: pieces, bar count and how each bar is laid out.</li></ul>' +
+      '<div class="hint">The piece sizes come from the <b>cut recipes</b> in Settings. Adjust them to your own sections.</div></div>' +
+
+      '<div class="card"><h3>Cut recipes</h3>' +
+      '<div class="small">Each window type has a recipe: one line per piece, with its length as a formula in <b>W</b> (width) and <b>H</b> (height), in cm. Sliding window example:</div>' +
+      '<div class="tbl-wrap"><table><thead><tr><th>Piece</th><th>Length</th><th>Qty per unit</th></tr></thead><tbody>' +
+      '<tr><td>Frame — width</td><td>W</td><td>2</td></tr><tr><td>Frame — height</td><td>H</td><td>2</td></tr>' +
+      '<tr><td>Sash — width</td><td>W/2+7</td><td>4 (two sashes × 2)</td></tr><tr><td>Sash — height</td><td>H-9</td><td>4</td></tr></tbody></table></div>' +
+      '<div class="small" style="margin-top:8px">The +7 and −9 are overlap and clearance allowances, and every workshop has its own. Change them under <b>Settings → cut recipes</b>; if you break a recipe, “restore default” puts it back.</div></div>' +
+
+      '<div class="card"><h3>4. Materials and stock</h3>' +
+      '<div class="small">In the Materials tab press <b>“Suggest from cut list”</b>: the program proposes bar counts per section, square metres of glass and accessories. Review, add, and anything linked to a stock item is deducted automatically. You can also add a material by hand (labour, transport, silicone…).</div></div>' +
+
+      '<div class="card"><h3>5. Delivery and balance</h3>' +
+      '<div class="small">Record the date of each stage and each payment with its method. The balance is calculated for you, and a WhatsApp reminder button prepares the message.</div></div>' +
+
+      '<div class="card"><h3>6. Cost and profit</h3>' +
+      '<div class="small">Cost = materials (actual if you recorded them, otherwise estimated from the cut list) + labour (m² × your labour rate) + transport. Profit = revenue − cost, with the margin next to it.</div>' +
+      '<div class="hint">A negative profit means your price is below your real cost. That is not a bug — it is the number that saves you from a losing job.</div></div>' +
+
+      '<div class="card"><h3>Offline and on the phone</h3>' +
+      '<div class="small">It works offline after the first open. On a phone, open it in Chrome and use “Add to Home screen”. Data lives on the device; take a backup from Settings → “Download a backup”.</div></div>' +
+
+      '<div class="card"><h3>Trial and activation</h3>' +
+      '<div class="small">The trial is 7 days from first run and all your data stays in place afterwards. After that, issuing quotations and work orders and printing are locked until you enter an activation code. The code opens one year or a lifetime licence, depending on the code Hany sends you.</div></div>' +
+
+      '<div class="card"><h3>Questions</h3>' +
+      '<div class="small" style="line-height:2">' +
+      '<b>Does it know market prices?</b> No. Every number is the one you entered in Settings.<br>' +
+      '<b>Can I change a size after the cut list?</b> Yes — edit the line item and the list updates.<br>' +
+      '<b>Do I lose data if I clear the browser?</b> Yes — take a backup from Settings now and then.<br>' +
+      '<b>More than one user?</b> This copy is for one device. For more devices, talk to Hany.</div></div>' +
+
+      '<div class="card" style="text-align:center"><div style="font-weight:800">Built by Hany Bakr</div>' +
+      '<div class="small">01008219417 · 01222903071</div>' +
+      '<div class="actions" style="justify-content:center"><a class="btn wa" href="https://wa.me/201008219417" target="_blank" rel="noopener">WhatsApp</a><button class="btn gray" onclick="W.go(\'home\')">Back to the program</button></div></div></div>';
+  };
+})(window.W);
+
+</script>
+<script>
+/* الورشة — الإقلاع */
+'use strict';
+(function (W) {
+
+  W.boot = function () {
+    W.db = W.load();
+    if (!W.db) { W.db = W.demo ? W.demoDB() : W.emptyDB(); W.save(); }
+    if (!W.db.recipes) W.db.recipes = JSON.parse(JSON.stringify(W.DEFAULT_RECIPES));
+    W.theme();
+    if (location.hash.length > 1) W.route = decodeURIComponent(location.hash.slice(1));
+    window.addEventListener('hashchange', () => { W.route = decodeURIComponent(location.hash.slice(1)) || 'home'; W.render(); });
+    W.render();
+
+    document.getElementById('btnTheme').onclick = () => W.theme(document.documentElement.getAttribute('data-theme') !== 'dark');
+    document.getElementById('btnGuide').onclick = () => W.go('guide');
+    const sn = document.getElementById('shopName');
+    if (W.db.shop && W.db.shop.name) { sn.textContent = W.db.shop.name; document.getElementById('shopSub').textContent = 'نظام ورش الألومنيوم'; }
+
+    if (!W.demo) W.licBoot();
+    if (W.demo) document.getElementById('demoBar').hidden = false;
+
+    if (!W.db.setup && !W.demo) W.setupWizard();
+
+    const q = new URLSearchParams(location.search);
+    if (q.get('doc') && q.get('id')) {
+      const o = W.orderById(q.get('id'));
+      if (o) { if (q.get('doc') === 'cut') W.printCut(o.id, true); else W.printQuote(o.id, true); }
+    }
+
+    if ('serviceWorker' in navigator) {
+      try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
+    }
+  };
+
+  W.setupWizard = function () {
+    W.modal('<h3>أهلاً — نظّم ورشتك في دقيقتين</h3>' +
+      '<div class="small muted">اكتب بيانات ورشتك وأرقام الشغل مرة واحدة. كلها بتتعدل بعدين من الإعدادات.</div>' +
+      '<div class="field" style="margin-top:10px"><label>اسم الورشة</label><input id="wName" placeholder="ورشة النور للألومنيوم"></div>' +
+      '<div class="field"><label>تليفون الورشة</label><input id="wPhone" inputmode="tel" placeholder="01…"></div>' +
+      '<div class="f2"><div class="field"><label>طول البارة (سم)</label><input id="wBar" inputmode="decimal" value="600"></div>' +
+      '<div class="field"><label>سعر كيلو الألومنيوم</label><input id="wKg" inputmode="decimal" placeholder="سعر النهاردة"></div></div>' +
+      '<div class="field"><label>سعر المصنعية للمتر المربع</label><input id="wLab" inputmode="decimal" placeholder="اللي انت بتحسبه"></div>' +
+      '<div class="actions"><button class="btn" onclick="W.finishSetup()">ابدأ الشغل</button>' +
+      '<button class="btn gray" onclick="W.useDemo()">شوف مثال جاهز الأول</button></div>' +
+      '<div class="small muted" style="margin-top:8px">مفيش أرقام جاهزة من عندنا — كل رقم بتكتبه هو اللي بيتحسب بيه.</div>');
+  };
+  W.finishSetup = function () {
+    const n = W.val('wName').trim();
+    if (!n) { W.toast('اكتب اسم الورشة', 'err'); return; }
+    W.db.shop.name = n;
+    W.db.shop.phone = W.val('wPhone').trim();
+    W.db.settings.barLen = W.numVal('wBar') || 600;
+    W.db.settings.kgPrice = W.numVal('wKg');
+    W.db.settings.labourM2 = W.numVal('wLab');
+    W.db.setup = true; W.save(); W.closeModal();
+    document.getElementById('shopName').textContent = n;
+    W.render(); W.toast('تمام — ابدأ بأول عميل', 'ok');
+  };
+  W.useDemo = function () {
+    const d = W.demoDB(); d.lic = W.db.lic; d.trialStart = W.db.trialStart; d.fp = W.db.fp;
+    W.db = d; W.save(); W.closeModal();
+    document.getElementById('shopName').textContent = W.db.shop.name;
+    W.render(); W.toast('دي بيانات وهمية للتجربة', 'ok');
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', W.boot);
+  else W.boot();
+})(window.W);
+
+</script>
+</body>
+</html>
