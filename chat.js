@@ -463,3 +463,26 @@ function coreAnswer(raw, lang, host) {
 })();
 
 })();
+
+/* ===== شريط عرض الإطلاق على صفحات البرامج ===== */
+(function () {
+  try {
+    var path = location.pathname;
+    var isProgram = path === '/programs/' || /^\/programs\/[^\/]+\/?$/.test(path);
+    if (!isProgram) return;
+    if (document.querySelector('.launch-offer')) return;
+    var bar = document.createElement('div');
+    bar.className = 'launch-offer';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'عرض الإطلاق');
+    bar.style.cssText = 'display:block;background:linear-gradient(90deg,#6d28d9 0%,#22c55e 55%,#15803d 100%);color:#fff;border-bottom:1px solid rgba(0,0,0,.28)';
+    bar.innerHTML = '<div style="max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center">'
+      + '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:900;letter-spacing:.3px;white-space:nowrap">'
+      + '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="fill:currentColor;flex:0 0 auto"><path d="M12 2l2.1 5.6L20 9.7l-4.4 3.9 1.3 5.9L12 16.6 7.1 19.5l1.3-5.9L4 9.7l5.9-2.1z"/></svg>عرض إطلاق</span>'
+      + '<span style="font-size:clamp(13.5px,3.5vw,16px);font-weight:900;line-height:1.6">أول 3 عملاء لأي برنامج — خصم 500 جنيه على الترخيص مدى الحياة، والتركيب والتدريب مجانًا</span>'
+      + '</div>';
+    var head = document.querySelector('header.top');
+    if (head && head.parentNode) head.parentNode.insertBefore(bar, head);
+    else document.body.insertBefore(bar, document.body.firstChild);
+  } catch (e) {}
+})();
